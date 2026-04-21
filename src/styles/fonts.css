@@ -1,0 +1,16 @@
+/* Font families for the portfolio */
+
+/* Display font — used for hero name and section headings */
+.font-display {
+  font-family: 'Space Grotesk', system-ui, sans-serif;
+}
+
+/* Mono font — used for code-like accents and labels */
+.font-mono {
+  font-family: 'JetBrains Mono', 'Fira Code', monospace;
+}
+
+/* Body font — default via Inter */
+.font-body {
+  font-family: 'Inter', system-ui, -apple-system, sans-serif;
+}
