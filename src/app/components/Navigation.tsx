@@ -40,9 +40,9 @@ export default function Navigation() {
         :root {
           --nav-font: 'DM Sans', -apple-system, BlinkMacSystemFont, sans-serif;
           --mono-font: 'DM Mono', 'SF Mono', monospace;
-          --cyan:   #22D3EE;
-          --violet: #8B5CF6;
-          --slate:  #E2E8F0;
+          --cyan:   #7B2EFF;
+          --violet: #B026FF;
+          --slate:  #F5F3FF;
         }
 
         /* ── pill nav wrapper ── */
@@ -68,13 +68,13 @@ export default function Navigation() {
           justify-content: space-between;
           padding: 0 24px;
           border-radius: 18px;
-          background: rgba(15, 23, 42, 0.52);
+          background: rgba(11, 2, 21, 0.52);
           backdrop-filter: blur(28px) saturate(180%);
           -webkit-backdrop-filter: blur(28px) saturate(180%);
-          border: 0.5px solid rgba(255, 255, 255, 0.09);
+          border: 0.5px solid rgba(123, 46, 255, 0.2);
           box-shadow:
-            0 4px 32px rgba(0, 0, 0, 0.32),
-            inset 0 1px 0 rgba(255, 255, 255, 0.06);
+            0 4px 32px rgba(123, 46, 255, 0.15),
+            inset 0 1px 0 rgba(192, 132, 252, 0.1);
           transition:
             background 0.4s cubic-bezier(.4,0,.2,1),
             border-color 0.4s cubic-bezier(.4,0,.2,1),
@@ -82,12 +82,12 @@ export default function Navigation() {
         }
 
         .nav-bar.scrolled {
-          background: rgba(8, 15, 30, 0.80);
-          border-color: rgba(34, 211, 238, 0.14);
+          background: rgba(5, 1, 10, 0.85);
+          border-color: rgba(123, 46, 255, 0.35);
           box-shadow:
-            0 8px 48px rgba(0, 0, 0, 0.52),
-            0 0 0 0.5px rgba(34, 211, 238, 0.06),
-            inset 0 1px 0 rgba(255, 255, 255, 0.05);
+            0 8px 48px rgba(123, 46, 255, 0.25),
+            0 0 0 0.5px rgba(123, 46, 255, 0.2),
+            inset 0 1px 0 rgba(192, 132, 252, 0.15);
         }
 
         /* ── logo ── */
@@ -95,7 +95,7 @@ export default function Navigation() {
           font-family: var(--mono-font);
           font-size: 13px;
           font-weight: 400;
-          color: rgba(226, 232, 240, 0.9);
+          color: rgba(245, 243, 255, 0.9);
           letter-spacing: 0.02em;
           cursor: pointer;
           user-select: none;
@@ -104,16 +104,16 @@ export default function Navigation() {
           gap: 1px;
           flex-shrink: 0;
         }
-        .nav-logo .br   { color: rgba(34, 211, 238, 0.72); }
+        .nav-logo .br   { color: rgba(123, 46, 255, 0.8); }
         .nav-logo .nm   {
-          background: linear-gradient(115deg, #E2E8F0 0%, #94A3B8 100%);
+          background: linear-gradient(115deg, #F5F3FF 0%, #D8C7FF 100%);
           -webkit-background-clip: text;
           -webkit-text-fill-color: transparent;
           background-clip: text;
           font-weight: 500;
           letter-spacing: 0.05em;
         }
-        .nav-logo .sl   { color: rgba(139, 92, 246, 0.75); margin-left: 1px; }
+        .nav-logo .sl   { color: rgba(176, 38, 255, 0.8); margin-left: 1px; }
 
         /* ── center links ── */
         .nav-links {
@@ -129,7 +129,7 @@ export default function Navigation() {
           font-size: 13px;
           font-weight: 400;
           letter-spacing: 0.01em;
-          color: rgba(226, 232, 240, 0.58);
+          color: rgba(165, 155, 181, 0.7);
           text-decoration: none;
           padding: 6px 14px;
           border-radius: 10px;
@@ -138,8 +138,8 @@ export default function Navigation() {
         }
         .nav-links a:hover,
         .nav-links a.active {
-          color: rgba(255, 255, 255, 0.95);
-          background: rgba(255, 255, 255, 0.072);
+          color: rgba(245, 243, 255, 0.95);
+          background: rgba(123, 46, 255, 0.15);
         }
 
         /* ── right CTA ── */
@@ -154,19 +154,21 @@ export default function Navigation() {
           font-size: 12.5px;
           font-weight: 500;
           letter-spacing: 0.015em;
-          color: rgba(8, 15, 30, 0.92);
-          background: rgba(226, 232, 240, 0.90);
+          color: #F5F3FF;
+          background: linear-gradient(to right, #7B2EFF, #B026FF);
           border: none;
           border-radius: 10px;
           padding: 7px 18px;
           cursor: pointer;
           white-space: nowrap;
-          transition: background 0.18s ease, transform 0.18s ease;
+          transition: background 0.18s ease, transform 0.18s ease, box-shadow 0.18s ease;
           line-height: 1;
+          box-shadow: 0 4px 15px rgba(123, 46, 255, 0.25);
         }
         .btn-contact:hover {
-          background: #fff;
+          background: linear-gradient(to right, #9F5BFF, #C084FC);
           transform: translateY(-0.5px);
+          box-shadow: 0 6px 20px rgba(123, 46, 255, 0.4);
         }
         .btn-contact:active { transform: translateY(0); }
 
@@ -177,15 +179,15 @@ export default function Navigation() {
           justify-content: center;
           width: 34px;
           height: 34px;
-          background: rgba(255,255,255,0.06);
-          border: 0.5px solid rgba(255,255,255,0.10);
+          background: rgba(123, 46, 255, 0.1);
+          border: 0.5px solid rgba(123, 46, 255, 0.2);
           border-radius: 9px;
           cursor: pointer;
-          color: rgba(226,232,240,0.80);
+          color: #F5F3FF;
           transition: background 0.18s ease;
           flex-shrink: 0;
         }
-        .mobile-toggle:hover { background: rgba(255,255,255,0.10); }
+        .mobile-toggle:hover { background: rgba(123, 46, 255, 0.25); }
 
         /* ── mobile dropdown ── */
         .mobile-menu {
@@ -193,14 +195,14 @@ export default function Navigation() {
           top: 84px;
           left: 16px;
           right: 16px;
-          background: rgba(8, 15, 30, 0.90);
+          background: rgba(11, 2, 21, 0.95);
           backdrop-filter: blur(32px) saturate(180%);
           -webkit-backdrop-filter: blur(32px) saturate(180%);
-          border: 0.5px solid rgba(255, 255, 255, 0.09);
+          border: 0.5px solid rgba(123, 46, 255, 0.25);
           border-radius: 18px;
           padding: 8px;
           z-index: 9998;
-          box-shadow: 0 20px 60px rgba(0,0,0,0.55);
+          box-shadow: 0 20px 60px rgba(123, 46, 255, 0.25);
           opacity: 0;
           transform: translateY(-8px) scale(0.98);
           pointer-events: none;
@@ -219,19 +221,19 @@ export default function Navigation() {
           font-family: var(--nav-font);
           font-size: 14px;
           font-weight: 400;
-          color: rgba(226, 232, 240, 0.65);
+          color: rgba(165, 155, 181, 0.8);
           padding: 11px 16px;
           border-radius: 11px;
           text-decoration: none;
           transition: background 0.15s ease, color 0.15s ease;
         }
         .mobile-menu a:hover {
-          background: rgba(255, 255, 255, 0.07);
-          color: rgba(255, 255, 255, 0.95);
+          background: rgba(123, 46, 255, 0.15);
+          color: #F5F3FF;
         }
         .mobile-menu-divider {
           height: 0.5px;
-          background: rgba(255,255,255,0.07);
+          background: rgba(123, 46, 255, 0.15);
           margin: 6px 0;
         }
         .mobile-contact-btn {
@@ -240,15 +242,19 @@ export default function Navigation() {
           font-size: 14px;
           font-weight: 500;
           text-align: center;
-          color: rgba(8,15,30,0.92);
-          background: rgba(226,232,240,0.90);
+          color: #F5F3FF;
+          background: linear-gradient(to right, #7B2EFF, #B026FF);
           border-radius: 11px;
           padding: 12px 16px;
           text-decoration: none;
           margin: 2px 0 2px;
-          transition: background 0.18s ease;
+          transition: background 0.18s ease, box-shadow 0.18s ease;
+          box-shadow: 0 4px 15px rgba(123, 46, 255, 0.25);
         }
-        .mobile-contact-btn:hover { background: #fff; }
+        .mobile-contact-btn:hover {
+          background: linear-gradient(to right, #9F5BFF, #C084FC);
+          box-shadow: 0 6px 20px rgba(123, 46, 255, 0.4);
+        }
 
         /* ── responsive ── */
         @media (max-width: 720px) {

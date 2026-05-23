@@ -48,7 +48,7 @@ export default function Experience() {
   ];
 
   return (
-    <section id="experience" className="py-20 px-4 bg-[#0F172A]">
+    <section id="experience" className="py-20 px-4 bg-[#05010A]">
       <div className="max-w-5xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -57,14 +57,14 @@ export default function Experience() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl mb-4 bg-gradient-to-r from-[#22D3EE] to-[#8B5CF6] bg-clip-text text-transparent">
+          <h2 className="text-4xl md:text-5xl mb-4 bg-gradient-to-r from-[#7B2EFF] to-[#B026FF] bg-clip-text text-transparent">
             Experience Timeline
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-[#22D3EE] to-[#8B5CF6] mx-auto"></div>
+          <div className="w-20 h-1 bg-gradient-to-r from-[#7B2EFF] to-[#B026FF] mx-auto"></div>
         </motion.div>
 
         <div className="relative">
-          <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-[#22D3EE] via-[#8B5CF6] to-[#22D3EE]"></div>
+          <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-[#7B2EFF] via-[#B026FF] to-[#7B2EFF]"></div>
 
           {experiences.map((exp, index) => (
             <motion.div
@@ -77,14 +77,14 @@ export default function Experience() {
             >
               <div className={`flex items-center gap-4 ${index % 2 === 0 ? 'md:flex-row-reverse' : ''}`}>
                 <div className="flex-1">
-                  <div className="bg-gradient-to-br from-[#1E293B] to-[#0F172A] p-6 rounded-xl border border-[#22D3EE]/20 hover:border-[#22D3EE]/50 transition-all duration-300 group">
+                  <div className="bg-gradient-to-br from-[#0B0215] to-[#140028] p-6 rounded-xl border border-[#7B2EFF]/20 hover:border-[#7B2EFF]/50 transition-all duration-300 group hover:shadow-lg hover:shadow-[#7B2EFF]/20">
                     <div className="flex items-start justify-between mb-4">
                       <div>
-                        <h3 className="text-xl text-[#E2E8F0] mb-1">{exp.role}</h3>
-                        <p className="text-[#22D3EE]">{exp.company}</p>
+                        <h3 className="text-xl text-[#F5F3FF] mb-1">{exp.role}</h3>
+                        <p className="text-[#C084FC]">{exp.company}</p>
                       </div>
-                      <div className="flex items-center gap-2 text-[#94A3B8] text-sm bg-[#0F172A]/50 px-3 py-1 rounded-full">
-                        <div className={`p-2 rounded-lg bg-gradient-to-br ${index % 2 === 0 ? 'from-[#22D3EE] to-[#8B5CF6]' : 'from-[#8B5CF6] to-[#EC4899]'} text-white`}>
+                      <div className="flex items-center gap-2 text-[#A59BB5] text-sm bg-[#05010A]/60 px-3 py-1 rounded-full border border-[#7B2EFF]/10">
+                        <div className={`p-2 rounded-lg bg-gradient-to-br ${index % 2 === 0 ? 'from-[#7B2EFF] to-[#9F5BFF]' : 'from-[#9F5BFF] to-[#C084FC]'} text-white`}>
                           {exp.icon}
                         </div>
                         <span>{exp.period}</span>
@@ -92,20 +92,20 @@ export default function Experience() {
                     </div>
 
                     <div className="mb-4">
-                      <h4 className="text-[#94A3B8] text-sm mb-2">Key Responsibilities:</h4>
+                      <h4 className="text-[#A59BB5] text-sm mb-2">Key Responsibilities:</h4>
                       <ul className="space-y-2">
                         {exp.responsibilities.map((resp, idx) => (
-                          <li key={idx} className="text-[#94A3B8] text-sm flex items-start gap-2">
-                            <span className="text-[#22D3EE] mt-1">▸</span>
+                          <li key={idx} className="text-[#A59BB5] text-sm flex items-start gap-2">
+                            <span className="text-[#7B2EFF] mt-1">▸</span>
                             <span>{resp}</span>
                           </li>
                         ))}
                       </ul>
                     </div>
 
-                    <div className="mb-4 p-3 bg-[#0F172A]/50 rounded-lg border border-[#22D3EE]/10">
-                      <p className="text-[#22D3EE] text-sm">
-                        <span className="text-[#94A3B8]">💡 Impact:</span> {exp.impact}
+                    <div className="mb-4 p-3 bg-[#05010A]/60 rounded-lg border border-[#7B2EFF]/10">
+                      <p className="text-[#D8C7FF] text-sm">
+                        <span className="text-[#7B2EFF]">💡 Impact:</span> {exp.impact}
                       </p>
                     </div>
 
@@ -113,7 +113,7 @@ export default function Experience() {
                       {exp.technologies.map((tech, idx) => (
                         <span
                           key={idx}
-                          className="px-3 py-1 bg-[#0F172A]/50 text-[#8B5CF6] text-xs rounded-full border border-[#8B5CF6]/20"
+                          className="px-3 py-1 bg-[#05010A]/60 text-[#C084FC] text-xs rounded-full border border-[#7B2EFF]/20"
                         >
                           {tech}
                         </span>
@@ -123,7 +123,7 @@ export default function Experience() {
                 </div>
               </div>
 
-              <div className="absolute left-0 md:left-1/2 top-8 w-4 h-4 bg-gradient-to-br from-[#22D3EE] to-[#8B5CF6] rounded-full transform -translate-x-1/2 border-4 border-[#0F172A]"></div>
+              <div className="absolute left-0 md:left-1/2 top-8 w-4 h-4 bg-gradient-to-br from-[#7B2EFF] to-[#B026FF] rounded-full transform -translate-x-1/2 border-4 border-[#05010A]"></div>
             </motion.div>
           ))}
         </div>

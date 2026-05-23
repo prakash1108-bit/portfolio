@@ -6,7 +6,7 @@ export default function Skills() {
     {
       icon: <Code className="w-8 h-8" />,
       title: 'Backend',
-      color: 'from-[#22D3EE] to-[#06B6D4]',
+      color: 'from-[#7B2EFF] to-[#9F5BFF]',
       skills: [
         { name: 'Laravel', level: 95 },
         { name: 'PHP', level: 90 },
@@ -16,7 +16,7 @@ export default function Skills() {
     {
       icon: <Database className="w-8 h-8" />,
       title: 'Database',
-      color: 'from-[#8B5CF6] to-[#6366F1]',
+      color: 'from-[#9F5BFF] to-[#C084FC]',
       skills: [
         { name: 'MySQL', level: 88 },
         { name: 'Qdrant (Vector DB)', level: 85 },
@@ -26,7 +26,7 @@ export default function Skills() {
     {
       icon: <Brain className="w-8 h-8" />,
       title: 'AI Integration',
-      color: 'from-[#EC4899] to-[#8B5CF6]',
+      color: 'from-[#C084FC] to-[#B026FF]',
       skills: [
         { name: 'Embeddings', level: 82 },
         { name: 'RAG Systems', level: 85 },
@@ -36,7 +36,7 @@ export default function Skills() {
     {
       icon: <Wrench className="w-8 h-8" />,
       title: 'Tools',
-      color: 'from-[#10B981] to-[#059669]',
+      color: 'from-[#B026FF] to-[#7B2EFF]',
       skills: [
         { name: 'Git', level: 90 },
         { name: 'Postman', level: 88 },
@@ -46,7 +46,7 @@ export default function Skills() {
   ];
 
   return (
-    <section id="skills" className="py-20 px-4 bg-[#0F172A]">
+    <section id="skills" className="py-20 px-4 bg-[#05010A]">
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -55,10 +55,10 @@ export default function Skills() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl mb-4 bg-gradient-to-r from-[#22D3EE] to-[#8B5CF6] bg-clip-text text-transparent">
+          <h2 className="text-4xl md:text-5xl mb-4 bg-gradient-to-r from-[#7B2EFF] to-[#B026FF] bg-clip-text text-transparent">
             Skills & Expertise
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-[#22D3EE] to-[#8B5CF6] mx-auto"></div>
+          <div className="w-20 h-1 bg-gradient-to-r from-[#7B2EFF] to-[#B026FF] mx-auto"></div>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-8">
@@ -69,23 +69,23 @@ export default function Skills() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: categoryIndex * 0.1 }}
-              className="bg-gradient-to-br from-[#1E293B] to-[#0F172A] p-6 rounded-xl border border-[#22D3EE]/20 hover:border-[#22D3EE]/50 transition-all duration-300 group"
+              className="bg-gradient-to-br from-[#0B0215] to-[#140028] p-6 rounded-xl border border-[#7B2EFF]/20 hover:border-[#7B2EFF]/50 transition-all duration-300 group hover:shadow-lg hover:shadow-[#7B2EFF]/20"
             >
               <div className="flex items-center gap-4 mb-6">
                 <div className={`text-white p-3 rounded-lg bg-gradient-to-br ${category.color}`}>
                   {category.icon}
                 </div>
-                <h3 className="text-2xl text-[#E2E8F0]">{category.title}</h3>
+                <h3 className="text-2xl text-[#F5F3FF]">{category.title}</h3>
               </div>
 
               <div className="space-y-4">
                 {category.skills.map((skill, skillIndex) => (
                   <div key={skillIndex}>
                     <div className="flex justify-between mb-2">
-                      <span className="text-[#E2E8F0]">{skill.name}</span>
-                      <span className="text-[#22D3EE]">{skill.level}%</span>
+                      <span className="text-[#D8C7FF]">{skill.name}</span>
+                      <span className="text-[#C084FC]">{skill.level}%</span>
                     </div>
-                    <div className="h-2 bg-[#1E293B] rounded-full overflow-hidden">
+                    <div className="h-2 bg-[#05010A] rounded-full overflow-hidden border border-[#7B2EFF]/10">
                       <motion.div
                         initial={{ width: 0 }}
                         whileInView={{ width: `${skill.level}%` }}

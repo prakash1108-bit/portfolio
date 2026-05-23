@@ -21,7 +21,7 @@ export default function About() {
   ];
 
   return (
-    <section id="about" className="py-20 px-4 bg-gradient-to-b from-[#0F172A] to-[#1E293B]">
+    <section id="about" className="py-20 px-4 bg-gradient-to-b from-[#05010A] to-[#0B0215]">
       <div className="max-w-6xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -30,10 +30,10 @@ export default function About() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl mb-4 bg-gradient-to-r from-[#22D3EE] to-[#8B5CF6] bg-clip-text text-transparent">
+          <h2 className="text-4xl md:text-5xl mb-4 bg-gradient-to-r from-[#7B2EFF] to-[#B026FF] bg-clip-text text-transparent">
             About Me
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-[#22D3EE] to-[#8B5CF6] mx-auto"></div>
+          <div className="w-20 h-1 bg-gradient-to-r from-[#7B2EFF] to-[#B026FF] mx-auto"></div>
         </motion.div>
 
         <div className="grid md:grid-cols-2 gap-12 items-center">
@@ -45,10 +45,10 @@ export default function About() {
             className="relative"
           >
             <div className="relative w-64 h-64 mx-auto">
-              <div className="absolute inset-0 bg-gradient-to-br from-[#22D3EE] to-[#8B5CF6] rounded-full blur-2xl opacity-30"></div>
-              <div className="relative w-full h-full bg-gradient-to-br from-[#22D3EE]/20 to-[#8B5CF6]/20 rounded-full border-2 border-[#22D3EE]/30 flex items-center justify-center backdrop-blur-sm">
-                <div className="w-48 h-48 bg-gradient-to-br from-[#1E293B] to-[#0F172A] rounded-full flex items-center justify-center border border-[#22D3EE]/20">
-                  <span className="text-6xl bg-gradient-to-r from-[#22D3EE] to-[#8B5CF6] bg-clip-text text-transparent">P</span>
+              <div className="absolute inset-0 bg-gradient-to-br from-[#7B2EFF] to-[#B026FF] rounded-full blur-2xl opacity-30"></div>
+              <div className="relative w-full h-full bg-gradient-to-br from-[#7B2EFF]/20 to-[#B026FF]/20 rounded-full border-2 border-[#7B2EFF]/30 flex items-center justify-center backdrop-blur-sm">
+                <div className="w-48 h-48 bg-gradient-to-br from-[#140028] to-[#05010A] rounded-full flex items-center justify-center border border-[#7B2EFF]/20">
+                  <span className="text-6xl bg-gradient-to-r from-[#7B2EFF] to-[#B026FF] bg-clip-text text-transparent">P</span>
                 </div>
               </div>
             </div>
@@ -60,13 +60,13 @@ export default function About() {
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <p className="text-[#E2E8F0] text-lg leading-relaxed mb-6">
-              I'm a passionate <span className="text-[#22D3EE]">Laravel Developer</span> with over 3 years of experience building robust backend systems and AI-powered applications. My expertise lies in crafting clean, scalable architectures that follow Laravel best practices.
+            <p className="text-[#D8C7FF] text-lg leading-relaxed mb-6">
+              I'm a passionate <span className="text-[#C084FC]">Laravel Developer</span> with over 3 years of experience building robust backend systems and AI-powered applications. My expertise lies in crafting clean, scalable architectures that follow Laravel best practices.
             </p>
-            <p className="text-[#94A3B8] leading-relaxed mb-6">
-              I specialize in building <span className="text-[#8B5CF6]">REST APIs</span>, implementing <span className="text-[#8B5CF6]">RAG systems</span> with embeddings and vector databases like Qdrant, and integrating AI capabilities into production applications.
+            <p className="text-[#A59BB5] leading-relaxed mb-6">
+              I specialize in building <span className="text-[#C084FC]">REST APIs</span>, implementing <span className="text-[#C084FC]">RAG systems</span> with embeddings and vector databases like Qdrant, and integrating AI capabilities into production applications.
             </p>
-            <p className="text-[#94A3B8] leading-relaxed">
+            <p className="text-[#A59BB5] leading-relaxed">
               My approach is simple: write clean, maintainable code that solves real problems. I believe in leveraging Laravel's official documentation and ecosystem to build solutions that are both elegant and performant.
             </p>
           </motion.div>
@@ -80,13 +80,13 @@ export default function About() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="bg-gradient-to-br from-[#1E293B] to-[#0F172A] p-6 rounded-xl border border-[#22D3EE]/20 hover:border-[#22D3EE]/50 transition-all duration-300 group hover:shadow-lg hover:shadow-[#22D3EE]/20"
+              className="bg-gradient-to-br from-[#0B0215] to-[#140028] p-6 rounded-xl border border-[#7B2EFF]/20 hover:border-[#7B2EFF]/50 transition-all duration-300 group hover:shadow-lg hover:shadow-[#7B2EFF]/20"
             >
-              <div className="text-[#22D3EE] mb-4 group-hover:scale-110 transition-transform duration-300">
+              <div className="text-[#7B2EFF] mb-4 group-hover:scale-110 transition-transform duration-300">
                 {item.icon}
               </div>
-              <h3 className="text-[#E2E8F0] mb-2">{item.title}</h3>
-              <p className="text-[#94A3B8] text-sm">{item.description}</p>
+              <h3 className="text-[#F5F3FF] mb-2">{item.title}</h3>
+              <p className="text-[#A59BB5] text-sm">{item.description}</p>
             </motion.div>
           ))}
         </div>

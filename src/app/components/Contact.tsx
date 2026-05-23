@@ -41,10 +41,20 @@ export default function Contact() {
   ];
 
   return (
-    <section id="contact" className="py-20 px-4 bg-[#0F172A] relative overflow-hidden">
-      <div className="absolute inset-0 opacity-10">
-        <div className="absolute top-1/4 left-1/4 w-96 h-96 bg-[#22D3EE]/30 rounded-full blur-3xl"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-96 h-96 bg-[#8B5CF6]/30 rounded-full blur-3xl"></div>
+    <section id="contact" className="py-24 px-6 bg-[#05010A] relative overflow-hidden">
+      {/* Subtle grid texture */}
+      <div
+        className="pointer-events-none absolute inset-0 z-0 opacity-[0.03]"
+        style={{
+          backgroundImage: `linear-gradient(rgba(123,46,255,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(123,46,255,0.15) 1px, transparent 1px)`,
+          backgroundSize: '60px 60px',
+        }}
+      />
+
+      {/* Radial glows */}
+      <div className="pointer-events-none absolute inset-0 z-0">
+        <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-[#7B2EFF]/10 rounded-full blur-[120px]"></div>
+        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-[#B026FF]/10 rounded-full blur-[100px]"></div>
       </div>
 
       <div className="max-w-6xl mx-auto relative z-10">
@@ -53,156 +63,172 @@ export default function Contact() {
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
           transition={{ duration: 0.6 }}
-          className="text-center mb-16"
+          className="text-center mb-20"
         >
-          <h2 className="text-4xl md:text-5xl mb-4 bg-gradient-to-r from-[#22D3EE] to-[#8B5CF6] bg-clip-text text-transparent">
-            Get In Touch
+          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#7B2EFF]/30 bg-[#0B0215]/60 backdrop-blur-sm mb-6">
+            <span className="relative flex h-2 w-2">
+              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#7B2EFF] opacity-75" />
+              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#7B2EFF]" />
+            </span>
+            <span className="text-[#C084FC] font-mono text-xs tracking-[0.2em] uppercase">
+              Let's Connect
+            </span>
+          </div>
+          <h2 className="text-4xl md:text-6xl font-display font-bold mb-6 text-[#F5F3FF]">
+            Get In <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7B2EFF] to-[#B026FF]">Touch</span>
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-[#22D3EE] to-[#8B5CF6] mx-auto mb-4"></div>
-          <p className="text-[#94A3B8] max-w-2xl mx-auto">
-            Have a project in mind or want to collaborate? Feel free to reach out!
+          <p className="text-[#A59BB5] max-w-2xl mx-auto text-lg">
+            Have a project in mind or want to collaborate? Feel free to reach out. I'm always open to discussing new opportunities.
           </p>
         </motion.div>
 
-        <div className="grid md:grid-cols-2 gap-8">
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-start">
+          {/* Contact Info Side */}
           <motion.div
             initial={{ opacity: 0, x: -50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
+            className="space-y-8"
           >
-            <div className="mb-8">
-              <h3 className="text-2xl text-[#E2E8F0] mb-6">Let's work together</h3>
-              <p className="text-[#94A3B8] mb-6">
-                I'm always interested in hearing about new projects and opportunities. Whether you need a Laravel expert for your team or have a project in mind, let's connect!
+            <div>
+              <h3 className="text-3xl font-display font-semibold text-[#F5F3FF] mb-4">Let's work together</h3>
+              <p className="text-[#A59BB5] leading-relaxed mb-8">
+                I'm currently available to take on new projects. Whether you need a backend built from scratch, or an entire web application shipped fast, I'd love to hear about it.
               </p>
+            </div>
 
-              <div className="space-y-4 mb-8">
-                {contactInfo.map((info, index) => (
-                  <div key={index} className="flex items-center gap-4 text-[#94A3B8]">
-                    <div className="p-3 bg-gradient-to-br from-[#22D3EE]/10 to-[#8B5CF6]/10 rounded-lg border border-[#22D3EE]/20 text-[#22D3EE]">
-                      {info.icon}
-                    </div>
-                    <div>
-                      <p className="text-sm text-[#94A3B8]">{info.title}</p>
-                      {info.link ? (
-                        <a href={info.link} className="text-[#E2E8F0] hover:text-[#22D3EE] transition-colors">
-                          {info.value}
-                        </a>
-                      ) : (
-                        <p className="text-[#E2E8F0]">{info.value}</p>
-                      )}
-                    </div>
+            <div className="space-y-6">
+              {contactInfo.map((info, index) => (
+                <div key={index} className="flex items-center gap-5 group">
+                  <div className="flex-shrink-0 w-12 h-12 flex items-center justify-center rounded-xl bg-[#0B0215]/50 border border-[#7B2EFF]/20 text-[#C084FC] group-hover:bg-[#7B2EFF]/10 group-hover:border-[#7B2EFF]/40 transition-all duration-300 backdrop-blur-sm">
+                    {info.icon}
                   </div>
-                ))}
-              </div>
+                  <div>
+                    <p className="text-sm font-mono tracking-wide text-[#A59BB5] mb-1">{info.title}</p>
+                    {info.link ? (
+                      <a href={info.link} className="text-[#F5F3FF] hover:text-[#C084FC] transition-colors text-lg">
+                        {info.value}
+                      </a>
+                    ) : (
+                      <p className="text-[#F5F3FF] text-lg">{info.value}</p>
+                    )}
+                  </div>
+                </div>
+              ))}
+            </div>
 
+            <div className="pt-6 border-t border-[#7B2EFF]/10">
+              <p className="text-sm font-mono tracking-wide text-[#A59BB5] mb-4">SOCIALS</p>
               <div className="flex gap-4">
                 <a
                   href="https://github.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-3 bg-gradient-to-br from-[#1E293B] to-[#0F172A] rounded-lg border border-[#22D3EE]/20 hover:border-[#22D3EE]/50 text-[#E2E8F0] hover:text-[#22D3EE] transition-all"
+                  className="w-12 h-12 flex items-center justify-center rounded-xl bg-[#0B0215]/50 border border-[#7B2EFF]/20 text-[#A59BB5] hover:text-[#F5F3FF] hover:bg-[#7B2EFF]/20 hover:border-[#7B2EFF]/50 transition-all duration-300 backdrop-blur-sm hover:-translate-y-1"
                 >
-                  <Github size={24} />
+                  <Github size={22} />
                 </a>
                 <a
                   href="https://linkedin.com"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="p-3 bg-gradient-to-br from-[#1E293B] to-[#0F172A] rounded-lg border border-[#22D3EE]/20 hover:border-[#22D3EE]/50 text-[#E2E8F0] hover:text-[#22D3EE] transition-all"
+                  className="w-12 h-12 flex items-center justify-center rounded-xl bg-[#0B0215]/50 border border-[#7B2EFF]/20 text-[#A59BB5] hover:text-[#F5F3FF] hover:bg-[#7B2EFF]/20 hover:border-[#7B2EFF]/50 transition-all duration-300 backdrop-blur-sm hover:-translate-y-1"
                 >
-                  <Linkedin size={24} />
-                </a>
-                <a
-                  href="mailto:prakash.dev@example.com"
-                  className="p-3 bg-gradient-to-br from-[#1E293B] to-[#0F172A] rounded-lg border border-[#22D3EE]/20 hover:border-[#22D3EE]/50 text-[#E2E8F0] hover:text-[#22D3EE] transition-all"
-                >
-                  <Mail size={24} />
+                  <Linkedin size={22} />
                 </a>
               </div>
             </div>
           </motion.div>
 
+          {/* Form Side */}
           <motion.div
             initial={{ opacity: 0, x: 50 }}
             whileInView={{ opacity: 1, x: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.6 }}
           >
-            <form onSubmit={handleSubmit} className="bg-gradient-to-br from-[#1E293B] to-[#0F172A] p-8 rounded-xl border border-[#22D3EE]/20">
-              {isSubmitted ? (
-                <motion.div
-                  initial={{ scale: 0 }}
-                  animate={{ scale: 1 }}
-                  className="h-full flex flex-col items-center justify-center text-center py-12"
-                >
-                  <div className="w-20 h-20 bg-gradient-to-br from-[#22D3EE] to-[#8B5CF6] rounded-full flex items-center justify-center mb-6">
-                    <Send className="w-10 h-10 text-white" />
-                  </div>
-                  <h3 className="text-2xl text-[#E2E8F0] mb-2">Message Sent!</h3>
-                  <p className="text-[#94A3B8]">Thank you for reaching out. I'll get back to you soon!</p>
-                </motion.div>
-              ) : (
-                <>
-                  <div className="mb-6">
-                    <label htmlFor="name" className="block text-[#E2E8F0] mb-2">
-                      Name
-                    </label>
-                    <input
-                      type="text"
-                      id="name"
-                      value={formData.name}
-                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                      required
-                      className="w-full px-4 py-3 bg-[#0F172A]/50 border border-[#22D3EE]/20 rounded-lg text-[#E2E8F0] focus:border-[#22D3EE]/50 focus:outline-none transition-colors"
-                      placeholder="Your name"
-                    />
-                  </div>
+            <div className="relative p-[1px] rounded-2xl overflow-hidden group">
+              {/* Form border gradient */}
+              <div className="absolute inset-0 bg-gradient-to-b from-[#7B2EFF]/30 to-transparent group-hover:from-[#7B2EFF]/50 transition-colors duration-500 rounded-2xl" />
+              
+              <div className="relative bg-[#0B0215]/60 backdrop-blur-[28px] p-8 md:p-10 rounded-2xl">
+                <form onSubmit={handleSubmit} className="relative z-10">
+                  {isSubmitted ? (
+                    <motion.div
+                      initial={{ scale: 0.9, opacity: 0 }}
+                      animate={{ scale: 1, opacity: 1 }}
+                      className="h-full min-h-[400px] flex flex-col items-center justify-center text-center py-12"
+                    >
+                      <div className="w-20 h-20 bg-gradient-to-br from-[#7B2EFF] to-[#B026FF] rounded-full flex items-center justify-center mb-6 shadow-[0_0_40px_rgba(123,46,255,0.4)]">
+                        <Send className="w-8 h-8 text-white" />
+                      </div>
+                      <h3 className="text-3xl font-display font-semibold text-[#F5F3FF] mb-3">Message Sent!</h3>
+                      <p className="text-[#A59BB5] max-w-xs mx-auto">Thank you for reaching out. I'll get back to you as soon as possible.</p>
+                    </motion.div>
+                  ) : (
+                    <>
+                      <div className="mb-6">
+                        <label htmlFor="name" className="block text-sm font-mono tracking-wide text-[#A59BB5] mb-2">
+                          NAME
+                        </label>
+                        <input
+                          type="text"
+                          id="name"
+                          value={formData.name}
+                          onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                          required
+                          className="w-full px-5 py-4 bg-[#05010A]/80 border border-[#7B2EFF]/10 rounded-xl text-[#F5F3FF] focus:border-[#7B2EFF]/50 focus:ring-1 focus:ring-[#7B2EFF]/50 focus:outline-none transition-all placeholder:text-[#A59BB5]/50"
+                          placeholder="John Doe"
+                        />
+                      </div>
 
-                  <div className="mb-6">
-                    <label htmlFor="email" className="block text-[#E2E8F0] mb-2">
-                      Email
-                    </label>
-                    <input
-                      type="email"
-                      id="email"
-                      value={formData.email}
-                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                      required
-                      className="w-full px-4 py-3 bg-[#0F172A]/50 border border-[#22D3EE]/20 rounded-lg text-[#E2E8F0] focus:border-[#22D3EE]/50 focus:outline-none transition-colors"
-                      placeholder="your.email@example.com"
-                    />
-                  </div>
+                      <div className="mb-6">
+                        <label htmlFor="email" className="block text-sm font-mono tracking-wide text-[#A59BB5] mb-2">
+                          EMAIL
+                        </label>
+                        <input
+                          type="email"
+                          id="email"
+                          value={formData.email}
+                          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                          required
+                          className="w-full px-5 py-4 bg-[#05010A]/80 border border-[#7B2EFF]/10 rounded-xl text-[#F5F3FF] focus:border-[#7B2EFF]/50 focus:ring-1 focus:ring-[#7B2EFF]/50 focus:outline-none transition-all placeholder:text-[#A59BB5]/50"
+                          placeholder="john@example.com"
+                        />
+                      </div>
 
-                  <div className="mb-6">
-                    <label htmlFor="message" className="block text-[#E2E8F0] mb-2">
-                      Message
-                    </label>
-                    <textarea
-                      id="message"
-                      value={formData.message}
-                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                      required
-                      rows={6}
-                      className="w-full px-4 py-3 bg-[#0F172A]/50 border border-[#22D3EE]/20 rounded-lg text-[#E2E8F0] focus:border-[#22D3EE]/50 focus:outline-none transition-colors resize-none"
-                      placeholder="Tell me about your project..."
-                    />
-                  </div>
+                      <div className="mb-8">
+                        <label htmlFor="message" className="block text-sm font-mono tracking-wide text-[#A59BB5] mb-2">
+                          MESSAGE
+                        </label>
+                        <textarea
+                          id="message"
+                          value={formData.message}
+                          onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                          required
+                          rows={5}
+                          className="w-full px-5 py-4 bg-[#05010A]/80 border border-[#7B2EFF]/10 rounded-xl text-[#F5F3FF] focus:border-[#7B2EFF]/50 focus:ring-1 focus:ring-[#7B2EFF]/50 focus:outline-none transition-all placeholder:text-[#A59BB5]/50 resize-none"
+                          placeholder="Tell me about your project..."
+                        />
+                      </div>
 
-                  <button
-                    type="submit"
-                    className="w-full py-4 bg-gradient-to-r from-[#22D3EE] to-[#8B5CF6] text-white rounded-lg hover:shadow-lg hover:shadow-[#22D3EE]/50 transition-all duration-300 flex items-center justify-center gap-2 group"
-                  >
-                    <span>Send Message</span>
-                    <Send className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
-                  </button>
-                </>
-              )}
-            </form>
+                      <button
+                        type="submit"
+                        className="w-full py-4 bg-gradient-to-r from-[#7B2EFF] to-[#B026FF] text-[#F5F3FF] font-semibold rounded-xl hover:shadow-[0_8px_30px_rgba(123,46,255,0.3)] transition-all duration-300 flex items-center justify-center gap-2 group hover:-translate-y-[1px]"
+                      >
+                        <span>Send Message</span>
+                        <Send className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
+                      </button>
+                    </>
+                  )}
+                </form>
+              </div>
+            </div>
           </motion.div>
         </div>
       </div>
     </section>
   );
 }
+

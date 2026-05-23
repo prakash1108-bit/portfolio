@@ -14,7 +14,7 @@ export default function Projects() {
         'Real-time API-based retrieval',
       ],
       icon: <Brain className="w-6 h-6" />,
-      gradient: 'from-[#22D3EE] to-[#8B5CF6]',
+      gradient: 'from-[#7B2EFF] to-[#9F5BFF]',
       highlight: 'Performance: 98% accuracy, <100ms response time',
     },
     {
@@ -28,7 +28,7 @@ export default function Projects() {
         'Real-time analytics dashboard',
       ],
       icon: <Database className="w-6 h-6" />,
-      gradient: 'from-[#8B5CF6] to-[#EC4899]',
+      gradient: 'from-[#9F5BFF] to-[#C084FC]',
       highlight: 'Architecture: Handles 10K+ concurrent users',
     },
     {
@@ -42,7 +42,7 @@ export default function Projects() {
         'Comprehensive API documentation',
       ],
       icon: <Zap className="w-6 h-6" />,
-      gradient: 'from-[#EC4899] to-[#F59E0B]',
+      gradient: 'from-[#C084FC] to-[#B026FF]',
       highlight: 'Optimization: 70% cost reduction via caching',
     },
     {
@@ -56,13 +56,13 @@ export default function Projects() {
         'Advanced product filtering',
       ],
       icon: <Database className="w-6 h-6" />,
-      gradient: 'from-[#10B981] to-[#22D3EE]',
+      gradient: 'from-[#B026FF] to-[#7B2EFF]',
       highlight: 'Scale: Processing 5K+ orders daily',
     },
   ];
 
   return (
-    <section id="projects" className="py-20 px-4 bg-gradient-to-b from-[#1E293B] to-[#0F172A]">
+    <section id="projects" className="py-20 px-4 bg-gradient-to-b from-[#0B0215] to-[#140028]">
       <div className="max-w-7xl mx-auto">
         <motion.div
           initial={{ opacity: 0, y: 30 }}
@@ -71,11 +71,11 @@ export default function Projects() {
           transition={{ duration: 0.6 }}
           className="text-center mb-16"
         >
-          <h2 className="text-4xl md:text-5xl mb-4 bg-gradient-to-r from-[#22D3EE] to-[#8B5CF6] bg-clip-text text-transparent">
+          <h2 className="text-4xl md:text-5xl mb-4 bg-gradient-to-r from-[#7B2EFF] to-[#B026FF] bg-clip-text text-transparent">
             Featured Projects
           </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-[#22D3EE] to-[#8B5CF6] mx-auto mb-4"></div>
-          <p className="text-[#94A3B8] max-w-2xl mx-auto">
+          <div className="w-20 h-1 bg-gradient-to-r from-[#7B2EFF] to-[#B026FF] mx-auto mb-4"></div>
+          <p className="text-[#A59BB5] max-w-2xl mx-auto">
             A showcase of production-ready applications demonstrating expertise in backend architecture, AI integration, and scalable system design.
           </p>
         </motion.div>
@@ -88,9 +88,9 @@ export default function Projects() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true }}
               transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="group relative bg-gradient-to-br from-[#1E293B] to-[#0F172A] rounded-xl border border-[#22D3EE]/20 hover:border-[#22D3EE]/50 transition-all duration-300 overflow-hidden"
+              className="group relative bg-gradient-to-br from-[#05010A] to-[#0B0215] rounded-xl border border-[#7B2EFF]/20 hover:border-[#7B2EFF]/50 transition-all duration-300 overflow-hidden hover:shadow-lg hover:shadow-[#7B2EFF]/20"
             >
-              <div className={`absolute inset-0 bg-gradient-to-br ${project.gradient} opacity-0 group-hover:opacity-5 transition-opacity duration-300`}></div>
+              <div className={`absolute inset-0 bg-gradient-to-br ${project.gradient} opacity-0 group-hover:opacity-10 transition-opacity duration-300`}></div>
 
               <div className="relative p-6">
                 <div className="flex items-start justify-between mb-4">
@@ -98,33 +98,33 @@ export default function Projects() {
                     {project.icon}
                   </div>
                   <div className="flex gap-2">
-                    <button className="p-2 text-[#94A3B8] hover:text-[#22D3EE] transition-colors">
+                    <button className="p-2 text-[#A59BB5] hover:text-[#C084FC] transition-colors">
                       <Github size={20} />
                     </button>
-                    <button className="p-2 text-[#94A3B8] hover:text-[#22D3EE] transition-colors">
+                    <button className="p-2 text-[#A59BB5] hover:text-[#C084FC] transition-colors">
                       <ExternalLink size={20} />
                     </button>
                   </div>
                 </div>
 
-                <h3 className="text-2xl text-[#E2E8F0] mb-3">{project.title}</h3>
-                <p className="text-[#94A3B8] mb-4 leading-relaxed">{project.description}</p>
+                <h3 className="text-2xl text-[#F5F3FF] mb-3">{project.title}</h3>
+                <p className="text-[#A59BB5] mb-4 leading-relaxed">{project.description}</p>
 
                 <div className="mb-4">
-                  <h4 className="text-[#22D3EE] text-sm mb-2">Key Features:</h4>
+                  <h4 className="text-[#C084FC] text-sm mb-2">Key Features:</h4>
                   <ul className="space-y-1">
                     {project.features.map((feature, idx) => (
-                      <li key={idx} className="text-[#94A3B8] text-sm flex items-start gap-2">
-                        <span className="text-[#22D3EE] mt-1">▸</span>
+                      <li key={idx} className="text-[#A59BB5] text-sm flex items-start gap-2">
+                        <span className="text-[#7B2EFF] mt-1">▸</span>
                         <span>{feature}</span>
                       </li>
                     ))}
                   </ul>
                 </div>
 
-                <div className="mb-4 p-3 bg-[#0F172A]/50 rounded-lg border border-[#22D3EE]/10">
-                  <p className="text-[#22D3EE] text-sm">
-                    <span className="text-[#94A3B8]">⚡</span> {project.highlight}
+                <div className="mb-4 p-3 bg-[#05010A]/60 rounded-lg border border-[#7B2EFF]/10">
+                  <p className="text-[#D8C7FF] text-sm">
+                    <span className="text-[#7B2EFF]">⚡</span> {project.highlight}
                   </p>
                 </div>
 
@@ -132,14 +132,14 @@ export default function Projects() {
                   {project.tech.map((tech, idx) => (
                     <span
                       key={idx}
-                      className="px-3 py-1 bg-[#0F172A]/50 text-[#22D3EE] text-sm rounded-full border border-[#22D3EE]/20"
+                      className="px-3 py-1 bg-[#05010A]/60 text-[#C084FC] text-sm rounded-full border border-[#7B2EFF]/20"
                     >
                       {tech}
                     </span>
                   ))}
                 </div>
 
-                <button className="mt-6 w-full py-3 bg-gradient-to-r from-[#22D3EE]/10 to-[#8B5CF6]/10 border border-[#22D3EE]/30 text-[#22D3EE] rounded-lg hover:from-[#22D3EE]/20 hover:to-[#8B5CF6]/20 transition-all duration-300 group-hover:border-[#22D3EE]/50">
+                <button className="mt-6 w-full py-3 bg-gradient-to-r from-[#7B2EFF]/10 to-[#B026FF]/10 border border-[#7B2EFF]/30 text-[#D8C7FF] rounded-lg hover:from-[#7B2EFF]/20 hover:to-[#B026FF]/20 transition-all duration-300 group-hover:border-[#7B2EFF]/50 group-hover:text-[#F5F3FF]">
                   View Details →
                 </button>
               </div>
