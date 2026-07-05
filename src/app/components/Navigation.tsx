@@ -1,5 +1,6 @@
 import { useState, useEffect } from 'react';
 import { Menu, X } from 'lucide-react';
+import GlassSurface from './GlassSurface';
 
 export default function Navigation() {
   const [isScrolled, setIsScrolled] = useState(false);
@@ -69,11 +70,11 @@ export default function Navigation() {
           padding: 0 24px;
           border-radius: 18px;
           background: rgba(11, 2, 21, 0.52);
-          backdrop-filter: blur(28px) saturate(180%);
-          -webkit-backdrop-filter: blur(28px) saturate(180%);
           border: 0.5px solid rgba(123, 46, 255, 0.2);
           box-shadow:
             0 4px 32px rgba(123, 46, 255, 0.15),
+            0 0 2px 1px rgba(255, 255, 255, 0.15) inset,
+            0 0 10px 4px rgba(255, 255, 255, 0.05) inset,
             inset 0 1px 0 rgba(192, 132, 252, 0.1);
           transition:
             background 0.4s cubic-bezier(.4,0,.2,1),
@@ -87,7 +88,14 @@ export default function Navigation() {
           box-shadow:
             0 8px 48px rgba(123, 46, 255, 0.25),
             0 0 0 0.5px rgba(123, 46, 255, 0.2),
+            0 0 2px 1px rgba(255, 255, 255, 0.25) inset,
+            0 0 10px 4px rgba(255, 255, 255, 0.1) inset,
             inset 0 1px 0 rgba(192, 132, 252, 0.15);
+        }
+
+        .nav-bar .glass-surface__content {
+          justify-content: space-between;
+          padding: 0 24px;
         }
 
         /* ── logo ── */
@@ -196,19 +204,28 @@ export default function Navigation() {
           left: 16px;
           right: 16px;
           background: rgba(11, 2, 21, 0.95);
-          backdrop-filter: blur(32px) saturate(180%);
-          -webkit-backdrop-filter: blur(32px) saturate(180%);
           border: 0.5px solid rgba(123, 46, 255, 0.25);
           border-radius: 18px;
           padding: 8px;
           z-index: 9998;
-          box-shadow: 0 20px 60px rgba(123, 46, 255, 0.25);
+          box-shadow:
+            0 20px 60px rgba(123, 46, 255, 0.25),
+            0 0 2px 1px rgba(255, 255, 255, 0.15) inset;
           opacity: 0;
           transform: translateY(-8px) scale(0.98);
           pointer-events: none;
           transition:
             opacity 0.22s cubic-bezier(.4,0,.2,1),
             transform 0.22s cubic-bezier(.4,0,.2,1);
+        }
+
+        .mobile-menu .glass-surface__content {
+          display: flex;
+          flex-direction: column;
+          align-items: stretch;
+          padding: 8px;
+          height: auto;
+          width: 100%;
         }
         .mobile-menu.open {
           opacity: 1;
@@ -267,8 +284,15 @@ export default function Navigation() {
 
       {/* ── Pill Nav ── */}
       <div className="nav-pill">
-        <div className={`nav-bar${isScrolled ? ' scrolled' : ''}`}>
-
+        <GlassSurface
+          width="100%"
+          height={54}
+          borderRadius={18}
+          blur={isScrolled ? 20 : 14}
+          saturation={1.6}
+          brightness={55}
+          className={`nav-bar${isScrolled ? ' scrolled' : ''}`}
+        >
           {/* Logo */}
           <div className="nav-logo">
             <span className="br">&lt;</span>
@@ -305,11 +329,19 @@ export default function Navigation() {
               {isMobileMenuOpen ? <X size={18} /> : <Menu size={18} />}
             </button>
           </div>
-        </div>
+        </GlassSurface>
       </div>
 
       {/* ── Mobile dropdown ── */}
-      <div className={`mobile-menu${isMobileMenuOpen ? ' open' : ''}`}>
+      <GlassSurface
+        width="calc(100% - 32px)"
+        height="auto"
+        borderRadius={18}
+        blur={18}
+        saturation={1.6}
+        brightness={55}
+        className={`mobile-menu${isMobileMenuOpen ? ' open' : ''}`}
+      >
         {navItems.map((item) => (
           <a
             key={item.name}
@@ -330,7 +362,7 @@ export default function Navigation() {
         >
           Contact
         </a>
-      </div>
+      </GlassSurface>
     </>
   );
 }

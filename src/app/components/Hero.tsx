@@ -8,7 +8,11 @@ import FloatingElement from './FloatingElement';
 
 export default function Hero() {
   const containerRef = useRef<HTMLElement>(null);
-  const { x, y } = useMousePosition(containerRef);
+  const { x, y, normalizedX, normalizedY } = useMousePosition(containerRef);
+
+  // Gentle 3D rotation based on mouse position relative to container
+  const rotateX = (normalizedY - 0.5) * -15; // -7.5 to 7.5 degrees
+  const rotateY = (normalizedX - 0.5) * 15;  // -7.5 to 7.5 degrees
 
   const scrambledName = useTextScramble({
     text: 'Prakash',
@@ -79,123 +83,167 @@ export default function Hero() {
         </FloatingElement>
       </div>
 
-      {/* ── MAIN CONTENT — fully centered ── */}
-      <motion.div
-        className="relative z-10 flex flex-col items-center text-center px-6 max-w-4xl mx-auto"
-        variants={containerVariants}
-        initial="hidden"
-        animate="visible"
-      >
-        {/* Status badge */}
-        <motion.div variants={itemVariants} className="flex items-center gap-2 mb-8">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#7B2EFF] opacity-75" />
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-[#7B2EFF]" />
-          </span>
-          <span className="text-[#C084FC] font-mono text-xs tracking-[0.25em] uppercase">
-            Available for new projects
-          </span>
-        </motion.div>
-
-        {/* Greeting + Name */}
-        <motion.h1
-          variants={itemVariants}
-          className="font-display text-6xl md:text-8xl lg:text-9xl font-bold text-[#F5F3FF] leading-[1.05] mb-6"
-        >
-          <span className="block text-[#D8C7FF] text-3xl md:text-4xl font-light tracking-wide mb-3">
-            Hello, I'm
-          </span>
-          <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7B2EFF] via-[#9F5BFF] to-[#C084FC]">
-            {scrambledName}
-          </span>
-        </motion.h1>
-
-        {/* Role tag line */}
-        <motion.div variants={itemVariants} className="flex flex-wrap justify-center gap-3 mb-8">
-          {['Backend Engineer', 'Laravel Expert', 'AI Integration'].map((tag) => (
-            <span
-              key={tag}
-              className="px-4 py-1.5 rounded-full border border-[#7B2EFF]/30 bg-[#0B0215]/60 text-[#D8C7FF] text-sm font-mono tracking-wide backdrop-blur-sm"
-            >
-              {tag}
-            </span>
-          ))}
-        </motion.div>
-
-        {/* Bio — human, personal */}
-        <motion.p
-          variants={itemVariants}
-          className="text-lg md:text-xl text-[#A59BB5] max-w-2xl mb-4 leading-[1.85]"
-        >
-          I've spent the last few years obsessing over one thing — building backend systems that
-          actually hold up when things get real. Whether it's a complex API, a Laravel monolith
-          crying for structure, or getting AI to do something genuinely useful, I enjoy making it work cleanly.
-        </motion.p>
-
-        <motion.p
-          variants={itemVariants}
-          className="text-base text-[#A59BB5]/80 max-w-xl mb-12 leading-relaxed italic"
-        >
-          I'm not here to write beautiful code for its own sake. I'm here to solve real problems —
-          the kind that matter to the people using what I build.
-        </motion.p>
-
-        {/* CTA Buttons */}
-        <motion.div variants={itemVariants} className="flex flex-wrap justify-center gap-4 mb-12">
-          <MagneticButton
-            as="a"
-            href="#projects"
-            className="px-8 py-4 bg-gradient-to-r from-[#7B2EFF] to-[#B026FF] text-[#F5F3FF] rounded-full font-semibold hover:opacity-90 transition-opacity shadow-xl shadow-[#7B2EFF]/25"
-          >
-            See What I've Built
-          </MagneticButton>
-
-          <MagneticButton
-            as="button"
-            className="px-8 py-4 border border-[#7B2EFF]/40 text-[#D8C7FF] rounded-full font-semibold bg-[#0B0215]/50 hover:bg-[#7B2EFF]/20 hover:border-[#7B2EFF] transition-all flex items-center gap-2 backdrop-blur-sm shadow-lg shadow-[#7B2EFF]/10"
-          >
-            <FileText size={17} />
-            Download CV
-          </MagneticButton>
-        </motion.div>
-
-        {/* Divider + Socials */}
+      {/* ── MAIN CONTENT — Responsive Split Grid ── */}
+      <div className="relative z-10 w-full max-w-7xl mx-auto px-6 py-24 lg:py-0 grid grid-cols-1 lg:grid-cols-12 gap-16 lg:gap-8 items-center min-h-screen">
+        
+        {/* Left column: Bio & Text Content */}
         <motion.div
-          variants={itemVariants}
-          className="flex items-center gap-6"
+          className="lg:col-span-7 flex flex-col items-center text-center lg:items-start lg:text-left order-2 lg:order-1"
+          variants={containerVariants}
+          initial="hidden"
+          animate="visible"
         >
-          <span className="h-[1px] w-10 bg-[#7B2EFF]/30" />
-          <a
-            href="#"
-            aria-label="GitHub"
-            className="text-[#A59BB5] hover:text-[#C084FC] transition-colors duration-300"
+          {/* Greeting + Name */}
+          <motion.h1
+            variants={itemVariants}
+            className="font-display text-5xl md:text-7xl lg:text-8xl font-bold text-[#F5F3FF] leading-[1.05] mb-6"
           >
-            <Github size={22} />
-          </a>
-          <a
-            href="#"
-            aria-label="LinkedIn"
-            className="text-[#A59BB5] hover:text-[#C084FC] transition-colors duration-300"
+            <span className="block text-[#D8C7FF] text-2xl md:text-3xl font-light tracking-wide mb-3">
+              Hello, I'm
+            </span>
+            <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7B2EFF] via-[#9F5BFF] to-[#C084FC]">
+              {scrambledName}
+            </span>
+          </motion.h1>
+
+          {/* Role tag line */}
+          <motion.div variants={itemVariants} className="flex flex-wrap justify-center lg:justify-start gap-3 mb-8">
+            {['Backend Engineer', 'Laravel Expert', 'AI Integration'].map((tag) => (
+              <span
+                key={tag}
+                className="px-4 py-1.5 rounded-full border border-[#7B2EFF]/30 bg-[#0B0215]/60 text-[#D8C7FF] text-sm font-mono tracking-wide backdrop-blur-sm"
+              >
+                {tag}
+              </span>
+            ))}
+          </motion.div>
+
+          {/* Bio — human, personal */}
+          <motion.p
+            variants={itemVariants}
+            className="text-lg md:text-xl text-[#A59BB5] max-w-2xl mb-4 leading-[1.85]"
           >
-            <Linkedin size={22} />
-          </a>
-          <a
-            href="mailto:hello@prakash.dev"
-            aria-label="Email"
-            className="text-[#A59BB5] hover:text-[#C084FC] transition-colors duration-300"
+            I've spent the last few years obsessing over one thing — building backend systems that
+            actually hold up when things get real. Whether it's a complex API, a Laravel monolith
+            crying for structure, or getting AI to do something genuinely useful, I enjoy making it work cleanly.
+          </motion.p>
+
+          <motion.p
+            variants={itemVariants}
+            className="text-base text-[#A59BB5]/80 max-w-xl mb-12 leading-relaxed italic"
           >
-            <Mail size={22} />
-          </a>
-          <span className="h-[1px] w-10 bg-[#7B2EFF]/30" />
+            I'm not here to write beautiful code for its own sake. I'm here to solve real problems —
+            the kind that matter to the people using what I build.
+          </motion.p>
+
+          {/* CTA Buttons */}
+          <motion.div variants={itemVariants} className="flex flex-wrap justify-center lg:justify-start gap-4 mb-12">
+            <MagneticButton
+              as="a"
+              href="#projects"
+              className="px-8 py-4 bg-gradient-to-r from-[#7B2EFF] to-[#B026FF] text-[#F5F3FF] rounded-full font-semibold hover:opacity-90 transition-opacity shadow-xl shadow-[#7B2EFF]/25"
+            >
+              See What I've Built
+            </MagneticButton>
+
+            <MagneticButton
+              as="button"
+              className="px-8 py-4 border border-[#7B2EFF]/40 text-[#D8C7FF] rounded-full font-semibold bg-[#0B0215]/50 hover:bg-[#7B2EFF]/20 hover:border-[#7B2EFF] transition-all flex items-center gap-2 backdrop-blur-sm shadow-lg shadow-[#7B2EFF]/10"
+            >
+              <FileText size={17} />
+              Download CV
+            </MagneticButton>
+          </motion.div>
+
+          {/* Divider + Socials */}
+          <motion.div
+            variants={itemVariants}
+            className="flex items-center justify-center lg:justify-start gap-6 w-full"
+          >
+            <span className="h-[1px] w-10 bg-[#7B2EFF]/30" />
+            <a
+              href="#"
+              aria-label="GitHub"
+              className="text-[#A59BB5] hover:text-[#C084FC] transition-colors duration-300"
+            >
+              <Github size={22} />
+            </a>
+            <a
+              href="#"
+              aria-label="LinkedIn"
+              className="text-[#A59BB5] hover:text-[#C084FC] transition-colors duration-300"
+            >
+              <Linkedin size={22} />
+            </a>
+            <a
+              href="mailto:hello@prakash.dev"
+              aria-label="Email"
+              className="text-[#A59BB5] hover:text-[#C084FC] transition-colors duration-300"
+            >
+              <Mail size={22} />
+            </a>
+            <span className="h-[1px] w-10 bg-[#7B2EFF]/30" />
+          </motion.div>
         </motion.div>
-      </motion.div>
+
+        {/* Right column: Interactive 3D Card Display */}
+        <motion.div
+          className="lg:col-span-5 flex justify-center items-center relative min-h-[320px] lg:min-h-[450px] w-full order-1 lg:order-2"
+          initial={{ opacity: 0, scale: 0.85 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 1.2, ease: [0.16, 1, 0.3, 1] }}
+        >
+          {/* Cyber glow background */}
+          <div className="absolute w-[280px] h-[280px] bg-[#7B2EFF]/15 rounded-full blur-[80px] animate-pulse pointer-events-none" />
+
+          {/* Perspective wrap for 3D tilt */}
+          <div className="relative w-full max-w-[380px] aspect-square [perspective:1200px] flex items-center justify-center">
+            <motion.div
+              style={{
+                rotateX,
+                rotateY,
+                transformStyle: 'preserve-3d',
+              }}
+              animate={{
+                y: [0, -12, 0],
+              }}
+              transition={{
+                repeat: Infinity,
+                duration: 6,
+                ease: 'easeInOut',
+              }}
+              className="w-[88%] h-[88%] relative rounded-3xl border border-[#7B2EFF]/35 bg-gradient-to-br from-[#120626]/85 to-[#05010A]/95 p-1.5 backdrop-blur-md shadow-2xl shadow-[#7B2EFF]/20 overflow-hidden flex items-center justify-center group"
+            >
+              {/* Inner futuristic border flash */}
+              <div className="absolute inset-0 bg-gradient-to-tr from-transparent via-[#7B2EFF]/5 to-transparent pointer-events-none" />
+
+              {/* 3D Image Asset */}
+              <img
+                src="/images/hero-3d.png"
+                alt="Cybernetic Core 3D Abstract Render"
+                className="w-full h-full object-cover rounded-2xl transform scale-102 group-hover:scale-105 transition-transform duration-700 select-none"
+                style={{
+                  transform: 'translateZ(25px)',
+                }}
+              />
+
+              {/* Tech corner accents */}
+              <div className="absolute top-4 left-4 w-4 h-4 border-t-2 border-l-2 border-[#C084FC]/60" />
+              <div className="absolute top-4 right-4 w-4 h-4 border-t-2 border-r-2 border-[#C084FC]/60" />
+              <div className="absolute bottom-4 left-4 w-4 h-4 border-b-2 border-l-2 border-[#C084FC]/60" />
+              <div className="absolute bottom-4 right-4 w-4 h-4 border-b-2 border-r-2 border-[#C084FC]/60" />
+            </motion.div>
+          </div>
+        </motion.div>
+
+      </div>
 
       {/* Scroll indicator */}
       <motion.div
         initial={{ opacity: 0 }}
         animate={{ opacity: 1 }}
         transition={{ delay: 2.8, duration: 1 }}
-        className="absolute bottom-10 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2"
+        className="absolute bottom-8 left-1/2 -translate-x-1/2 flex flex-col items-center gap-2 z-10 pointer-events-none"
       >
         <span className="text-[9px] font-mono uppercase tracking-[0.35em] text-[#A59BB5]">
           Scroll
