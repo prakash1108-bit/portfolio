@@ -3,16 +3,29 @@ import { Menu, X } from 'lucide-react';
 import GlassSurface from './GlassSurface';
 
 export default function Navigation() {
+  const [isVisible, setIsVisible] = useState(false);
   const [isScrolled, setIsScrolled] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
   const [activeItem, setActiveItem] = useState('Home');
 
   useEffect(() => {
     const handleScroll = () => {
+      const heroHeight = window.innerHeight;
+      // Show navbar only after crossing the Hero section
+      // Provide a buffer of 120px so it transitions in smoothly as the hero section starts exiting
+      setIsVisible(window.scrollY >= heroHeight - 120);
       setIsScrolled(window.scrollY > 30);
     };
+
+    // Run once on mount to set initial state
+    handleScroll();
+
     window.addEventListener('scroll', handleScroll, { passive: true });
-    return () => window.removeEventListener('scroll', handleScroll);
+    window.addEventListener('resize', handleScroll);
+    return () => {
+      window.removeEventListener('scroll', handleScroll);
+      window.removeEventListener('resize', handleScroll);
+    };
   }, []);
 
   useEffect(() => {
@@ -23,6 +36,12 @@ export default function Navigation() {
     }
     return () => { document.body.style.overflow = ''; };
   }, [isMobileMenuOpen]);
+
+  useEffect(() => {
+    if (!isVisible) {
+      setIsMobileMenuOpen(false);
+    }
+  }, [isVisible]);
 
   const navItems = [
     { name: 'Home', href: '#home' },
@@ -55,6 +74,17 @@ export default function Navigation() {
           z-index: 9999;
           padding: 14px 24px 0;
           pointer-events: none;
+          
+          /* Start hidden: shifted up by 100% of height + padding, and transparent */
+          transform: translateY(-100%);
+          opacity: 0;
+          transition: transform 0.5s cubic-bezier(0.16, 1, 0.3, 1),
+                      opacity 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        .nav-pill.visible {
+          transform: translateY(0);
+          opacity: 1;
         }
 
         .nav-pill > * { pointer-events: auto; }
@@ -283,7 +313,7 @@ export default function Navigation() {
       `}</style>
 
       {/* ── Pill Nav ── */}
-      <div className="nav-pill">
+      <div className={`nav-pill${isVisible ? ' visible' : ''}`}>
         <GlassSurface
           width="100%"
           height={54}
