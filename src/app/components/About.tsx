@@ -1,12 +1,12 @@
 import { motion } from 'motion/react';
-import { Code2, Zap, Target } from 'lucide-react';
+import { Code2, Zap, Target, Layers } from 'lucide-react';
 
 export default function About() {
   const highlights = [
     {
       icon: <Code2 className="w-8 h-8" />,
       title: '3+ Years Experience',
-      description: 'Professional Laravel development',
+      description: 'Full-stack web & SaaS development',
     },
     {
       icon: <Zap className="w-8 h-8" />,
@@ -17,6 +17,11 @@ export default function About() {
       icon: <Target className="w-8 h-8" />,
       title: 'Scalable Systems Design',
       description: 'Clean architecture principles',
+    },
+    {
+      icon: <Layers className="w-8 h-8" />,
+      title: 'Modern Frontend',
+      description: 'React, TypeScript & NestJS APIs',
     },
   ];
 
@@ -61,18 +66,18 @@ export default function About() {
             transition={{ duration: 0.6 }}
           >
             <p className="text-[#D8C7FF] text-lg leading-relaxed mb-6">
-              I'm a passionate <span className="text-[#C084FC]">Laravel Developer</span> with over 3 years of experience building robust backend systems and AI-powered applications. My expertise lies in crafting clean, scalable architectures that follow Laravel best practices.
+              I'm a <span className="text-[#C084FC]">Full-Stack Software Engineer</span> with 3+ years of experience building scalable web applications, enterprise SaaS products, and AI-powered solutions — from Laravel and NestJS on the backend to React and TypeScript on the front.
             </p>
             <p className="text-[#A59BB5] leading-relaxed mb-6">
-              I specialize in building <span className="text-[#C084FC]">REST APIs</span>, implementing <span className="text-[#C084FC]">RAG systems</span> with embeddings and vector databases like Qdrant, and integrating AI capabilities into production applications.
+              I specialize in building <span className="text-[#C084FC]">REST APIs</span>, implementing <span className="text-[#C084FC]">RAG systems</span> with embeddings and vector databases like PostgreSQL/pgvector and Qdrant, and integrating AI capabilities into production applications.
             </p>
             <p className="text-[#A59BB5] leading-relaxed">
-              My approach is simple: write clean, maintainable code that solves real problems. I believe in leveraging Laravel's official documentation and ecosystem to build solutions that are both elegant and performant.
+              My approach is simple: write clean, maintainable code that solves real problems. I believe in leveraging each framework's ecosystem and conventions to build solutions that are both elegant and performant.
             </p>
           </motion.div>
         </div>
 
-        <div className="grid md:grid-cols-3 gap-6 mt-16">
+        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-16">
           {highlights.map((item, index) => (
             <motion.div
               key={index}

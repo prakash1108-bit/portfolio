@@ -1,63 +1,63 @@
 import { motion } from 'motion/react';
-import { ExternalLink, Github, Zap, Database, Brain } from 'lucide-react';
+import { Lock, Sparkles, Users, CalendarClock } from 'lucide-react';
 
 export default function Projects() {
   const projects = [
     {
-      title: 'Laravel RAG System',
-      description: 'Advanced semantic search engine powered by embeddings and vector database for intelligent document retrieval.',
-      tech: ['Laravel', 'Qdrant', 'AI Embeddings', 'REST API'],
+      title: 'Enterprise AI Knowledge Management Platform',
+      subtitle: 'Artisans Commerce Cloud',
+      description: 'Full-stack enterprise SaaS platform for AI-powered knowledge capture and retrieval, with a premium dark-mode glassmorphism UI across the admin dashboard.',
+      tech: ['React', 'TypeScript', 'Tailwind CSS', 'NestJS', 'PostgreSQL', 'pgvector', 'LLM APIs'],
       features: [
-        'Semantic search using embeddings',
-        'Qdrant vector database integration',
-        'Markdown document ingestion',
-        'Real-time API-based retrieval',
+        'Led a premium UI/UX modernization initiative: dark-mode glassmorphism design system',
+        'Built an in-product AI User Guide — a RAG chatbot ("Ask the Guide")',
+        'pgvector-based semantic search pipeline with cosine-distance threshold gating',
       ],
-      icon: <Brain className="w-6 h-6" />,
+      icon: <Sparkles className="w-6 h-6" />,
       gradient: 'from-[#7B2EFF] to-[#9F5BFF]',
-      highlight: 'Performance: 98% accuracy, <100ms response time',
+      access: 'private' as const,
     },
     {
-      title: 'Multi-Tenant SaaS Platform',
-      description: 'Scalable multi-tenant architecture with isolated databases and dynamic tenant provisioning.',
-      tech: ['Laravel', 'MySQL', 'Redis', 'Queue Jobs'],
+      title: 'BlogPilot',
+      subtitle: 'thirstyDevs infotech',
+      description: 'Blogging platform with AI-powered content generation, built and shipped end-to-end.',
+      tech: ['Laravel', 'MySQL', 'AI Content Generation', 'Bootstrap'],
       features: [
-        'Dynamic tenant database creation',
-        'Role-based access control',
-        'Automated billing integration',
-        'Real-time analytics dashboard',
+        'AI-assisted content generation for blog posts',
+        'Full authoring and publishing workflow',
+        'Owned end-to-end from schema to deployment',
       ],
-      icon: <Database className="w-6 h-6" />,
+      icon: <CalendarClock className="w-6 h-6" />,
       gradient: 'from-[#9F5BFF] to-[#C084FC]',
-      highlight: 'Architecture: Handles 10K+ concurrent users',
+      access: 'none' as const,
     },
     {
-      title: 'AI-Powered Content API',
-      description: 'RESTful API for AI content generation with local model integration and intelligent caching.',
-      tech: ['Laravel', 'Local AI', 'Redis Cache', 'OpenAPI'],
+      title: 'PopSugar',
+      subtitle: 'thirstyDevs infotech',
+      description: 'A Facebook-clone social networking app, built and shipped end-to-end.',
+      tech: ['Laravel', 'MySQL', 'jQuery', 'AJAX'],
       features: [
-        'Local AI model integration',
-        'Smart response caching',
-        'Rate limiting & throttling',
-        'Comprehensive API documentation',
+        'Social feed, profiles, and interactions',
+        'Real-time-feeling UI with AJAX-driven updates',
+        'Owned end-to-end from schema to deployment',
       ],
-      icon: <Zap className="w-6 h-6" />,
+      icon: <Users className="w-6 h-6" />,
       gradient: 'from-[#C084FC] to-[#B026FF]',
-      highlight: 'Optimization: 70% cost reduction via caching',
+      access: 'none' as const,
     },
     {
-      title: 'E-Commerce REST API',
-      description: 'High-performance e-commerce backend with inventory management and payment processing.',
-      tech: ['Laravel', 'MySQL', 'Stripe', 'JWT Auth'],
+      title: 'Event Management Platform',
+      subtitle: 'thirstyDevs infotech',
+      description: 'Event management platform with mobile API integration, built and shipped end-to-end.',
+      tech: ['Laravel', 'MySQL', 'REST APIs', 'Bootstrap'],
       features: [
-        'Secure payment gateway integration',
-        'Real-time inventory tracking',
-        'Order management system',
-        'Advanced product filtering',
+        'Event creation, scheduling, and attendee management',
+        'Mobile API integration for a companion app',
+        'Owned end-to-end from schema to deployment',
       ],
-      icon: <Database className="w-6 h-6" />,
+      icon: <CalendarClock className="w-6 h-6" />,
       gradient: 'from-[#B026FF] to-[#7B2EFF]',
-      highlight: 'Scale: Processing 5K+ orders daily',
+      access: 'none' as const,
     },
   ];
 
@@ -76,7 +76,7 @@ export default function Projects() {
           </h2>
           <div className="w-20 h-1 bg-gradient-to-r from-[#7B2EFF] to-[#B026FF] mx-auto mb-4"></div>
           <p className="text-[#A59BB5] max-w-2xl mx-auto">
-            A showcase of production-ready applications demonstrating expertise in backend architecture, AI integration, and scalable system design.
+            A showcase of production work demonstrating full-stack architecture, AI integration, and scalable system design.
           </p>
         </motion.div>
 
@@ -97,17 +97,16 @@ export default function Projects() {
                   <div className={`p-3 rounded-lg bg-gradient-to-br ${project.gradient} text-white`}>
                     {project.icon}
                   </div>
-                  <div className="flex gap-2">
-                    <button className="p-2 text-[#A59BB5] hover:text-[#C084FC] transition-colors">
-                      <Github size={20} />
-                    </button>
-                    <button className="p-2 text-[#A59BB5] hover:text-[#C084FC] transition-colors">
-                      <ExternalLink size={20} />
-                    </button>
-                  </div>
+                  {project.access === 'private' && (
+                    <span className="flex items-center gap-1.5 px-3 py-1 rounded-full border border-[#7B2EFF]/20 bg-[#05010A]/60 text-[#A59BB5] text-xs font-mono uppercase tracking-wide">
+                      <Lock size={12} />
+                      Private / Client Project
+                    </span>
+                  )}
                 </div>
 
-                <h3 className="text-2xl text-[#F5F3FF] mb-3">{project.title}</h3>
+                <h3 className="text-2xl text-[#F5F3FF] mb-1">{project.title}</h3>
+                <p className="text-[#C084FC] text-sm mb-3">{project.subtitle}</p>
                 <p className="text-[#A59BB5] mb-4 leading-relaxed">{project.description}</p>
 
                 <div className="mb-4">
@@ -122,12 +121,6 @@ export default function Projects() {
                   </ul>
                 </div>
 
-                <div className="mb-4 p-3 bg-[#05010A]/60 rounded-lg border border-[#7B2EFF]/10">
-                  <p className="text-[#D8C7FF] text-sm">
-                    <span className="text-[#7B2EFF]">⚡</span> {project.highlight}
-                  </p>
-                </div>
-
                 <div className="flex flex-wrap gap-2">
                   {project.tech.map((tech, idx) => (
                     <span
@@ -138,10 +131,6 @@ export default function Projects() {
                     </span>
                   ))}
                 </div>
-
-                <button className="mt-6 w-full py-3 bg-gradient-to-r from-[#7B2EFF]/10 to-[#B026FF]/10 border border-[#7B2EFF]/30 text-[#D8C7FF] rounded-lg hover:from-[#7B2EFF]/20 hover:to-[#B026FF]/20 transition-all duration-300 group-hover:border-[#7B2EFF]/50 group-hover:text-[#F5F3FF]">
-                  View Details →
-                </button>
               </div>
             </motion.div>
           ))}

@@ -1,5 +1,13 @@
 import { motion } from 'motion/react';
-import { Code, Database, Brain, Wrench } from 'lucide-react';
+import { Code, Database, Brain, Wrench, Layout } from 'lucide-react';
+
+type Tier = 'Expert' | 'Proficient' | 'Familiar';
+
+const tierStyles: Record<Tier, string> = {
+  Expert: 'text-[#C084FC] border-[#7B2EFF]/40 bg-[#7B2EFF]/10',
+  Proficient: 'text-[#D8C7FF] border-[#7B2EFF]/20 bg-[#05010A]/40',
+  Familiar: 'text-[#A59BB5] border-[#7B2EFF]/10 bg-[#05010A]/40',
+};
 
 export default function Skills() {
   const skillCategories = [
@@ -8,39 +16,53 @@ export default function Skills() {
       title: 'Backend',
       color: 'from-[#7B2EFF] to-[#9F5BFF]',
       skills: [
-        { name: 'Laravel', level: 95 },
-        { name: 'PHP', level: 90 },
-        { name: 'REST APIs', level: 92 },
+        { name: 'Laravel', tier: 'Expert' as Tier },
+        { name: 'PHP', tier: 'Expert' as Tier },
+        { name: 'NestJS', tier: 'Proficient' as Tier },
+        { name: 'Node.js', tier: 'Proficient' as Tier },
+        { name: 'REST APIs', tier: 'Expert' as Tier },
+      ],
+    },
+    {
+      icon: <Layout className="w-8 h-8" />,
+      title: 'Frontend',
+      color: 'from-[#9F5BFF] to-[#C084FC]',
+      skills: [
+        { name: 'React', tier: 'Proficient' as Tier },
+        { name: 'TypeScript', tier: 'Proficient' as Tier },
+        { name: 'Tailwind CSS', tier: 'Proficient' as Tier },
       ],
     },
     {
       icon: <Database className="w-8 h-8" />,
       title: 'Database',
-      color: 'from-[#9F5BFF] to-[#C084FC]',
+      color: 'from-[#C084FC] to-[#B026FF]',
       skills: [
-        { name: 'MySQL', level: 88 },
-        { name: 'Qdrant (Vector DB)', level: 85 },
-        { name: 'Database Design', level: 87 },
+        { name: 'MySQL', tier: 'Expert' as Tier },
+        { name: 'PostgreSQL', tier: 'Proficient' as Tier },
+        { name: 'pgvector', tier: 'Proficient' as Tier },
+        { name: 'Qdrant (Vector DB)', tier: 'Proficient' as Tier },
       ],
     },
     {
       icon: <Brain className="w-8 h-8" />,
       title: 'AI Integration',
-      color: 'from-[#C084FC] to-[#B026FF]',
+      color: 'from-[#B026FF] to-[#7B2EFF]',
       skills: [
-        { name: 'Embeddings', level: 82 },
-        { name: 'RAG Systems', level: 85 },
-        { name: 'Local AI Models', level: 80 },
+        { name: 'RAG Systems', tier: 'Proficient' as Tier },
+        { name: 'Embeddings', tier: 'Proficient' as Tier },
+        { name: 'Semantic Search', tier: 'Proficient' as Tier },
+        { name: 'LLM APIs (OpenAI)', tier: 'Proficient' as Tier },
       ],
     },
     {
       icon: <Wrench className="w-8 h-8" />,
       title: 'Tools',
-      color: 'from-[#B026FF] to-[#7B2EFF]',
+      color: 'from-[#7B2EFF] to-[#C084FC]',
       skills: [
-        { name: 'Git', level: 90 },
-        { name: 'Postman', level: 88 },
-        { name: 'Docker', level: 75 },
+        { name: 'Git', tier: 'Expert' as Tier },
+        { name: 'Docker', tier: 'Familiar' as Tier },
+        { name: 'Postman', tier: 'Proficient' as Tier },
       ],
     },
   ];
@@ -78,23 +100,17 @@ export default function Skills() {
                 <h3 className="text-2xl text-[#F5F3FF]">{category.title}</h3>
               </div>
 
-              <div className="space-y-4">
+              <div className="flex flex-wrap gap-3">
                 {category.skills.map((skill, skillIndex) => (
-                  <div key={skillIndex}>
-                    <div className="flex justify-between mb-2">
-                      <span className="text-[#D8C7FF]">{skill.name}</span>
-                      <span className="text-[#C084FC]">{skill.level}%</span>
-                    </div>
-                    <div className="h-2 bg-[#05010A] rounded-full overflow-hidden border border-[#7B2EFF]/10">
-                      <motion.div
-                        initial={{ width: 0 }}
-                        whileInView={{ width: `${skill.level}%` }}
-                        viewport={{ once: true }}
-                        transition={{ duration: 1, delay: categoryIndex * 0.1 + skillIndex * 0.1 }}
-                        className={`h-full bg-gradient-to-r ${category.color} rounded-full`}
-                      ></motion.div>
-                    </div>
-                  </div>
+                  <span
+                    key={skillIndex}
+                    className={`px-4 py-2 rounded-lg border text-sm flex items-center gap-2 ${tierStyles[skill.tier]}`}
+                  >
+                    {skill.name}
+                    <span className="text-[10px] font-mono uppercase tracking-wider opacity-60">
+                      {skill.tier}
+                    </span>
+                  </span>
                 ))}
               </div>
             </motion.div>

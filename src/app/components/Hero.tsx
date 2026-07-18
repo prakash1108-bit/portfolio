@@ -1,6 +1,6 @@
 import { useRef } from 'react';
 import { motion } from 'motion/react';
-import { Github, Linkedin, Mail, FileText, Code2, Cpu, Globe } from 'lucide-react';
+import { Github, Linkedin, Mail, Code2, Cpu, Globe } from 'lucide-react';
 import { useMousePosition } from '../hooks/useMousePosition';
 import { useTextScramble } from '../hooks/useTextScramble';
 import MagneticButton from './MagneticButton';
@@ -108,7 +108,7 @@ export default function Hero() {
 
           {/* Role tag line */}
           <motion.div variants={itemVariants} className="flex flex-wrap justify-center lg:justify-start gap-3 mb-8">
-            {['Backend Engineer', 'Laravel Expert', 'AI Integration'].map((tag) => (
+            {['Full-Stack Engineer', 'Laravel & NestJS', 'RAG / AI Integration'].map((tag) => (
               <span
                 key={tag}
                 className="px-4 py-1.5 rounded-full border border-[#7B2EFF]/30 bg-[#0B0215]/60 text-[#D8C7FF] text-sm font-mono tracking-wide backdrop-blur-sm"
@@ -123,9 +123,10 @@ export default function Hero() {
             variants={itemVariants}
             className="text-lg md:text-xl text-[#A59BB5] max-w-2xl mb-4 leading-[1.85]"
           >
-            I've spent the last few years obsessing over one thing — building backend systems that
-            actually hold up when things get real. Whether it's a complex API, a Laravel monolith
-            crying for structure, or getting AI to do something genuinely useful, I enjoy making it work cleanly.
+            I'm a full-stack engineer who builds across the whole stack — Laravel and NestJS on the
+            backend, React and TypeScript on the front. Over the past year that's grown into an AI/RAG
+            specialization: semantic search, vector databases, and getting LLMs to do something
+            genuinely useful in production.
           </motion.p>
 
           <motion.p
@@ -147,11 +148,11 @@ export default function Hero() {
             </MagneticButton>
 
             <MagneticButton
-              as="button"
+              as="a"
+              href="#contact"
               className="px-8 py-4 border border-[#7B2EFF]/40 text-[#D8C7FF] rounded-full font-semibold bg-[#0B0215]/50 hover:bg-[#7B2EFF]/20 hover:border-[#7B2EFF] transition-all flex items-center gap-2 backdrop-blur-sm shadow-lg shadow-[#7B2EFF]/10"
             >
-              <FileText size={17} />
-              Download CV
+              Get In Touch
             </MagneticButton>
           </motion.div>
 
@@ -162,21 +163,25 @@ export default function Hero() {
           >
             <span className="h-[1px] w-10 bg-[#7B2EFF]/30" />
             <a
-              href="#"
+              href="https://github.com/prakash1108-bit"
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label="GitHub"
               className="text-[#A59BB5] hover:text-[#C084FC] transition-colors duration-300"
             >
               <Github size={22} />
             </a>
             <a
-              href="#"
+              href="https://linkedin.com/in/prakash-mansuriya-88a31b205"
+              target="_blank"
+              rel="noopener noreferrer"
               aria-label="LinkedIn"
               className="text-[#A59BB5] hover:text-[#C084FC] transition-colors duration-300"
             >
               <Linkedin size={22} />
             </a>
             <a
-              href="mailto:hello@prakash.dev"
+              href="mailto:prakashmansuriya.pm@gmail.com"
               aria-label="Email"
               className="text-[#A59BB5] hover:text-[#C084FC] transition-colors duration-300"
             >

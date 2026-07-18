@@ -1,49 +1,59 @@
 import { motion } from 'motion/react';
-import { Briefcase, Code, Rocket } from 'lucide-react';
+import { Briefcase, Code, Rocket, Layers } from 'lucide-react';
 
 export default function Experience() {
   const experiences = [
     {
       icon: <Briefcase className="w-5 h-5" />,
-      role: 'Senior Laravel Developer',
-      company: 'Tech Solutions Inc.',
-      period: '2024 - Present',
+      role: 'Software Engineer',
+      company: 'Artisans Commerce Cloud',
+      period: 'Apr 2025 - Present',
+      location: 'Rajkot, Gujarat, India',
       responsibilities: [
-        'Architected and deployed AI-powered RAG system using Laravel and Qdrant vector database',
-        'Led development of multi-tenant SaaS platform serving 10K+ concurrent users',
-        'Optimized API response times by 60% through intelligent caching strategies',
-        'Mentored junior developers on Laravel best practices and clean code principles',
+        'Contribute to an enterprise knowledge management platform serving business users',
+        'Led UI/UX modernization initiatives using React, TypeScript, and Tailwind CSS',
+        'Implemented AI-powered capabilities including semantic search and intelligent knowledge retrieval',
+        'Collaborate across product, design, and engineering teams to deliver scalable features',
       ],
-      technologies: ['Laravel', 'Qdrant', 'MySQL', 'Redis', 'AI Integration'],
-      impact: 'Reduced infrastructure costs by 40% while improving system performance',
+      technologies: ['React', 'TypeScript', 'Tailwind CSS', 'NestJS', 'PostgreSQL', 'pgvector', 'LLM APIs'],
     },
     {
       icon: <Code className="w-5 h-5" />,
-      role: 'Laravel Developer',
-      company: 'Digital Innovations Ltd.',
-      period: '2023 - 2024',
+      role: 'Web Developer',
+      company: '7Technosoft Solutions',
+      period: 'Nov 2024 - Apr 2025 · 6 mo',
+      location: 'Rajkot, Gujarat, India · On-site',
       responsibilities: [
-        'Developed scalable REST APIs for e-commerce platform handling 5K+ daily orders',
-        'Implemented secure payment gateway integrations with Stripe and PayPal',
-        'Built real-time inventory management system with event-driven architecture',
-        'Collaborated with frontend team to design efficient API contracts',
+        'Contributed to an e-commerce store: third-party API integrations and inventory management improvements',
+        'Contributed to a Student Help Desk admin panel connecting students and administrators via APIs',
+        'Optimized MySQL queries and implemented secure RESTful APIs',
+        'Built JS/jQuery/AJAX front-end enhancements',
       ],
-      technologies: ['Laravel', 'MySQL', 'Payment APIs', 'Queue Jobs', 'WebSockets'],
-      impact: 'Achieved 99.9% API uptime and <100ms average response time',
+      technologies: ['Bootstrap', 'Tailwind CSS', 'MySQL', 'REST APIs', 'jQuery/AJAX'],
     },
     {
       icon: <Rocket className="w-5 h-5" />,
-      role: 'Backend Developer',
-      company: 'StartupHub',
-      period: '2022 - 2023',
+      role: 'Web Developer',
+      company: 'Encircle Technologies Private Limited',
+      period: 'Apr 2024 - Nov 2024 · 8 mo',
+      location: 'Rajkot, Gujarat, India · On-site',
       responsibilities: [
-        'Built MVP for SaaS application from ground up using Laravel',
-        'Designed database schema and implemented efficient query optimization',
-        'Created comprehensive API documentation using OpenAPI specification',
-        'Integrated third-party services and AI APIs for content generation',
+        'Maintained and enhanced a Laravel-based rental property management platform: bug fixes, feature updates, ongoing improvements',
+        'Collaborated on an internal HRMS system built with Node.js and React: feature development and API integrations',
       ],
-      technologies: ['Laravel', 'MySQL', 'REST APIs', 'Docker', 'CI/CD'],
-      impact: 'Delivered MVP 2 weeks ahead of schedule, securing seed funding',
+      technologies: ['Laravel', 'Node.js', 'React', 'Bootstrap', 'Tailwind CSS', 'MySQL'],
+    },
+    {
+      icon: <Layers className="w-5 h-5" />,
+      role: 'Web Developer',
+      company: 'thirstyDevs infotech',
+      period: 'Jul 2022 - Apr 2024 · 1 yr 10 mo',
+      location: 'Rajkot, Gujarat, India',
+      responsibilities: [
+        'Independently built and shipped 3 client web apps end-to-end: an event management platform with mobile API integration, a Facebook-clone social app ("PopSugar"), and BlogPilot (a blogging platform with AI-powered content generation)',
+        'Owned each project end-to-end using Laravel, Tailwind/Bootstrap, JavaScript, jQuery, and AJAX',
+      ],
+      technologies: ['Laravel', 'MySQL', 'Bootstrap', 'jQuery', 'AJAX'],
     },
   ];
 
@@ -78,12 +88,13 @@ export default function Experience() {
               <div className={`flex items-center gap-4 ${index % 2 === 0 ? 'md:flex-row-reverse' : ''}`}>
                 <div className="flex-1">
                   <div className="bg-gradient-to-br from-[#0B0215] to-[#140028] p-6 rounded-xl border border-[#7B2EFF]/20 hover:border-[#7B2EFF]/50 transition-all duration-300 group hover:shadow-lg hover:shadow-[#7B2EFF]/20">
-                    <div className="flex items-start justify-between mb-4">
+                    <div className="flex items-start justify-between mb-4 gap-3">
                       <div>
                         <h3 className="text-xl text-[#F5F3FF] mb-1">{exp.role}</h3>
                         <p className="text-[#C084FC]">{exp.company}</p>
+                        <p className="text-[#A59BB5] text-xs mt-1">{exp.location}</p>
                       </div>
-                      <div className="flex items-center gap-2 text-[#A59BB5] text-sm bg-[#05010A]/60 px-3 py-1 rounded-full border border-[#7B2EFF]/10">
+                      <div className="flex items-center gap-2 text-[#A59BB5] text-sm bg-[#05010A]/60 px-3 py-1 rounded-full border border-[#7B2EFF]/10 whitespace-nowrap">
                         <div className={`p-2 rounded-lg bg-gradient-to-br ${index % 2 === 0 ? 'from-[#7B2EFF] to-[#9F5BFF]' : 'from-[#9F5BFF] to-[#C084FC]'} text-white`}>
                           {exp.icon}
                         </div>
@@ -101,12 +112,6 @@ export default function Experience() {
                           </li>
                         ))}
                       </ul>
-                    </div>
-
-                    <div className="mb-4 p-3 bg-[#05010A]/60 rounded-lg border border-[#7B2EFF]/10">
-                      <p className="text-[#D8C7FF] text-sm">
-                        <span className="text-[#7B2EFF]">💡 Impact:</span> {exp.impact}
-                      </p>
                     </div>
 
                     <div className="flex flex-wrap gap-2">
