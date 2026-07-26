@@ -1,37 +1,37 @@
 import { motion } from 'motion/react';
 import { GraduationCap } from 'lucide-react';
+import SectionHeading from './SectionHeading';
 
 export default function Education() {
   return (
-    <section id="education" className="py-20 px-4 bg-[#05010A]">
-      <div className="max-w-3xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl mb-4 bg-gradient-to-r from-[#7B2EFF] to-[#B026FF] bg-clip-text text-transparent">
-            Education
-          </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-[#7B2EFF] to-[#B026FF] mx-auto"></div>
-        </motion.div>
+    <section id="education" className="py-28 px-6 bg-ink">
+      <div className="max-w-5xl mx-auto">
+        <SectionHeading index="06" eyebrow="Education">
+          Where the foundations were laid.
+        </SectionHeading>
 
         <motion.div
-          initial={{ opacity: 0, y: 30 }}
+          initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="bg-gradient-to-br from-[#0B0215] to-[#140028] p-6 md:p-8 rounded-xl border border-[#7B2EFF]/20 hover:border-[#7B2EFF]/50 transition-all duration-300 flex items-start gap-5"
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="mt-12 rounded-2xl border border-line bg-surface/40 p-7 md:p-8 flex items-start gap-5 hover:border-line-strong transition-colors duration-300"
         >
-          <div className="flex-shrink-0 p-3 rounded-lg bg-gradient-to-br from-[#7B2EFF] to-[#9F5BFF] text-white">
-            <GraduationCap className="w-7 h-7" />
-          </div>
-          <div>
-            <h3 className="text-xl text-[#F5F3FF] mb-1">Bachelor of Computer Application (IT)</h3>
-            <p className="text-[#C084FC] mb-1">Harivandana College</p>
-            <p className="text-[#A59BB5] text-sm">Jun 2018 - Mar 2021</p>
+          <span className="flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-xl border border-line text-accent bg-surface/60">
+            <GraduationCap className="w-6 h-6" />
+          </span>
+          <div className="flex-1">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+              <h3 className="font-display font-semibold text-lg text-fg">
+                Bachelor of Computer Application (IT)
+              </h3>
+              <span className="font-mono text-xs text-accent">Jun 2018 — Mar 2021</span>
+            </div>
+            <p className="text-fg-muted text-sm mt-1">Harivandana College · Rajkot, India</p>
+            <p className="text-fg-dim text-sm mt-3 leading-relaxed">
+              The degree taught me the fundamentals — but honestly, most of what I use every day
+              I learned by breaking things after class and figuring out how to fix them.
+            </p>
           </div>
         </motion.div>
       </div>

@@ -1,134 +1,137 @@
 import { motion } from 'motion/react';
-import { Briefcase, Code, Rocket, Layers } from 'lucide-react';
+import SectionHeading from './SectionHeading';
+
+interface Role {
+  role: string;
+  company: string;
+  period: string;
+  location: string;
+  current?: boolean;
+  problem: string;
+  solution: string;
+  impact: string;
+  technologies: string[];
+}
+
+const experiences: Role[] = [
+  {
+    role: 'Software Engineer',
+    company: 'Artisans Commerce Cloud',
+    period: 'Apr 2025 — Present',
+    location: 'Rajkot, India',
+    current: true,
+    problem:
+      'Business users couldn\'t find knowledge scattered across an enterprise platform, and the admin experience felt dated.',
+    solution:
+      'Led a UI/UX modernization in React, TypeScript and Tailwind, and implemented AI-powered semantic search and intelligent retrieval (a RAG assistant).',
+    impact:
+      'A cohesive dark-mode design system and an in-product assistant that answers grounded questions — shipped in collaboration across product, design and engineering.',
+    technologies: ['React', 'TypeScript', 'Tailwind CSS', 'NestJS', 'PostgreSQL', 'pgvector', 'LLM APIs'],
+  },
+  {
+    role: 'Web Developer',
+    company: '7Technosoft Solutions',
+    period: 'Nov 2024 — Apr 2025 · 6 mo',
+    location: 'Rajkot, India · On-site',
+    problem:
+      'An e-commerce store needed dependable third-party integrations and accurate inventory; a Student Help Desk needed to connect students with administrators.',
+    solution:
+      'Built secure RESTful APIs, optimized MySQL queries, wired up third-party integrations, and added JS/jQuery/AJAX front-end enhancements.',
+    impact:
+      'Smoother inventory management and a working help-desk admin panel bridging students and staff.',
+    technologies: ['Bootstrap', 'Tailwind CSS', 'MySQL', 'REST APIs', 'jQuery/AJAX'],
+  },
+  {
+    role: 'Web Developer',
+    company: 'Encircle Technologies Pvt. Ltd.',
+    period: 'Apr 2024 — Nov 2024 · 8 mo',
+    location: 'Rajkot, India · On-site',
+    problem:
+      'A live Laravel rental-property platform needed ongoing stability and features, while an internal HRMS needed new capabilities.',
+    solution:
+      'Maintained and enhanced the Laravel platform, and built HRMS features plus API integrations on a Node.js and React stack.',
+    impact:
+      'Kept a production product healthy while shipping improvements, and extended an internal tool the team leaned on daily.',
+    technologies: ['Laravel', 'Node.js', 'React', 'Bootstrap', 'Tailwind CSS', 'MySQL'],
+  },
+  {
+    role: 'Web Developer',
+    company: 'thirstyDevs infotech',
+    period: 'Jul 2022 — Apr 2024 · 1 yr 10 mo',
+    location: 'Rajkot, India',
+    problem: 'Clients needed complete web applications built and shipped — usually with me as the only developer.',
+    solution:
+      'Independently built three apps end-to-end: an event platform with a mobile API, PopSugar (a social app), and BlogPilot (AI content generation).',
+    impact:
+      'Delivered 3 production apps single-handedly, owning each from database schema to deployment. This is where I learned how to actually ship.',
+    technologies: ['Laravel', 'MySQL', 'Bootstrap', 'jQuery', 'AJAX'],
+  },
+];
+
+function Row({ label, text, accent }: { label: string; text: string; accent: string }) {
+  return (
+    <div className="grid grid-cols-[76px_1fr] gap-3">
+      <span className={`font-mono text-[10px] uppercase tracking-widest pt-0.5 ${accent}`}>{label}</span>
+      <p className="text-sm text-fg-muted leading-relaxed">{text}</p>
+    </div>
+  );
+}
 
 export default function Experience() {
-  const experiences = [
-    {
-      icon: <Briefcase className="w-5 h-5" />,
-      role: 'Software Engineer',
-      company: 'Artisans Commerce Cloud',
-      period: 'Apr 2025 - Present',
-      location: 'Rajkot, Gujarat, India',
-      responsibilities: [
-        'Contribute to an enterprise knowledge management platform serving business users',
-        'Led UI/UX modernization initiatives using React, TypeScript, and Tailwind CSS',
-        'Implemented AI-powered capabilities including semantic search and intelligent knowledge retrieval',
-        'Collaborate across product, design, and engineering teams to deliver scalable features',
-      ],
-      technologies: ['React', 'TypeScript', 'Tailwind CSS', 'NestJS', 'PostgreSQL', 'pgvector', 'LLM APIs'],
-    },
-    {
-      icon: <Code className="w-5 h-5" />,
-      role: 'Web Developer',
-      company: '7Technosoft Solutions',
-      period: 'Nov 2024 - Apr 2025 · 6 mo',
-      location: 'Rajkot, Gujarat, India · On-site',
-      responsibilities: [
-        'Contributed to an e-commerce store: third-party API integrations and inventory management improvements',
-        'Contributed to a Student Help Desk admin panel connecting students and administrators via APIs',
-        'Optimized MySQL queries and implemented secure RESTful APIs',
-        'Built JS/jQuery/AJAX front-end enhancements',
-      ],
-      technologies: ['Bootstrap', 'Tailwind CSS', 'MySQL', 'REST APIs', 'jQuery/AJAX'],
-    },
-    {
-      icon: <Rocket className="w-5 h-5" />,
-      role: 'Web Developer',
-      company: 'Encircle Technologies Private Limited',
-      period: 'Apr 2024 - Nov 2024 · 8 mo',
-      location: 'Rajkot, Gujarat, India · On-site',
-      responsibilities: [
-        'Maintained and enhanced a Laravel-based rental property management platform: bug fixes, feature updates, ongoing improvements',
-        'Collaborated on an internal HRMS system built with Node.js and React: feature development and API integrations',
-      ],
-      technologies: ['Laravel', 'Node.js', 'React', 'Bootstrap', 'Tailwind CSS', 'MySQL'],
-    },
-    {
-      icon: <Layers className="w-5 h-5" />,
-      role: 'Web Developer',
-      company: 'thirstyDevs infotech',
-      period: 'Jul 2022 - Apr 2024 · 1 yr 10 mo',
-      location: 'Rajkot, Gujarat, India',
-      responsibilities: [
-        'Independently built and shipped 3 client web apps end-to-end: an event management platform with mobile API integration, a Facebook-clone social app ("PopSugar"), and BlogPilot (a blogging platform with AI-powered content generation)',
-        'Owned each project end-to-end using Laravel, Tailwind/Bootstrap, JavaScript, jQuery, and AJAX',
-      ],
-      technologies: ['Laravel', 'MySQL', 'Bootstrap', 'jQuery', 'AJAX'],
-    },
-  ];
-
   return (
-    <section id="experience" className="py-20 px-4 bg-[#05010A]">
+    <section id="experience" className="py-28 px-6 bg-ink-2 border-y border-line">
       <div className="max-w-5xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl mb-4 bg-gradient-to-r from-[#7B2EFF] to-[#B026FF] bg-clip-text text-transparent">
-            Experience Timeline
-          </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-[#7B2EFF] to-[#B026FF] mx-auto"></div>
-        </motion.div>
+        <SectionHeading index="05" eyebrow="Experience">
+          Where I've worked, and what I actually did there.
+        </SectionHeading>
 
-        <div className="relative">
-          <div className="absolute left-0 md:left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-[#7B2EFF] via-[#B026FF] to-[#7B2EFF]"></div>
+        <div className="relative mt-16 pl-8 md:pl-10">
+          {/* Timeline rail */}
+          <div className="absolute left-[7px] md:left-[9px] top-2 bottom-2 w-px bg-line-strong" />
 
-          {experiences.map((exp, index) => (
+          {experiences.map((exp, i) => (
             <motion.div
-              key={index}
-              initial={{ opacity: 0, x: index % 2 === 0 ? -50 : 50 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.2 }}
-              className={`relative mb-12 ${index % 2 === 0 ? 'md:pr-1/2' : 'md:pl-1/2 md:ml-auto'}`}
+              key={exp.company}
+              initial={{ opacity: 0, y: 20 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, margin: '-60px' }}
+              transition={{ duration: 0.55, delay: i * 0.06, ease: [0.22, 1, 0.36, 1] }}
+              className="relative mb-10 last:mb-0"
             >
-              <div className={`flex items-center gap-4 ${index % 2 === 0 ? 'md:flex-row-reverse' : ''}`}>
-                <div className="flex-1">
-                  <div className="bg-gradient-to-br from-[#0B0215] to-[#140028] p-6 rounded-xl border border-[#7B2EFF]/20 hover:border-[#7B2EFF]/50 transition-all duration-300 group hover:shadow-lg hover:shadow-[#7B2EFF]/20">
-                    <div className="flex items-start justify-between mb-4 gap-3">
-                      <div>
-                        <h3 className="text-xl text-[#F5F3FF] mb-1">{exp.role}</h3>
-                        <p className="text-[#C084FC]">{exp.company}</p>
-                        <p className="text-[#A59BB5] text-xs mt-1">{exp.location}</p>
-                      </div>
-                      <div className="flex items-center gap-2 text-[#A59BB5] text-sm bg-[#05010A]/60 px-3 py-1 rounded-full border border-[#7B2EFF]/10 whitespace-nowrap">
-                        <div className={`p-2 rounded-lg bg-gradient-to-br ${index % 2 === 0 ? 'from-[#7B2EFF] to-[#9F5BFF]' : 'from-[#9F5BFF] to-[#C084FC]'} text-white`}>
-                          {exp.icon}
-                        </div>
-                        <span>{exp.period}</span>
-                      </div>
-                    </div>
+              {/* Node */}
+              <span
+                className={`absolute -left-8 md:-left-10 top-1.5 w-3.5 h-3.5 rounded-full border-2 border-ink-2 ${
+                  exp.current ? 'bg-signal' : 'bg-accent'
+                }`}
+              >
+                {exp.current && (
+                  <span className="absolute inset-0 rounded-full bg-signal animate-ping opacity-60" />
+                )}
+              </span>
 
-                    <div className="mb-4">
-                      <h4 className="text-[#A59BB5] text-sm mb-2">Key Responsibilities:</h4>
-                      <ul className="space-y-2">
-                        {exp.responsibilities.map((resp, idx) => (
-                          <li key={idx} className="text-[#A59BB5] text-sm flex items-start gap-2">
-                            <span className="text-[#7B2EFF] mt-1">▸</span>
-                            <span>{resp}</span>
-                          </li>
-                        ))}
-                      </ul>
-                    </div>
+              <div className="rounded-2xl border border-line bg-surface/40 p-6 md:p-7 hover:border-line-strong transition-colors duration-300">
+                <div className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 mb-1">
+                  <h3 className="font-display font-semibold text-lg text-fg">
+                    {exp.role} <span className="text-fg-dim font-normal">· {exp.company}</span>
+                  </h3>
+                  <span className="font-mono text-xs text-accent">{exp.period}</span>
+                </div>
+                <p className="text-xs text-fg-dim mb-5">{exp.location}</p>
 
-                    <div className="flex flex-wrap gap-2">
-                      {exp.technologies.map((tech, idx) => (
-                        <span
-                          key={idx}
-                          className="px-3 py-1 bg-[#05010A]/60 text-[#C084FC] text-xs rounded-full border border-[#7B2EFF]/20"
-                        >
-                          {tech}
-                        </span>
-                      ))}
-                    </div>
-                  </div>
+                <div className="space-y-3.5 mb-6">
+                  <Row label="Problem" text={exp.problem} accent="text-amber-300/70" />
+                  <Row label="Solution" text={exp.solution} accent="text-accent" />
+                  <Row label="Impact" text={exp.impact} accent="text-signal/80" />
+                </div>
+
+                <div className="flex flex-wrap gap-1.5">
+                  {exp.technologies.map((t) => (
+                    <span key={t} className="px-2.5 py-0.5 rounded border border-line text-[11px] text-fg-dim font-mono">
+                      {t}
+                    </span>
+                  ))}
                 </div>
               </div>
-
-              <div className="absolute left-0 md:left-1/2 top-8 w-4 h-4 bg-gradient-to-br from-[#7B2EFF] to-[#B026FF] rounded-full transform -translate-x-1/2 border-4 border-[#05010A]"></div>
             </motion.div>
           ))}
         </div>

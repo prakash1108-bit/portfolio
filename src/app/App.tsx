@@ -1,26 +1,26 @@
 import Navigation from './components/Navigation';
 import Hero from './components/Hero';
 import About from './components/About';
+import BeyondCode from './components/BeyondCode';
 import Skills from './components/Skills';
 import Projects from './components/Projects';
 import Experience from './components/Experience';
 import Education from './components/Education';
-import CodePhilosophy from './components/CodePhilosophy';
 import Contact from './components/Contact';
 import Footer from './components/Footer';
 import GradualBlur from './components/GradualBlur';
 
 export default function App() {
   return (
-    <div className="min-h-screen bg-[#0F172A] dark">
+    <div className="min-h-screen bg-ink dark">
       <Navigation />
       <Hero />
       <About />
+      <BeyondCode />
       <Skills />
       <Projects />
       <Experience />
       <Education />
-      <CodePhilosophy />
       <Contact />
       <Footer />
 

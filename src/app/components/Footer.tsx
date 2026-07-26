@@ -1,39 +1,54 @@
-import { Heart, Sparkles } from 'lucide-react';
+import { ArrowUp } from 'lucide-react';
 
 export default function Footer() {
-  return (
-    <footer className="relative py-12 px-6 overflow-hidden bg-[#05010A]">
-      {/* Top border glow */}
-      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#7B2EFF]/40 to-transparent"></div>
-      
-      {/* Subtle radial glow */}
-      <div className="pointer-events-none absolute bottom-0 left-1/2 -translate-x-1/2 w-[600px] h-[300px] bg-[#7B2EFF]/[0.03] rounded-t-full blur-[80px]"></div>
+  const year = new Date().getFullYear();
 
-      <div className="max-w-6xl mx-auto relative z-10">
-        <div className="flex flex-col md:flex-row items-center justify-between gap-6 pb-8 border-b border-[#7B2EFF]/10">
-          <div className="flex items-center gap-1 text-[#F5F3FF] font-mono text-sm tracking-wide">
-            <span className="text-[#7B2EFF]">&lt;</span>
-            <span className="font-semibold tracking-[0.05em]">Prakash</span>
-            <span className="text-[#7B2EFF]">/&gt;</span>
+  return (
+    <footer className="relative py-14 px-6 bg-ink border-t border-line">
+      <div className="max-w-6xl mx-auto">
+        {/* Easter egg: the way I actually think about the craft */}
+        <pre className="font-mono text-[11px] leading-relaxed text-fg-dim/70 overflow-x-auto mb-10">
+{`$ whoami
+> prakash — full-stack engineer, backend at heart, curious about AI
+$ cat principles.txt
+> ship the boring thing that works. read the docs. leave it cleaner than you found it.`}
+        </pre>
+
+        <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-8 pt-8 border-t border-line">
+          <div>
+            <div className="flex items-center gap-1 font-mono text-sm text-fg mb-2">
+              <span className="text-accent">&lt;</span>
+              <span className="font-semibold tracking-wide">Prakash</span>
+              <span className="text-accent">/&gt;</span>
+            </div>
+            <p className="text-xs text-fg-dim">
+              © {year} Prakash Mansuriya · Built with React, TypeScript & Tailwind, deployed on Vercel.
+            </p>
           </div>
 
           <div className="flex items-center gap-6">
-            <a href="#about" className="text-sm font-mono tracking-wider text-[#A59BB5] hover:text-[#C084FC] transition-colors">ABOUT</a>
-            <a href="#skills" className="text-sm font-mono tracking-wider text-[#A59BB5] hover:text-[#C084FC] transition-colors">SKILLS</a>
-            <a href="#projects" className="text-sm font-mono tracking-wider text-[#A59BB5] hover:text-[#C084FC] transition-colors">PROJECTS</a>
-          </div>
-        </div>
-
-        <div className="flex flex-col md:flex-row items-center justify-between gap-4 pt-8">
-          <div className="text-[#A59BB5] flex items-center gap-2 text-sm">
-            <span>© 2026 Prakash. Built with</span>
-            <Heart className="w-4 h-4 text-[#B026FF] fill-[#B026FF] animate-pulse" />
-            <span>and Laravel expertise</span>
-          </div>
-
-          <div className="flex items-center gap-2 text-[#A59BB5] text-sm">
-            <Sparkles className="w-4 h-4 text-[#7B2EFF]" />
-            <span>Crafted with React + Tailwind CSS</span>
+            <nav className="flex items-center gap-5">
+              {[
+                { label: 'About', href: '#about' },
+                { label: 'Work', href: '#projects' },
+                { label: 'Contact', href: '#contact' },
+              ].map((l) => (
+                <a
+                  key={l.label}
+                  href={l.href}
+                  className="text-xs font-mono uppercase tracking-widest text-fg-dim hover:text-fg transition-colors"
+                >
+                  {l.label}
+                </a>
+              ))}
+            </nav>
+            <a
+              href="#home"
+              aria-label="Back to top"
+              className="w-10 h-10 flex items-center justify-center rounded-full border border-line text-fg-muted hover:text-fg hover:border-line-strong transition-colors"
+            >
+              <ArrowUp size={16} />
+            </a>
           </div>
         </div>
       </div>

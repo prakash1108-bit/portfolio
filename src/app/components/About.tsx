@@ -1,99 +1,102 @@
 import { motion } from 'motion/react';
-import { Code2, Zap, Target, Layers } from 'lucide-react';
+import { MapPin, Building2, Clock, Sparkles, GraduationCap, Coffee } from 'lucide-react';
+import SectionHeading from './SectionHeading';
 
 export default function About() {
-  const highlights = [
-    {
-      icon: <Code2 className="w-8 h-8" />,
-      title: '3+ Years Experience',
-      description: 'Full-stack web & SaaS development',
-    },
-    {
-      icon: <Zap className="w-8 h-8" />,
-      title: 'AI + Backend Integration',
-      description: 'RAG systems & vector databases',
-    },
-    {
-      icon: <Target className="w-8 h-8" />,
-      title: 'Scalable Systems Design',
-      description: 'Clean architecture principles',
-    },
-    {
-      icon: <Layers className="w-8 h-8" />,
-      title: 'Modern Frontend',
-      description: 'React, TypeScript & NestJS APIs',
-    },
+  const facts = [
+    { icon: <MapPin className="w-4 h-4" />, label: 'Based in', value: 'Rajkot, Gujarat, India' },
+    { icon: <Building2 className="w-4 h-4" />, label: 'Currently', value: 'Software Engineer @ Artisans Commerce Cloud' },
+    { icon: <Clock className="w-4 h-4" />, label: 'Experience', value: '3+ years, full-stack & AI' },
+    { icon: <GraduationCap className="w-4 h-4" />, label: 'Learning', value: 'Agentic RAG & evals' },
+    { icon: <Coffee className="w-4 h-4" />, label: 'Fun fact', value: 'I debug best at 1am with chai, not coffee' },
   ];
 
-  return (
-    <section id="about" className="py-20 px-4 bg-gradient-to-b from-[#05010A] to-[#0B0215]">
-      <div className="max-w-6xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-16"
-        >
-          <h2 className="text-4xl md:text-5xl mb-4 bg-gradient-to-r from-[#7B2EFF] to-[#B026FF] bg-clip-text text-transparent">
-            About Me
-          </h2>
-          <div className="w-20 h-1 bg-gradient-to-r from-[#7B2EFF] to-[#B026FF] mx-auto"></div>
-        </motion.div>
+  const tools = ['Laravel', 'NestJS', 'PostgreSQL', 'pgvector', 'React', 'TypeScript'];
 
-        <div className="grid md:grid-cols-2 gap-12 items-center">
+  return (
+    <section id="about" className="py-28 px-6 bg-ink-2 border-y border-line">
+      <div className="max-w-6xl mx-auto">
+        <SectionHeading index="01" eyebrow="About">
+          A short version of how I got here.
+        </SectionHeading>
+
+        <div className="grid lg:grid-cols-12 gap-12 mt-14">
+          {/* Story */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="relative"
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.7, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-7 space-y-6 text-lg text-fg-muted leading-relaxed"
           >
-            <div className="relative w-64 h-64 mx-auto">
-              <div className="absolute inset-0 bg-gradient-to-br from-[#7B2EFF] to-[#B026FF] rounded-full blur-2xl opacity-30"></div>
-              <div className="relative w-full h-full bg-gradient-to-br from-[#7B2EFF]/20 to-[#B026FF]/20 rounded-full border-2 border-[#7B2EFF]/30 flex items-center justify-center backdrop-blur-sm">
-                <div className="w-48 h-48 bg-gradient-to-br from-[#140028] to-[#05010A] rounded-full flex items-center justify-center border border-[#7B2EFF]/20">
-                  <span className="text-6xl bg-gradient-to-r from-[#7B2EFF] to-[#B026FF] bg-clip-text text-transparent">P</span>
+            <p>
+              I got into development the way a lot of people do — I wanted to change something
+              on a website and had no idea how. That small itch turned into staying up far too
+              late figuring out <span className="text-fg">why</span> things worked, not just
+              that they did. Years later, that's still the part I love.
+            </p>
+            <p>
+              I gravitated to the <span className="text-fg">backend</span> because that's where
+              the real decisions live — data models, the queries that either fly or crawl, the
+              quiet reliability of an API that just doesn't break. I spent my first years
+              shipping Laravel apps end-to-end for clients, owning everything from the schema to
+              the deploy. You learn fast when there's no one else to hand the bug to.
+            </p>
+            <p>
+              About a year ago I fell down the <span className="text-fg">AI</span> rabbit hole —
+              and unlike a lot of the hype, it stuck. Embeddings, vector search, getting an LLM
+              to answer from <em>your</em> data instead of making things up. Building the
+              retrieval pipeline behind a production RAG assistant is the most fun I've had
+              engineering in years.
+            </p>
+            <p>
+              What keeps me building is simple: software is only good if it makes someone's day
+              a little easier. I'd rather ship the boring thing that works than the clever thing
+              that impresses other engineers.
+            </p>
+          </motion.div>
+
+          {/* Quick facts panel */}
+          <motion.div
+            initial={{ opacity: 0, y: 24 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.7, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="lg:col-span-5"
+          >
+            <div className="rounded-2xl border border-line bg-surface/60 p-6 lg:sticky lg:top-28">
+              <p className="font-mono text-[10px] uppercase tracking-[0.25em] text-fg-dim mb-5">
+                The quick facts
+              </p>
+              <dl className="space-y-4">
+                {facts.map((f) => (
+                  <div key={f.label} className="flex items-start gap-3">
+                    <span className="mt-0.5 text-accent">{f.icon}</span>
+                    <div>
+                      <dt className="text-xs text-fg-dim">{f.label}</dt>
+                      <dd className="text-sm text-fg">{f.value}</dd>
+                    </div>
+                  </div>
+                ))}
+              </dl>
+
+              <div className="mt-6 pt-6 border-t border-line">
+                <p className="flex items-center gap-2 font-mono text-[10px] uppercase tracking-[0.25em] text-fg-dim mb-3">
+                  <Sparkles className="w-3 h-3 text-accent" /> Tools I reach for daily
+                </p>
+                <div className="flex flex-wrap gap-2">
+                  {tools.map((t) => (
+                    <span
+                      key={t}
+                      className="px-3 py-1 rounded-full border border-line text-xs text-fg-muted font-mono"
+                    >
+                      {t}
+                    </span>
+                  ))}
                 </div>
               </div>
             </div>
           </motion.div>
-
-          <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-          >
-            <p className="text-[#D8C7FF] text-lg leading-relaxed mb-6">
-              I'm a <span className="text-[#C084FC]">Full-Stack Software Engineer</span> with 3+ years of experience building scalable web applications, enterprise SaaS products, and AI-powered solutions — from Laravel and NestJS on the backend to React and TypeScript on the front.
-            </p>
-            <p className="text-[#A59BB5] leading-relaxed mb-6">
-              I specialize in building <span className="text-[#C084FC]">REST APIs</span>, implementing <span className="text-[#C084FC]">RAG systems</span> with embeddings and vector databases like PostgreSQL/pgvector and Qdrant, and integrating AI capabilities into production applications.
-            </p>
-            <p className="text-[#A59BB5] leading-relaxed">
-              My approach is simple: write clean, maintainable code that solves real problems. I believe in leveraging each framework's ecosystem and conventions to build solutions that are both elegant and performant.
-            </p>
-          </motion.div>
-        </div>
-
-        <div className="grid sm:grid-cols-2 lg:grid-cols-4 gap-6 mt-16">
-          {highlights.map((item, index) => (
-            <motion.div
-              key={index}
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.6, delay: index * 0.1 }}
-              className="bg-gradient-to-br from-[#0B0215] to-[#140028] p-6 rounded-xl border border-[#7B2EFF]/20 hover:border-[#7B2EFF]/50 transition-all duration-300 group hover:shadow-lg hover:shadow-[#7B2EFF]/20"
-            >
-              <div className="text-[#7B2EFF] mb-4 group-hover:scale-110 transition-transform duration-300">
-                {item.icon}
-              </div>
-              <h3 className="text-[#F5F3FF] mb-2">{item.title}</h3>
-              <p className="text-[#A59BB5] text-sm">{item.description}</p>
-            </motion.div>
-          ))}
         </div>
       </div>
     </section>

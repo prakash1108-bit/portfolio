@@ -1,5 +1,28 @@
 @custom-variant dark (&:is(.dark *));
 
+/*
+ * Portfolio design tokens — a restrained, handcrafted palette.
+ * Neutral near-blacks carry the page; a single desaturated violet accent
+ * guides attention, and a warm signal green marks "live" status.
+ */
+@theme {
+  --color-ink: #0a0a0b;        /* base background */
+  --color-ink-2: #0e0e10;      /* alternating band */
+  --color-surface: #131317;    /* cards */
+  --color-surface-2: #1a1a1f;  /* raised card / hover */
+  --color-line: rgba(255, 255, 255, 0.07);
+  --color-line-strong: rgba(255, 255, 255, 0.13);
+
+  --color-fg: #fafafa;         /* headings / high emphasis */
+  --color-fg-muted: #a1a1aa;   /* body text */
+  --color-fg-dim: #6f6f78;     /* captions / meta */
+
+  --color-accent: #a78bfa;     /* soft violet — sparingly */
+  --color-accent-2: #8b5cf6;   /* stronger violet for fills */
+  --color-accent-soft: rgba(139, 92, 246, 0.12);
+  --color-signal: #34d399;     /* available / live */
+}
+
 :root {
   --font-size: 16px;
   --background: #ffffff;

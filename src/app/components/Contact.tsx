@@ -1,13 +1,10 @@
 import { useState } from 'react';
 import { motion } from 'motion/react';
-import { Mail, Github, Linkedin, Send, MapPin } from 'lucide-react';
+import { Mail, Github, Linkedin, Send, MapPin, Clock } from 'lucide-react';
+import SectionHeading from './SectionHeading';
 
 export default function Contact() {
-  const [formData, setFormData] = useState({
-    name: '',
-    email: '',
-    message: '',
-  });
+  const [formData, setFormData] = useState({ name: '', email: '', message: '' });
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
@@ -22,13 +19,10 @@ export default function Contact() {
       const object = Object.fromEntries(formDataObj.entries());
       const json = JSON.stringify(object);
 
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        headers: {
-          "Content-Type": "application/json",
-          Accept: "application/json"
-        },
-        body: json
+      const response = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: json,
       });
 
       const result = await response.json();
@@ -38,244 +32,199 @@ export default function Contact() {
       } else {
         setSubmitError(result.message || 'Something went wrong. Please try again.');
       }
-    } catch (error) {
+    } catch {
       setSubmitError('Failed to send message. Please check your internet connection.');
     } finally {
       setIsSubmitting(false);
     }
   };
 
-  const contactInfo = [
-    {
-      icon: <Mail className="w-5 h-5" />,
-      title: 'Email',
-      value: 'prakashmansuriya.pm@gmail.com',
-      link: 'mailto:prakashmansuriya.pm@gmail.com',
-    },
-    {
-      icon: <MapPin className="w-5 h-5" />,
-      title: 'Location',
-      value: 'Rajkot, Gujarat, India',
-      link: null,
-    },
-  ];
+  const inputClass =
+    'w-full px-4 py-3.5 bg-ink border border-line rounded-xl text-fg focus:border-accent/60 focus:outline-none transition-colors placeholder:text-fg-dim/60';
 
   return (
-    <section id="contact" className="py-24 px-6 bg-[#05010A] relative overflow-hidden">
-      {/* Subtle grid texture */}
-      <div
-        className="pointer-events-none absolute inset-0 z-0 opacity-[0.03]"
-        style={{
-          backgroundImage: `linear-gradient(rgba(123,46,255,0.15) 1px, transparent 1px), linear-gradient(90deg, rgba(123,46,255,0.15) 1px, transparent 1px)`,
-          backgroundSize: '60px 60px',
-        }}
-      />
+    <section id="contact" className="py-28 px-6 bg-ink-2 border-t border-line">
+      <div className="max-w-6xl mx-auto">
+        <SectionHeading index="07" eyebrow="Contact">
+          Got something you want built? Let's talk.
+        </SectionHeading>
 
-      {/* Radial glows */}
-      <div className="pointer-events-none absolute inset-0 z-0">
-        <div className="absolute top-1/4 left-1/4 w-[500px] h-[500px] bg-[#7B2EFF]/10 rounded-full blur-[120px]"></div>
-        <div className="absolute bottom-1/4 right-1/4 w-[400px] h-[400px] bg-[#B026FF]/10 rounded-full blur-[100px]"></div>
-      </div>
-
-      <div className="max-w-6xl mx-auto relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-          className="text-center mb-20"
-        >
-          <div className="inline-flex items-center gap-2 px-3 py-1.5 rounded-full border border-[#7B2EFF]/30 bg-[#0B0215]/60 backdrop-blur-sm mb-6">
-            <span className="relative flex h-2 w-2">
-              <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#7B2EFF] opacity-75" />
-              <span className="relative inline-flex rounded-full h-2 w-2 bg-[#7B2EFF]" />
-            </span>
-            <span className="text-[#C084FC] font-mono text-xs tracking-[0.2em] uppercase">
-              Let's Connect
-            </span>
-          </div>
-          <h2 className="text-4xl md:text-6xl font-display font-bold mb-6 text-[#F5F3FF]">
-            Get In <span className="text-transparent bg-clip-text bg-gradient-to-r from-[#7B2EFF] to-[#B026FF]">Touch</span>
-          </h2>
-          <p className="text-[#A59BB5] max-w-2xl mx-auto text-lg">
-            Have a project in mind or want to collaborate? Feel free to reach out. I'm always open to discussing new opportunities.
-          </p>
-        </motion.div>
-
-        <div className="grid lg:grid-cols-2 gap-12 lg:gap-8 items-start">
-          {/* Contact Info Side */}
+        <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 mt-14 items-start">
+          {/* Left: human copy */}
           <motion.div
-            initial={{ opacity: 0, x: -50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="space-y-8"
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           >
+            <p className="text-lg text-fg-muted leading-relaxed mb-8 max-w-md">
+              Whether it's a backend that needs building from scratch, an AI feature you're not
+              sure is even possible, or just a “can this be done?” — I'd genuinely like to hear
+              about it. No pitch required.
+            </p>
+
+            <div className="space-y-4 mb-8">
+              <a
+                href="mailto:prakashmansuriya.pm@gmail.com"
+                className="flex items-center gap-4 group"
+              >
+                <span className="flex-shrink-0 w-11 h-11 flex items-center justify-center rounded-xl border border-line text-accent group-hover:border-line-strong transition-colors">
+                  <Mail className="w-5 h-5" />
+                </span>
+                <span>
+                  <span className="block text-xs text-fg-dim font-mono">Email</span>
+                  <span className="text-fg group-hover:text-accent transition-colors">
+                    prakashmansuriya.pm@gmail.com
+                  </span>
+                </span>
+              </a>
+              <div className="flex items-center gap-4">
+                <span className="flex-shrink-0 w-11 h-11 flex items-center justify-center rounded-xl border border-line text-accent">
+                  <MapPin className="w-5 h-5" />
+                </span>
+                <span>
+                  <span className="block text-xs text-fg-dim font-mono">Location</span>
+                  <span className="text-fg">Rajkot, Gujarat, India (IST)</span>
+                </span>
+              </div>
+            </div>
+
+            {/* Response expectation */}
+            <div className="inline-flex items-center gap-2 px-4 py-2.5 rounded-full border border-line bg-surface/50 text-sm text-fg-muted mb-8">
+              <Clock className="w-4 h-4 text-signal" />
+              I usually reply within a day — two at most.
+            </div>
+
             <div>
-              <h3 className="text-3xl font-display font-semibold text-[#F5F3FF] mb-4">Let's work together</h3>
-              <p className="text-[#A59BB5] leading-relaxed mb-8">
-                I'm currently available to take on new projects. Whether you need a backend built from scratch, or an entire web application shipped fast, I'd love to hear about it.
-              </p>
-            </div>
-
-            <div className="space-y-6">
-              {contactInfo.map((info, index) => (
-                <div key={index} className="flex items-center gap-5 group">
-                  <div className="flex-shrink-0 w-12 h-12 flex items-center justify-center rounded-xl bg-[#0B0215]/50 border border-[#7B2EFF]/20 text-[#C084FC] group-hover:bg-[#7B2EFF]/10 group-hover:border-[#7B2EFF]/40 transition-all duration-300 backdrop-blur-sm">
-                    {info.icon}
-                  </div>
-                  <div>
-                    <p className="text-sm font-mono tracking-wide text-[#A59BB5] mb-1">{info.title}</p>
-                    {info.link ? (
-                      <a href={info.link} className="text-[#F5F3FF] hover:text-[#C084FC] transition-colors text-lg">
-                        {info.value}
-                      </a>
-                    ) : (
-                      <p className="text-[#F5F3FF] text-lg">{info.value}</p>
-                    )}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            <div className="pt-6 border-t border-[#7B2EFF]/10">
-              <p className="text-sm font-mono tracking-wide text-[#A59BB5] mb-4">SOCIALS</p>
-              <div className="flex gap-4">
+              <p className="text-xs text-fg-dim font-mono uppercase tracking-widest mb-3">Elsewhere</p>
+              <div className="flex gap-3">
                 <a
                   href="https://github.com/prakash1108-bit"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-12 h-12 flex items-center justify-center rounded-xl bg-[#0B0215]/50 border border-[#7B2EFF]/20 text-[#A59BB5] hover:text-[#F5F3FF] hover:bg-[#7B2EFF]/20 hover:border-[#7B2EFF]/50 transition-all duration-300 backdrop-blur-sm hover:-translate-y-1"
+                  aria-label="GitHub"
+                  className="w-11 h-11 flex items-center justify-center rounded-xl border border-line text-fg-muted hover:text-fg hover:border-line-strong transition-colors"
                 >
-                  <Github size={22} />
+                  <Github size={20} />
                 </a>
                 <a
                   href="https://linkedin.com/in/prakash-mansuriya-88a31b205"
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-12 h-12 flex items-center justify-center rounded-xl bg-[#0B0215]/50 border border-[#7B2EFF]/20 text-[#A59BB5] hover:text-[#F5F3FF] hover:bg-[#7B2EFF]/20 hover:border-[#7B2EFF]/50 transition-all duration-300 backdrop-blur-sm hover:-translate-y-1"
+                  aria-label="LinkedIn"
+                  className="w-11 h-11 flex items-center justify-center rounded-xl border border-line text-fg-muted hover:text-fg hover:border-line-strong transition-colors"
                 >
-                  <Linkedin size={22} />
+                  <Linkedin size={20} />
                 </a>
               </div>
             </div>
           </motion.div>
 
-          {/* Form Side */}
+          {/* Right: form */}
           <motion.div
-            initial={{ opacity: 0, x: 50 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
+            initial={{ opacity: 0, y: 20 }}
+            whileInView={{ opacity: 1, y: 0 }}
+            viewport={{ once: true, margin: '-60px' }}
+            transition={{ duration: 0.6, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
+            className="rounded-2xl border border-line bg-surface/40 p-7 md:p-9"
           >
-            <div className="relative p-[1px] rounded-2xl overflow-hidden group">
-              {/* Form border gradient */}
-              <div className="absolute inset-0 bg-gradient-to-b from-[#7B2EFF]/30 to-transparent group-hover:from-[#7B2EFF]/50 transition-colors duration-500 rounded-2xl" />
-              
-              <div className="relative bg-[#0B0215]/60 backdrop-blur-[28px] p-8 md:p-10 rounded-2xl">
-                <form
-                  action="https://api.web3forms.com/submit"
-                  method="POST"
-                  onSubmit={handleSubmit}
-                  className="relative z-10"
+            <form action="https://api.web3forms.com/submit" method="POST" onSubmit={handleSubmit}>
+              <input type="hidden" name="access_key" value="9d2ee64f-ccfe-492c-b7ed-9f4955285ea2" />
+              {isSubmitted ? (
+                <motion.div
+                  initial={{ scale: 0.95, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  className="min-h-[380px] flex flex-col items-center justify-center text-center"
                 >
-                  <input type="hidden" name="access_key" value="9d2ee64f-ccfe-492c-b7ed-9f4955285ea2" />
-                  {isSubmitted ? (
-                    <motion.div
-                      initial={{ scale: 0.9, opacity: 0 }}
-                      animate={{ scale: 1, opacity: 1 }}
-                      className="h-full min-h-[400px] flex flex-col items-center justify-center text-center py-12"
-                    >
-                      <div className="w-20 h-20 bg-gradient-to-br from-[#7B2EFF] to-[#B026FF] rounded-full flex items-center justify-center mb-6 shadow-[0_0_40px_rgba(123,46,255,0.4)]">
-                        <Send className="w-8 h-8 text-white" />
-                      </div>
-                      <h3 className="text-3xl font-display font-semibold text-[#F5F3FF] mb-3">Message Sent!</h3>
-                      <p className="text-[#A59BB5] max-w-xs mx-auto mb-6">Thank you for reaching out. I'll get back to you as soon as possible.</p>
-                      <button
-                        type="button"
-                        onClick={() => setIsSubmitted(false)}
-                        className="text-sm font-mono text-[#C084FC] hover:text-[#F5F3FF] transition-colors border border-[#7B2EFF]/35 rounded-lg px-4 py-2 hover:bg-[#7B2EFF]/10"
-                      >
-                        Send another message
-                      </button>
-                    </motion.div>
-                  ) : (
-                    <>
-                      {submitError && (
-                        <div className="mb-6 p-4 rounded-xl border border-red-500/20 bg-red-500/10 text-red-400 text-sm font-medium">
-                          {submitError}
-                        </div>
-                      )}
-
-                      <div className="mb-6">
-                        <label htmlFor="name" className="block text-sm font-mono tracking-wide text-[#A59BB5] mb-2">
-                          NAME
-                        </label>
-                        <input
-                          type="text"
-                          id="name"
-                          name="name"
-                          value={formData.name}
-                          onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                          required
-                          className="w-full px-5 py-4 bg-[#05010A]/80 border border-[#7B2EFF]/10 rounded-xl text-[#F5F3FF] focus:border-[#7B2EFF]/50 focus:ring-1 focus:ring-[#7B2EFF]/50 focus:outline-none transition-all placeholder:text-[#A59BB5]/50"
-                          placeholder="John Doe"
-                        />
-                      </div>
-
-                      <div className="mb-6">
-                        <label htmlFor="email" className="block text-sm font-mono tracking-wide text-[#A59BB5] mb-2">
-                          EMAIL
-                        </label>
-                        <input
-                          type="email"
-                          id="email"
-                          name="email"
-                          value={formData.email}
-                          onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                          required
-                          className="w-full px-5 py-4 bg-[#05010A]/80 border border-[#7B2EFF]/10 rounded-xl text-[#F5F3FF] focus:border-[#7B2EFF]/50 focus:ring-1 focus:ring-[#7B2EFF]/50 focus:outline-none transition-all placeholder:text-[#A59BB5]/50"
-                          placeholder="john@example.com"
-                        />
-                      </div>
-
-                      <div className="mb-8">
-                        <label htmlFor="message" className="block text-sm font-mono tracking-wide text-[#A59BB5] mb-2">
-                          MESSAGE
-                        </label>
-                        <textarea
-                          id="message"
-                          name="message"
-                          value={formData.message}
-                          onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-                          required
-                          rows={5}
-                          className="w-full px-5 py-4 bg-[#05010A]/80 border border-[#7B2EFF]/10 rounded-xl text-[#F5F3FF] focus:border-[#7B2EFF]/50 focus:ring-1 focus:ring-[#7B2EFF]/50 focus:outline-none transition-all placeholder:text-[#A59BB5]/50 resize-none"
-                          placeholder="Tell me about your project..."
-                        />
-                      </div>
-
-                      <button
-                        type="submit"
-                        disabled={isSubmitting}
-                        className="w-full py-4 bg-gradient-to-r from-[#7B2EFF] to-[#B026FF] text-[#F5F3FF] font-semibold rounded-xl hover:shadow-[0_8px_30px_rgba(123,46,255,0.3)] transition-all duration-300 flex items-center justify-center gap-2 group hover:-translate-y-[1px] disabled:opacity-50 disabled:cursor-not-allowed disabled:hover:translate-y-0"
-                      >
-                        <span>{isSubmitting ? 'Sending...' : 'Send Message'}</span>
-                        {isSubmitting ? (
-                          <div className="w-5 h-5 border-2 border-[#F5F3FF]/30 border-t-[#F5F3FF] rounded-full animate-spin" />
-                        ) : (
-                          <Send className="w-5 h-5 group-hover:translate-x-1 group-hover:-translate-y-1 transition-transform" />
-                        )}
-                      </button>
-                    </>
+                  <div className="w-16 h-16 rounded-full border border-signal/40 bg-signal/10 flex items-center justify-center mb-5">
+                    <Send className="w-7 h-7 text-signal" />
+                  </div>
+                  <h3 className="font-display font-semibold text-2xl text-fg mb-2">Message sent</h3>
+                  <p className="text-fg-muted max-w-xs mb-6">
+                    Thanks for reaching out — I'll get back to you soon, usually within a day.
+                  </p>
+                  <button
+                    type="button"
+                    onClick={() => setIsSubmitted(false)}
+                    className="text-sm font-mono text-accent hover:text-fg transition-colors border border-line rounded-lg px-4 py-2 hover:border-line-strong"
+                  >
+                    Send another message
+                  </button>
+                </motion.div>
+              ) : (
+                <>
+                  {submitError && (
+                    <div className="mb-5 p-4 rounded-xl border border-red-500/30 bg-red-500/10 text-red-300 text-sm">
+                      {submitError}
+                    </div>
                   )}
-                </form>
-              </div>
-            </div>
+
+                  <div className="mb-5">
+                    <label htmlFor="name" className="block text-xs font-mono uppercase tracking-widest text-fg-dim mb-2">
+                      Name
+                    </label>
+                    <input
+                      type="text"
+                      id="name"
+                      name="name"
+                      value={formData.name}
+                      onChange={(e) => setFormData({ ...formData, name: e.target.value })}
+                      required
+                      className={inputClass}
+                      placeholder="Your name"
+                    />
+                  </div>
+
+                  <div className="mb-5">
+                    <label htmlFor="email" className="block text-xs font-mono uppercase tracking-widest text-fg-dim mb-2">
+                      Email
+                    </label>
+                    <input
+                      type="email"
+                      id="email"
+                      name="email"
+                      value={formData.email}
+                      onChange={(e) => setFormData({ ...formData, email: e.target.value })}
+                      required
+                      className={inputClass}
+                      placeholder="you@example.com"
+                    />
+                  </div>
+
+                  <div className="mb-7">
+                    <label htmlFor="message" className="block text-xs font-mono uppercase tracking-widest text-fg-dim mb-2">
+                      Message
+                    </label>
+                    <textarea
+                      id="message"
+                      name="message"
+                      value={formData.message}
+                      onChange={(e) => setFormData({ ...formData, message: e.target.value })}
+                      required
+                      rows={5}
+                      className={`${inputClass} resize-none`}
+                      placeholder="Tell me what you're thinking about building…"
+                    />
+                  </div>
+
+                  <button
+                    type="submit"
+                    disabled={isSubmitting}
+                    className="w-full py-3.5 bg-fg text-ink font-medium rounded-xl hover:bg-white transition-colors flex items-center justify-center gap-2 disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    <span>{isSubmitting ? 'Sending…' : 'Send message'}</span>
+                    {isSubmitting ? (
+                      <div className="w-4 h-4 border-2 border-ink/30 border-t-ink rounded-full animate-spin" />
+                    ) : (
+                      <Send className="w-4 h-4" />
+                    )}
+                  </button>
+                </>
+              )}
+            </form>
           </motion.div>
         </div>
       </div>
     </section>
   );
 }
-
