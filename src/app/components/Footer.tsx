@@ -22,15 +22,16 @@ $ cat principles.txt
               <span className="text-accent">/&gt;</span>
             </div>
             <p className="text-xs text-fg-dim">
-              © {year} Prakash Mansuriya · Built with React, TypeScript & Tailwind, deployed on Vercel.
+              © {year} Prakash Mansuriya · Built with React, TypeScript & Tailwind, deployed on Cloudflare Pages.
             </p>
           </div>
 
-          <div className="flex items-center gap-6">
-            <nav className="flex items-center gap-5">
+          <div className="flex items-center gap-6 flex-wrap">
+            <nav aria-label="Footer" className="flex items-center gap-x-5 gap-y-2 flex-wrap">
               {[
                 { label: 'About', href: '#about' },
                 { label: 'Work', href: '#projects' },
+                { label: 'Case study', href: '#case-study' },
                 { label: 'Contact', href: '#contact' },
               ].map((l) => (
                 <a

@@ -43,10 +43,14 @@ export default function Contact() {
     'w-full px-4 py-3.5 bg-ink border border-line rounded-xl text-fg focus:border-accent/60 focus:outline-none transition-colors placeholder:text-fg-dim/60';
 
   return (
-    <section id="contact" className="py-28 px-6 bg-ink-2 border-t border-line">
+    <section
+      id="contact"
+      aria-labelledby="contact-heading"
+      className="py-28 px-6 bg-ink-2 border-t border-line"
+    >
       <div className="max-w-6xl mx-auto">
-        <SectionHeading index="07" eyebrow="Contact">
-          Got something you want built? Let's talk.
+        <SectionHeading index="09" eyebrow="Contact" headingId="contact-heading">
+          I'm not looking for work. I am up for a conversation.
         </SectionHeading>
 
         <div className="grid lg:grid-cols-2 gap-12 lg:gap-16 mt-14 items-start">
@@ -58,9 +62,10 @@ export default function Contact() {
             transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
           >
             <p className="text-lg text-fg-muted leading-relaxed mb-8 max-w-md">
-              Whether it's a backend that needs building from scratch, an AI feature you're not
-              sure is even possible, or just a “can this be done?” — I'd genuinely like to hear
-              about it. No pitch required.
+              I'm happily employed and not job hunting, so nothing here is a pitch. What I
+              do enjoy: someone arguing with a decision on this page, a question about
+              retrieval that I haven't hit yet, or a half-formed idea you want a second
+              opinion on. Rough notes are fine.
             </p>
 
             <div className="space-y-4 mb-8">
@@ -84,7 +89,7 @@ export default function Contact() {
                 </span>
                 <span>
                   <span className="block text-xs text-fg-dim font-mono">Location</span>
-                  <span className="text-fg">Rajkot, Gujarat, India (IST)</span>
+                  <span className="text-fg">Rajkot, Gujarat, India (IST · UTC+5:30)</span>
                 </span>
               </div>
             </div>
@@ -132,6 +137,7 @@ export default function Contact() {
               <input type="hidden" name="access_key" value="9d2ee64f-ccfe-492c-b7ed-9f4955285ea2" />
               {isSubmitted ? (
                 <motion.div
+                  role="status"
                   initial={{ scale: 0.95, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   className="min-h-[380px] flex flex-col items-center justify-center text-center"
@@ -154,7 +160,10 @@ export default function Contact() {
               ) : (
                 <>
                   {submitError && (
-                    <div className="mb-5 p-4 rounded-xl border border-red-500/30 bg-red-500/10 text-red-300 text-sm">
+                    <div
+                      role="alert"
+                      className="mb-5 p-4 rounded-xl border border-red-500/30 bg-red-500/10 text-red-300 text-sm"
+                    >
                       {submitError}
                     </div>
                   )}

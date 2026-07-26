@@ -70,9 +70,13 @@ export default function Skills() {
   ];
 
   return (
-    <section id="skills" className="py-28 px-6 bg-ink-2 border-y border-line">
+    <section
+      id="skills"
+      aria-labelledby="skills-heading"
+      className="py-28 px-6 bg-ink-2 border-y border-line"
+    >
       <div className="max-w-6xl mx-auto">
-        <SectionHeading index="03" eyebrow="Toolkit">
+        <SectionHeading index="03" eyebrow="Toolkit" headingId="skills-heading">
           Tech I actually enjoy reaching for.
         </SectionHeading>
 

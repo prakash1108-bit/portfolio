@@ -48,9 +48,9 @@ function Reveal({ children, delay = 0, className = '' }: { children: React.React
 
 export default function BeyondCode() {
   return (
-    <section id="craft" className="py-28 px-6 bg-ink">
+    <section id="craft" aria-labelledby="craft-heading" className="py-28 px-6 bg-ink">
       <div className="max-w-6xl mx-auto">
-        <SectionHeading index="02" eyebrow="How I work">
+        <SectionHeading index="02" eyebrow="How I work" headingId="craft-heading">
           The stuff a résumé leaves out.
         </SectionHeading>
 

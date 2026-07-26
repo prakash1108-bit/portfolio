@@ -1,0 +1,62 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630">
+  <defs>
+    <!-- Ambient violet aurora, mirroring the hero's single light source -->
+    <radialGradient id="aurora" cx="0.72" cy="0.22" r="0.75">
+      <stop offset="0%" stop-color="#8b5cf6" stop-opacity="0.38" />
+      <stop offset="45%" stop-color="#8b5cf6" stop-opacity="0.10" />
+      <stop offset="100%" stop-color="#8b5cf6" stop-opacity="0" />
+    </radialGradient>
+    <radialGradient id="aurora2" cx="0.12" cy="0.85" r="0.6">
+      <stop offset="0%" stop-color="#a78bfa" stop-opacity="0.16" />
+      <stop offset="100%" stop-color="#a78bfa" stop-opacity="0" />
+    </radialGradient>
+    <!-- Fine grid, faded at the edges like the hero -->
+    <pattern id="grid" width="64" height="64" patternUnits="userSpaceOnUse">
+      <path d="M64 0 L0 0 0 64" fill="none" stroke="#ffffff" stroke-opacity="0.055" stroke-width="1" />
+    </pattern>
+    <radialGradient id="gridfade" cx="0.5" cy="0.5" r="0.62">
+      <stop offset="30%" stop-color="#ffffff" stop-opacity="1" />
+      <stop offset="100%" stop-color="#ffffff" stop-opacity="0" />
+    </radialGradient>
+    <mask id="gridmask">
+      <rect width="1200" height="630" fill="url(#gridfade)" />
+    </mask>
+  </defs>
+
+  <rect width="1200" height="630" fill="#0a0a0b" />
+  <rect width="1200" height="630" fill="url(#grid)" mask="url(#gridmask)" />
+  <rect width="1200" height="630" fill="url(#aurora)" />
+  <rect width="1200" height="630" fill="url(#aurora2)" />
+
+  <!-- Accent hairline, top-left, echoing the section-heading rule -->
+  <rect x="80" y="132" width="56" height="3" rx="1.5" fill="#a78bfa" />
+
+  <g font-family="Segoe UI, Inter, Helvetica Neue, Arial, sans-serif">
+    <!-- Name -->
+    <text x="80" y="248" font-size="92" font-weight="800" fill="#fafafa" letter-spacing="-3">
+      Prakash Mansuriya
+    </text>
+
+    <!-- Positioning line -->
+    <text x="80" y="330" font-size="38" font-weight="600" fill="#a1a1aa" letter-spacing="-0.6">
+      I build backends for business software —
+    </text>
+    <text x="80" y="382" font-size="38" font-weight="600" fill="#a78bfa" letter-spacing="-0.6">
+      and the retrieval layer that keeps its AI honest.
+    </text>
+  </g>
+
+  <!-- Tech row, monospace to match the site's meta styling -->
+  <g font-family="Consolas, JetBrains Mono, Menlo, monospace" font-size="21" fill="#6f6f78">
+    <text x="80" y="486" letter-spacing="1.5">
+      Laravel · NestJS · PostgreSQL · pgvector · React · TypeScript
+    </text>
+  </g>
+
+  <!-- Footer rule + location -->
+  <rect x="80" y="536" width="1040" height="1" fill="#ffffff" fill-opacity="0.09" />
+  <g font-family="Consolas, JetBrains Mono, Menlo, monospace" font-size="19">
+    <text x="80" y="580" fill="#6f6f78" letter-spacing="2.4">RAJKOT, INDIA</text>
+    <text x="1120" y="580" fill="#6f6f78" letter-spacing="1.2" text-anchor="end">4 YEARS FULL-STACK</text>
+  </g>
+</svg>

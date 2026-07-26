@@ -4,9 +4,13 @@ import SectionHeading from './SectionHeading';
 
 export default function Education() {
   return (
-    <section id="education" className="py-28 px-6 bg-ink">
+    <section
+      id="education"
+      aria-labelledby="education-heading"
+      className="py-28 px-6 bg-ink-2 border-b border-line"
+    >
       <div className="max-w-5xl mx-auto">
-        <SectionHeading index="06" eyebrow="Education">
+        <SectionHeading index="07" eyebrow="Education" headingId="education-heading">
           Where the foundations were laid.
         </SectionHeading>
 

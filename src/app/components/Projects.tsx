@@ -12,7 +12,7 @@ function ArchitecturePreview() {
         <span className="w-2.5 h-2.5 rounded-full bg-[#3a3a42]" />
         <span className="w-2.5 h-2.5 rounded-full bg-[#3a3a42]" />
         <span className="w-2.5 h-2.5 rounded-full bg-[#3a3a42]" />
-        <span className="ml-3 font-mono text-[10px] text-fg-dim truncate">ask-the-guide · retrieval flow</span>
+        <span className="ml-3 font-mono text-[10px] text-fg-dim truncate">retrieval flow</span>
       </div>
       <div className="p-6">
         <div className="flex flex-col gap-2">
@@ -21,7 +21,10 @@ function ArchitecturePreview() {
               <div className="w-full rounded-lg border border-line bg-surface/60 px-4 py-2.5 font-mono text-xs text-fg-muted flex items-center justify-between">
                 {n}
                 {i === 2 && <span className="text-accent text-[10px]">cosine {'<=>'}</span>}
-                {i === 3 && <span className="text-signal text-[10px]">score {'>'} 0.78</span>}
+                {/* TODO(prakash): the real cutoff used to be hard-coded here as 0.78 but
+                    was unverified. Put the actual value back once you've checked it —
+                    a concrete number is more convincing than "above cutoff". */}
+                {i === 3 && <span className="text-signal text-[10px]">above cutoff</span>}
               </div>
               {i < nodes.length - 1 && (
                 <span className="ml-4 text-fg-dim">
@@ -62,14 +65,14 @@ const otherProjects = [
 
 export default function Projects() {
   return (
-    <section id="projects" className="py-28 px-6 bg-ink">
+    <section id="projects" aria-labelledby="projects-heading" className="py-28 px-6 bg-ink">
       <div className="max-w-6xl mx-auto">
-        <SectionHeading index="04" eyebrow="Selected work">
+        <SectionHeading index="04" eyebrow="Selected work" headingId="projects-heading">
           A few things I've shipped.
         </SectionHeading>
         <p className="text-fg-muted mt-4 max-w-2xl">
-          Production work — full-stack architecture, AI integration, and systems built to
-          survive real users. Some are under NDA, so I'll tell you how they work instead.
+          Client and product work, all of it used by real people. Several are under NDA,
+          so instead of screenshots you get the architecture and the decisions behind it.
         </p>
 
         {/* ── Featured ── */}
@@ -97,8 +100,9 @@ export default function Projects() {
               </h3>
               <p className="text-accent text-sm mt-1 mb-4">Artisans Commerce Cloud</p>
               <p className="text-fg-muted leading-relaxed mb-6">
-                A full-stack enterprise SaaS for AI-powered knowledge capture and retrieval,
-                with a premium dark-mode glassmorphism admin dashboard.
+                A full-stack enterprise SaaS for knowledge capture and retrieval, with a
+                dark-mode admin dashboard I rebuilt the design system around. In active
+                development — the assistant isn't in front of users yet.
               </p>
 
               <div className="space-y-4 mb-6">
@@ -106,15 +110,15 @@ export default function Projects() {
                   <AlertTriangle className="w-4 h-4 text-amber-300/80 shrink-0 mt-0.5" />
                   <p className="text-sm text-fg-muted">
                     <span className="text-fg font-medium">The challenge — </span>
-                    users couldn't find knowledge buried across the product, and naive keyword
-                    search returned noise. An LLM alone would confidently make things up.
+                    users can't find knowledge buried across the product, and keyword search
+                    returns noise. An LLM on its own would confidently make things up.
                   </p>
                 </div>
                 <div className="flex gap-3">
                   <Lightbulb className="w-4 h-4 text-signal shrink-0 mt-0.5" />
                   <p className="text-sm text-fg-muted">
-                    <span className="text-fg font-medium">What I built — </span>
-                    “Ask the Guide,” a RAG chatbot with a pgvector semantic-search pipeline and
+                    <span className="text-fg font-medium">What I'm building — </span>
+                    an in-product RAG assistant with a pgvector semantic-search pipeline and
                     cosine-distance threshold gating, so it only answers when it's genuinely
                     grounded — and says so when it isn't.
                   </p>
@@ -128,6 +132,18 @@ export default function Projects() {
                   </span>
                 ))}
               </div>
+
+              <a
+                href="#case-study"
+                className="group inline-flex items-center gap-2 mt-7 text-sm font-medium text-accent hover:text-fg transition-colors"
+              >
+                Read the full case study
+                <ArrowRight
+                  size={15}
+                  aria-hidden="true"
+                  className="transition-transform group-hover:translate-x-0.5"
+                />
+              </a>
             </div>
 
             {/* Right: architecture preview */}

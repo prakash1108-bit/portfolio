@@ -21,11 +21,11 @@ const experiences: Role[] = [
     location: 'Rajkot, India',
     current: true,
     problem:
-      'Business users couldn\'t find knowledge scattered across an enterprise platform, and the admin experience felt dated.',
+      'Business users can\'t find knowledge scattered across an enterprise platform, and the admin experience had aged badly.',
     solution:
-      'Led a UI/UX modernization in React, TypeScript and Tailwind, and implemented AI-powered semantic search and intelligent retrieval (a RAG assistant).',
+      'Led a UI/UX modernization in React, TypeScript and Tailwind, and built the semantic search and retrieval pipeline behind an in-product RAG assistant.',
     impact:
-      'A cohesive dark-mode design system and an in-product assistant that answers grounded questions — shipped in collaboration across product, design and engineering.',
+      'A cohesive dark-mode design system now in place across the admin surface, and a retrieval pipeline that only answers when it is grounded. The assistant is still in development — built with product, design and engineering.',
     technologies: ['React', 'TypeScript', 'Tailwind CSS', 'NestJS', 'PostgreSQL', 'pgvector', 'LLM APIs'],
   },
   {
@@ -79,9 +79,13 @@ function Row({ label, text, accent }: { label: string; text: string; accent: str
 
 export default function Experience() {
   return (
-    <section id="experience" className="py-28 px-6 bg-ink-2 border-y border-line">
+    <section
+      id="experience"
+      aria-labelledby="experience-heading"
+      className="py-28 px-6 bg-ink border-b border-line"
+    >
       <div className="max-w-5xl mx-auto">
-        <SectionHeading index="05" eyebrow="Experience">
+        <SectionHeading index="06" eyebrow="Experience" headingId="experience-heading">
           Where I've worked, and what I actually did there.
         </SectionHeading>
 
@@ -100,7 +104,7 @@ export default function Experience() {
             >
               {/* Node */}
               <span
-                className={`absolute -left-8 md:-left-10 top-1.5 w-3.5 h-3.5 rounded-full border-2 border-ink-2 ${
+                className={`absolute -left-8 md:-left-10 top-1.5 w-3.5 h-3.5 rounded-full border-2 border-ink ${
                   exp.current ? 'bg-signal' : 'bg-accent'
                 }`}
               >

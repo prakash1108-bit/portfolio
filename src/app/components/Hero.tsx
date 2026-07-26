@@ -77,6 +77,27 @@ export default function Hero() {
         {/* ── Left: introduction ── */}
         <div className="lg:col-span-7 order-2 lg:order-1">
 
+          {/* Where I am and what time it is here. Deliberately no availability
+              badge — a stale "open to work" pill is worse than none at all. */}
+          <motion.div
+            custom={0}
+            variants={reveal}
+            initial="hidden"
+            animate="visible"
+            className="flex flex-wrap items-center gap-x-3 gap-y-2 mb-5 text-xs font-mono text-fg-dim"
+          >
+            <span className="inline-flex items-center gap-1.5">
+              <MapPin size={12} aria-hidden="true" />
+              Rajkot, India
+              {localTime && (
+                <>
+                  <span aria-hidden="true" className="text-fg-dim/50">·</span>
+                  <span>{localTime} IST</span>
+                </>
+              )}
+            </span>
+          </motion.div>
+
           {/* Handwritten greeting — the one personal flourish */}
           <motion.p
             custom={1}
@@ -94,7 +115,7 @@ export default function Hero() {
             variants={reveal}
             initial="hidden"
             animate="visible"
-            className="font-display font-extrabold text-fg text-accent leading-[0.95] tracking-tight text-6xl md:text-7xl lg:text-8xl mb-6"
+            className="font-display font-extrabold text-accent leading-[0.95] tracking-tight text-6xl md:text-7xl lg:text-8xl mb-6"
           >
             Prakash
             <span className="block text-fg-muted/70 font-semibold text-4xl md:text-5xl lg:text-6xl mt-1">
@@ -110,8 +131,8 @@ export default function Hero() {
             animate="visible"
             className="text-xl md:text-2xl text-fg font-display font-medium mb-5 max-w-2xl"
           >
-            Full-stack engineer teaching{' '}
-            <span className="text-accent">LLMs to be useful</span> in production.
+            I build backends for business software — and the retrieval layer that{' '}
+            <span className="text-accent">keeps its AI honest</span>.
           </motion.p>
 
           {/* Bio */}
@@ -122,10 +143,12 @@ export default function Hero() {
             animate="visible"
             className="text-base md:text-lg text-fg-muted max-w-xl mb-9 leading-relaxed"
           >
-            I build across the whole stack — Laravel and NestJS on the back, React and
-            TypeScript on the front — with a year-deep specialization in RAG: semantic
-            search, vector databases, and shipping AI that actually solves someone's
-            problem. Not clever code for its own sake.
+            Four years in, mostly backend — Laravel, NestJS, PostgreSQL, and REST APIs
+            other people's products depend on. React and TypeScript when the front end
+            needs building too. The last year has gone to retrieval: embeddings, pgvector,
+            and the unglamorous work of getting a model to say <em>I don't know</em>{' '}
+            instead of inventing an answer. I like the problems where the hard part is the
+            data, not the framework.
           </motion.p>
 
           {/* CTAs */}
@@ -210,8 +233,10 @@ export default function Hero() {
               Now
             </span>
             <div className="min-w-0">
+              {/* TODO(prakash): the internal name is generalised until you've cleared
+                  publishing it with your manager — the feature isn't released yet. */}
               <p className="text-sm text-fg font-medium">
-                Building “Ask the Guide” — an in-product RAG chatbot
+                Building an in-product RAG assistant for an enterprise knowledge platform
               </p>
               <p className="text-xs text-fg-dim mt-0.5">
                 pgvector semantic search · cosine-distance gating · NestJS

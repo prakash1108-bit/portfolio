@@ -6,19 +6,46 @@ export default function About() {
   const facts = [
     { icon: <MapPin className="w-4 h-4" />, label: 'Based in', value: 'Rajkot, Gujarat, India' },
     { icon: <Building2 className="w-4 h-4" />, label: 'Currently', value: 'Software Engineer @ Artisans Commerce Cloud' },
-    { icon: <Clock className="w-4 h-4" />, label: 'Experience', value: '3+ years, full-stack & AI' },
+    { icon: <Clock className="w-4 h-4" />, label: 'Experience', value: '4 years, full-stack & AI' },
     { icon: <GraduationCap className="w-4 h-4" />, label: 'Learning', value: 'Agentic RAG & evals' },
     { icon: <Coffee className="w-4 h-4" />, label: 'Fun fact', value: 'I debug best at 1am with chai, not coffee' },
   ];
 
   const tools = ['Laravel', 'NestJS', 'PostgreSQL', 'pgvector', 'React', 'TypeScript'];
 
+  /* Numbers a recruiter scans for, each one traceable to the timeline below —
+     nothing here is rounded up. */
+  const signals = [
+    { value: '4 yrs', label: 'Writing production code since 2022' },
+    { value: '4 teams', label: 'Agency, product and solo client work' },
+    { value: '1 yr', label: 'On retrieval and RAG, shipped not sandboxed' },
+  ];
+
   return (
-    <section id="about" className="py-28 px-6 bg-ink-2 border-y border-line">
+    <section
+      id="about"
+      aria-labelledby="about-heading"
+      className="py-28 px-6 bg-ink-2 border-y border-line"
+    >
       <div className="max-w-6xl mx-auto">
-        <SectionHeading index="01" eyebrow="About">
+        <SectionHeading index="01" eyebrow="About" headingId="about-heading">
           A short version of how I got here.
         </SectionHeading>
+
+        <motion.dl
+          initial={{ opacity: 0, y: 16 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-60px' }}
+          transition={{ duration: 0.6, ease: [0.22, 1, 0.36, 1] }}
+          className="grid grid-cols-1 sm:grid-cols-3 gap-px mt-12 rounded-2xl border border-line bg-line overflow-hidden"
+        >
+          {signals.map((s) => (
+            <div key={s.value} className="bg-surface/50 px-6 py-5">
+              <dt className="font-display font-bold text-2xl text-fg">{s.value}</dt>
+              <dd className="text-xs text-fg-dim mt-1 leading-relaxed">{s.label}</dd>
+            </div>
+          ))}
+        </motion.dl>
 
         <div className="grid lg:grid-cols-12 gap-12 mt-14">
           {/* Story */}
@@ -41,6 +68,15 @@ export default function About() {
               quiet reliability of an API that just doesn't break. I spent my first years
               shipping Laravel apps end-to-end for clients, owning everything from the schema to
               the deploy. You learn fast when there's no one else to hand the bug to.
+            </p>
+            <p>
+              <span className="text-fg">Laravel</span> is what made that possible — migrations,
+              Eloquent, queues, and documentation that answers the question before you've
+              finished asking it. One person can carry a whole application with it, and for
+              two years that person was me. <span className="text-fg">React</span> I came to
+              sideways, because someone had to build the front end too. I stayed for a less
+              romantic reason: typed components make a UI something you can change six months
+              later without holding your breath.
             </p>
             <p>
               About a year ago I fell down the <span className="text-fg">AI</span> rabbit hole —
