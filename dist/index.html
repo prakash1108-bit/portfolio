@@ -33,11 +33,32 @@
       content="Laravel, NestJS, React and RAG. 4 years of shipping production web apps from Rajkot, India."
     />
 
-    <meta name="theme-color" content="#0A0A0B" />
+    <meta name="theme-color" content="#080B0F" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600&family=JetBrains+Mono:wght@400;500;600&family=Caveat:wght@500;600&display=swap" rel="stylesheet" />
+    <!--
+      Four families is a real cost (~35kb over the old set). It buys the
+      typographic identity that carries the reduced-motion build, where there
+      is no field at all. Mitigation: latin subset, display=swap, and only the
+      two families needed for first paint are render-blocking.
+    -->
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital,wght@0,400;1,400&family=Inter+Tight:wght@400;500;600&display=swap&subset=latin"
+      rel="stylesheet"
+    />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap&subset=latin"
+      rel="stylesheet"
+      media="print"
+      onload="this.media='all'"
+    />
+    <noscript>
+      <link
+        href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;700&family=JetBrains+Mono:wght@400;500&display=swap"
+        rel="stylesheet"
+      />
+    </noscript>
 
     <!-- Structured data: helps Google render a knowledge-panel-style result for the name. -->
     <script type="application/ld+json">
@@ -76,8 +97,8 @@
         ]
       }
     </script>
-    <script type="module" crossorigin src="/assets/index-BDetaoyH.js"></script>
-    <link rel="stylesheet" crossorigin href="/assets/index-9N_hxvMf.css">
+    <script type="module" crossorigin src="/assets/index-CaltphcQ.js"></script>
+    <link rel="stylesheet" crossorigin href="/assets/index-CHbtL8-z.css">
   </head>
   <body>
     <div id="root"></div>

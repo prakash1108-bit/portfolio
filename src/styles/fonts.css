@@ -1,22 +1,29 @@
-/* Font families for the portfolio */
+/*
+ * LATENT SPACE — four families, each with one job.
+ *
+ * Instrument Serif  the human voice. Big statements only, never under 32px.
+ * Space Grotesk     the instrument panel. Labels, nav, buttons. Uppercase.
+ * Inter Tight       body copy. Dense and technical but readable at length.
+ * JetBrains Mono    readouts. Distances, IDs, counts, captions.
+ *
+ * JetBrains Mono is the only family carried over from the previous design,
+ * and only because its role here is semantic (numeric readouts), not
+ * decorative. Sora, Inter and Caveat are gone.
+ */
 
-/* Display font — Sora, used for hero name and section headings */
 .font-display {
-  font-family: 'Sora', system-ui, sans-serif;
-  font-feature-settings: 'ss01' on;
+  font-family: 'Instrument Serif', Georgia, 'Times New Roman', serif;
 }
 
-/* Mono font — used for code, terminals, labels, and metadata */
+.font-ui {
+  font-family: 'Space Grotesk', system-ui, -apple-system, sans-serif;
+}
+
+.font-body {
+  font-family: 'Inter Tight', system-ui, -apple-system, sans-serif;
+}
+
 .font-mono {
   font-family: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
-}
-
-/* Body font — Inter, the default */
-.font-body {
-  font-family: 'Inter', system-ui, -apple-system, sans-serif;
-}
-
-/* Handwritten accent — Caveat, used sparingly for the hero greeting only */
-.font-hand {
-  font-family: 'Caveat', 'Segoe Script', cursive;
+  font-variant-numeric: tabular-nums;
 }
