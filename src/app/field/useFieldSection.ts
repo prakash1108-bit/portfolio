@@ -1,7 +1,7 @@
 import { useEffect } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { field, morph, type FormationName } from './fieldState';
+import { morph, type FormationName } from './fieldState';
 
 gsap.registerPlugin(ScrollTrigger);
 
