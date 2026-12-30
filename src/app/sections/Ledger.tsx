@@ -98,19 +98,21 @@ export default function Ledger() {
 
   return (
     <section
-      id="ledger"
+      id="more-projects"
       ref={ref}
-      aria-labelledby="ledger-label"
+      aria-labelledby="more-projects-label"
       className="register relative z-10"
     >
       <div className="shell">
         <header className="mb-10 flex items-baseline gap-4 border-b border-rule pb-4">
-          <span className="t-section-no text-heat">004</span>
-          <h2 id="ledger-label" className="t-label text-text-2">
-            Ledger
+          <span className="t-section-no text-heat">003B</span>
+          <h2 id="more-projects-label" className="t-label text-text-2">
+            More Projects
           </h2>
+          <span className="t-readout ml-auto hidden text-text-3 sm:inline">LEDGER</span>
         </header>
 
+        <p className="sec-intro">Built end-to-end, <em>owned outright.</em></p>
         <div className="lg-list">
           {PROJECTS.map((proj) => {
             const lit = hover === proj.id;

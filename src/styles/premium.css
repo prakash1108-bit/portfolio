@@ -1,0 +1,180 @@
+/*
+ * PREMIUM LAYER — sits on top of the original LATENT SPACE tokens.
+ * Rules inherited from theme.css and kept: dark petrol ground, heat only
+ * where something is live/interactive, no gradient text/buttons, square
+ * structure, serif for statements, mono for readouts.
+ * What this layer adds: per-section accent hue (violet / cyan / amber used
+ * sparingly through --color-heat so every existing component re-tints),
+ * a clear instrument nav, a hero that answers who/what/hire in 5 seconds,
+ * animated partitions between registers, and magnetic CTAs.
+ */
+
+:root {
+  --violet: #a78bfa;
+  --cyan: #38e1c6;
+  --amber: #ffd166;
+  --pink: #ff7ab6;
+}
+
+/* Per-section accent: re-tinting --color-heat recolours every label, rule
+   tick and hover state the original sections already wire to it. */
+#about { --color-heat: var(--violet); }
+#skills { --color-heat: var(--cyan); }
+#projects { --color-heat: #ff5a1f; }
+#experience { --color-heat: var(--amber); }
+#method { --color-heat: var(--pink); }
+#contact { --color-heat: #ff5a1f; }
+
+html { scroll-padding-top: 76px; }
+body { background: var(--color-void); }
+
+/* Legibility scrims so copy stays readable over the field */
+.scrim-fixed {
+  position: fixed; inset: 0; z-index: 1; pointer-events: none;
+  background:
+    linear-gradient(to bottom, rgba(8,11,15,.55), transparent 22%, transparent 78%, rgba(8,11,15,.65)),
+    radial-gradient(120% 90% at 50% 40%, transparent 55%, rgba(8,11,15,.5) 100%);
+}
+
+/* ── Nav: an instrument bar, not a floating pill ─────────────────── */
+.pnav {
+  position: fixed; inset: 0 0 auto 0; z-index: 60;
+  border-bottom: 1px solid var(--color-rule);
+  background: rgba(8,11,15,.72); backdrop-filter: blur(14px);
+}
+.pnav-in {
+  max-width: 1600px; margin-inline: auto;
+  padding: 0 clamp(20px,5vw,72px); height: 64px;
+  display: flex; align-items: center; gap: clamp(16px,3vw,44px);
+}
+.pnav-logo { display: flex; align-items: baseline; gap: 10px; text-decoration: none; white-space: nowrap; }
+.pnav-logo .nm { font-family: var(--font-display); font-size: 24px; color: var(--color-text); letter-spacing: -.01em; }
+.pnav-logo .nm em { font-style: italic; color: #ff5a1f; }
+.pnav-links { display: flex; gap: clamp(14px,2.4vw,34px); margin-inline: auto; }
+.pnav-links a {
+  font-family: var(--font-ui); font-weight: 700; font-size: 11px;
+  letter-spacing: .18em; text-transform: uppercase;
+  color: var(--color-text-3); text-decoration: none; position: relative; padding: 6px 0;
+  transition: color var(--dur-micro) var(--ease-mech);
+}
+.pnav-links a::after {
+  content: ''; position: absolute; left: 0; bottom: 0; height: 1px; width: 100%;
+  background: #ff5a1f; transform: scaleX(0); transform-origin: right;
+  transition: transform var(--dur-ui) var(--ease-mech);
+}
+.pnav-links a:hover { color: var(--color-text); }
+.pnav-links a:hover::after { transform: scaleX(1); transform-origin: left; }
+.pnav-meta { display: flex; align-items: center; gap: 18px; white-space: nowrap; }
+.pnav-clock { font-family: var(--font-mono); font-size: 11px; letter-spacing: .08em; color: var(--color-text-3); }
+.pnav-progress { position: absolute; left: 0; bottom: -1px; height: 1px; background: #ff5a1f; width: 0; }
+.pnav-burger { display: none; background: none; border: 0; color: var(--color-text); padding: 8px; }
+@media (max-width: 900px) {
+  .pnav-links {
+    display: none; position: absolute; top: 64px; left: 0; right: 0;
+    flex-direction: column; gap: 0; padding: 12px clamp(20px,5vw,72px) 20px;
+    background: rgba(8,11,15,.97); border-bottom: 1px solid var(--color-rule);
+  }
+  .pnav-links.open { display: flex; }
+  .pnav-links a { padding: 14px 0; border-bottom: 1px solid var(--color-rule); font-size: 13px; }
+  .pnav-burger { display: block; margin-left: auto; }
+  .pnav-clock { display: none; }
+  .pnav-meta { margin-left: 0; }
+}
+
+/* ── Magnetic CTA ────────────────────────────────────────────────── */
+.magnet { display: inline-block; will-change: transform; }
+.btn-heat, .btn-ghost {
+  display: inline-flex; align-items: center; gap: 12px;
+  font-family: var(--font-ui); font-weight: 700; font-size: 12px;
+  letter-spacing: .18em; text-transform: uppercase; text-decoration: none;
+  padding: 18px 32px; border-radius: 999px;
+  transition: background var(--dur-micro) var(--ease-mech), color var(--dur-micro) var(--ease-mech), border-color var(--dur-micro) var(--ease-mech);
+}
+.btn-heat { background: #ff5a1f; color: #080b0f; border: 1px solid #ff5a1f; }
+.btn-heat:hover { background: transparent; color: #ff5a1f; }
+.btn-ghost { background: transparent; color: var(--color-text); border: 1px solid var(--color-rule-strong); }
+.btn-ghost:hover { border-color: var(--color-text); }
+.btn-sm { padding: 11px 22px; }
+
+/* ── Hero ────────────────────────────────────────────────────────── */
+.hero { position: relative; z-index: 10; min-height: 100svh; display: flex; flex-direction: column; justify-content: center; padding: 128px 0 56px; }
+.hero-eyebrow { display: flex; flex-wrap: wrap; align-items: center; gap: 14px; margin-bottom: clamp(20px,4vh,40px); }
+.avail {
+  display: inline-flex; align-items: center; gap: 9px;
+  border: 1px solid rgba(63,191,169,.45); color: #7fe3cf;
+  padding: 7px 14px; border-radius: 999px;
+  font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase;
+}
+.hero-name { font-family: var(--font-display); font-weight: 400; color: var(--color-text); line-height: .86; letter-spacing: -.035em; font-size: clamp(4.2rem, 13.5vw, 13rem); }
+.hero-name .line { display: block; overflow: hidden; padding-bottom: .06em; margin-bottom: -.06em; }
+.hero-name .inner { display: block; will-change: transform; }
+.hero-name em { font-style: italic; color: #ff5a1f; }
+.hero-name .thin { color: transparent; -webkit-text-stroke: 1.5px rgba(233,239,244,.75); }
+.hero-role {
+  margin-top: clamp(22px,4vh,38px);
+  font-family: var(--font-ui); font-weight: 700; text-transform: uppercase;
+  letter-spacing: .22em; font-size: clamp(12px,1.6vw,17px); color: var(--color-text);
+}
+.hero-role .sep { color: #ff5a1f; margin: 0 .55em; }
+.hero-role .alt { color: var(--violet); }
+.hero-role .alt2 { color: var(--cyan); }
+.hero-sub { margin-top: 20px; max-width: 640px; font-size: 19px; line-height: 1.65; color: var(--color-text-2); }
+.hero-sub strong { color: var(--color-text); font-weight: 600; }
+.hero-ctas { margin-top: 38px; display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
+.hero-socials { display: flex; gap: 26px; margin-left: 8px; }
+.hero-socials a { font-family: var(--font-mono); font-size: 11px; letter-spacing: .1em; text-transform: uppercase; color: var(--color-text-3); text-decoration: none; transition: color var(--dur-micro); }
+.hero-socials a:hover { color: #ff5a1f; }
+.hero-stats {
+  margin-top: clamp(48px,8vh,84px); border-top: 1px solid var(--color-rule);
+  display: grid; grid-template-columns: repeat(4,1fr);
+}
+.hero-stat { padding: 22px 20px 4px 0; border-right: 1px solid var(--color-rule); }
+.hero-stat:last-child { border-right: 0; }
+.hero-stat .n { font-family: var(--font-display); font-size: clamp(2.2rem,4.5vw,3.6rem); line-height: 1; color: var(--color-text); }
+.hero-stat .n sup { font-size: .45em; color: #ff5a1f; }
+.hero-stat .l { margin-top: 8px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .12em; text-transform: uppercase; color: var(--color-text-3); }
+@media (max-width: 720px) {
+  .hero-stats { grid-template-columns: 1fr 1fr; }
+  .hero-stat { border-bottom: 1px solid var(--color-rule); padding-bottom: 18px; }
+  .hero-socials { margin-left: 0; width: 100%; }
+}
+.scroll-cue { margin-top: 44px; display: flex; align-items: center; gap: 14px; font-family: var(--font-mono); font-size: 11px; letter-spacing: .18em; text-transform: uppercase; color: var(--color-text-3); }
+.scroll-cue .track { width: 72px; height: 1px; background: var(--color-rule-strong); position: relative; overflow: hidden; }
+.scroll-cue .track::after { content: ''; position: absolute; inset: 0; background: #ff5a1f; transform-origin: left; animation: cue 2.2s var(--ease-mech) infinite; }
+@keyframes cue { 0% { transform: scaleX(0); transform-origin: left; } 55% { transform: scaleX(1); transform-origin: left; } 56% { transform-origin: right; } 100% { transform: scaleX(0); transform-origin: right; } }
+
+/* ── Animated partition: a ruled marquee register between sections ── */
+.partition {
+  position: relative; z-index: 10; overflow: hidden;
+  border-block: 1px solid var(--color-rule);
+  background: rgba(8,11,15,.55); backdrop-filter: blur(6px);
+  padding: 18px 0;
+}
+.partition .track { display: flex; width: max-content; animation: part-scroll 38s linear infinite; }
+.partition:hover .track { animation-play-state: paused; }
+.partition .item {
+  display: flex; align-items: center; gap: 28px; padding-right: 28px; white-space: nowrap;
+  font-family: var(--font-display); font-style: italic; font-size: clamp(20px,2.6vw,30px); color: var(--color-text-2);
+}
+.partition .item b { font-family: var(--font-mono); font-style: normal; font-weight: 400; font-size: 11px; letter-spacing: .15em; color: #ff5a1f; }
+.partition .item:nth-child(4n+2) b { color: var(--violet); }
+.partition .item:nth-child(4n+3) b { color: var(--cyan); }
+.partition .item:nth-child(4n) b { color: var(--amber); }
+@keyframes part-scroll { to { transform: translateX(-50%); } }
+
+/* Section intro statement under each register header */
+.sec-intro { font-family: var(--font-display); font-size: clamp(2rem,4.6vw,3.9rem); line-height: 1.02; letter-spacing: -.025em; color: var(--color-text); max-width: 18ch; margin-bottom: clamp(28px,5vh,52px); }
+.sec-intro em { font-style: italic; color: var(--color-heat); }
+.sec-lead { max-width: 640px; margin: -18px 0 clamp(28px,5vh,48px); font-size: 17px; line-height: 1.65; color: var(--color-text-2); }
+
+/* Readability lift over the field for register sections */
+.register { background: linear-gradient(to bottom, rgba(8,11,15,.42), rgba(8,11,15,.18) 30%, rgba(8,11,15,.18) 70%, rgba(8,11,15,.42)); }
+
+/* Mobile skill list (the SVG graph is desktop theatre) */
+.skill-list-mobile { display: none; }
+@media (max-width: 767px) {
+  .skill-list-mobile { display: block; margin-top: 28px; }
+  .skill-list-mobile li { display: flex; justify-content: space-between; gap: 16px; padding: 12px 0; border-bottom: 1px solid var(--color-rule); font-family: var(--font-mono); font-size: 12px; }
+  .skill-list-mobile .sn { color: var(--color-text); }
+  .skill-list-mobile .sr { color: var(--color-text-3); text-align: right; }
+}

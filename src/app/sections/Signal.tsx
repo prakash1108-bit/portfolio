@@ -49,7 +49,7 @@ export default function Signal() {
           const st = ScrollTrigger.create({
             trigger: ref.current,
             start: 'top top',
-            end: '+=150%',
+            end: '+=120%',
             pin: '.sg-pin',
             scrub: 0.6,
             anticipatePin: 1,
@@ -74,20 +74,22 @@ export default function Signal() {
 
   return (
     <section
-      id="signal"
+      id="about"
       ref={ref}
-      aria-labelledby="signal-label"
+      aria-labelledby="about-label"
       className="register relative z-10"
     >
       <div className="sg-pin shell">
         <header className="mb-14 flex items-baseline gap-4 border-b border-rule pb-4">
           <span className="t-section-no text-heat">001</span>
-          <h2 id="signal-label" className="t-label text-text-2">
-            Signal
+          <h2 id="about-label" className="t-label text-text-2">
+            About
           </h2>
+          <span className="t-readout ml-auto hidden text-text-3 sm:inline">SIGNAL</span>
         </header>
 
-        <div className="grid-annot min-h-[52vh] items-start">
+        <p className="sec-intro">Backend brain. <em>Product heart.</em></p>
+        <div className="grid-annot min-h-[46vh] items-start">
           {/* Margin: the original paragraph for whichever statement is showing */}
           <div className="order-2 col-span-12 mt-10 xl:order-1 xl:col-span-3 xl:mt-2">
             {STATEMENTS.map((s, i) => (

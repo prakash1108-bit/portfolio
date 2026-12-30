@@ -104,17 +104,17 @@ export default function Trajectory() {
 
   return (
     <section
-      id="trajectory"
+      id="experience"
       ref={ref}
-      aria-labelledby="trajectory-label"
+      aria-labelledby="experience-label"
       className="register relative z-10 overflow-hidden"
     >
       <div className="tj-pin">
         <div className="shell">
           <header className="mb-10 flex items-baseline gap-4 border-b border-rule pb-4">
-            <span className="t-section-no text-heat">005</span>
-            <h2 id="trajectory-label" className="t-label text-text-2">
-              Trajectory
+            <span className="t-section-no text-heat">004</span>
+            <h2 id="experience-label" className="t-label text-text-2">
+              Experience
             </h2>
             <span className="t-readout ml-auto text-text-3">
               {TRAJECTORY[current]?.phase}

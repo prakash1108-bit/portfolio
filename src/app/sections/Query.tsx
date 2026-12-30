@@ -123,20 +123,22 @@ export default function Query() {
 
   return (
     <section
-      id="query"
+      id="contact"
       ref={ref}
-      aria-labelledby="query-label"
+      aria-labelledby="contact-label"
       className="register relative z-10"
     >
       <div className="shell">
         <header className="mb-12 flex items-baseline gap-4 border-b border-rule pb-4">
-          <span className="t-section-no text-heat">007</span>
-          <h2 id="query-label" className="t-label text-text-2">
-            Query
+          <span className="t-section-no text-heat">006</span>
+          <h2 id="contact-label" className="t-label text-text-2">
+            Contact
           </h2>
+          <span className="t-readout ml-auto hidden text-text-3 sm:inline">QUERY</span>
         </header>
 
-        <p className="t-hero mb-16 max-w-4xl">Send a query.</p>
+        <p className="t-hero mb-6 max-w-4xl">Let&rsquo;s build <em style={{ fontStyle: 'italic', color: 'var(--color-heat)' }}>something great.</em></p>
+        <p className="sec-lead">Open to freelance projects — web apps, APIs, dashboards and AI/RAG features, part-time alongside my full-time role. Send a query; I reply within a day or two.</p>
 
         <div className="grid-annot">
           {/* Margin: direct channels */}
@@ -176,7 +178,7 @@ export default function Query() {
             <p className="t-readout mt-8 text-text-3">
               {PROFILE.location}
               <br />
-              Open to backend, full-stack and retrieval work.
+              Open to freelance projects: backend, full-stack and retrieval work.
             </p>
           </div>
 

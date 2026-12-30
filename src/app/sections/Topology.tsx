@@ -98,7 +98,7 @@ export default function Topology() {
           const st = ScrollTrigger.create({
             trigger: ref.current,
             start: 'top top',
-            end: '+=200%',
+            end: '+=150%',
             pin: '.tp-pin',
             scrub: 0.6,
             anticipatePin: 1,
@@ -146,17 +146,18 @@ export default function Topology() {
 
   return (
     <section
-      id="topology"
+      id="skills"
       ref={ref}
-      aria-labelledby="topology-label"
+      aria-labelledby="skills-label"
       className="register relative z-10"
     >
       <div className="tp-pin shell">
         <header className="mb-10 flex items-baseline gap-4 border-b border-rule pb-4">
           <span className="t-section-no text-heat">002</span>
-          <h2 id="topology-label" className="t-label text-text-2">
-            Topology
+          <h2 id="skills-label" className="t-label text-text-2">
+            Skills
           </h2>
+          <span className="t-readout ml-auto hidden text-text-3 sm:inline">TOPOLOGY · 15 TECHNOLOGIES</span>
         </header>
 
         <div className="grid-annot">
@@ -297,6 +298,11 @@ export default function Topology() {
                     : 'nothing'}
                   .
                 </li>
+              ))}
+            </ul>
+            <ul className="skill-list-mobile">
+              {TOPOLOGY.flatMap((l) => l.nodes.map((n) => ({ ...n, layerTitle: l.title }))).map((n) => (
+                <li key={n.id}><span className="sn">{n.name}</span><span className="sr">{n.layerTitle}</span></li>
               ))}
             </ul>
           </div>

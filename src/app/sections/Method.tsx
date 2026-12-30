@@ -46,7 +46,7 @@ export default function Method() {
           const st = ScrollTrigger.create({
             trigger: ref.current,
             start: 'top top',
-            end: '+=250%',
+            end: '+=200%',
             pin: '.md-pin',
             scrub: 0.6,
             anticipatePin: 1,
@@ -87,12 +87,14 @@ export default function Method() {
     >
       <div className="md-pin shell">
         <header className="mb-10 flex items-baseline gap-4 border-b border-rule pb-4">
-          <span className="t-section-no text-heat">006</span>
+          <span className="t-section-no text-heat">005</span>
           <h2 id="method-label" className="t-label text-text-2">
-            Method
+            How I Work
           </h2>
+          <span className="t-readout ml-auto hidden text-text-3 sm:inline">METHOD</span>
         </header>
 
+        <p className="sec-intro">Five gates. One <em>rejects.</em></p>
         <div className="grid-annot items-start">
           {/* The channel: five gates */}
           <div className="col-span-12 mb-10 xl:col-span-3 xl:mb-0">

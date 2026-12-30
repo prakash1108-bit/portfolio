@@ -11,10 +11,10 @@ export default function Footer() {
       <div className="shell flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3">
         <p className="t-label text-text-2">{PROFILE.name}</p>
         <p className="t-readout text-text-3">
-          {PROFILE.location} · Built with React, GSAP and OGL
+          Full-Stack Developer · Laravel · React · Node · AI/RAG · {PROFILE.location}
         </p>
-        <a href="#index" className="t-readout text-text-3 hover:text-heat">
-          Return to 000 ↑
+        <a href="#home" className="t-readout text-text-3 hover:text-heat">
+          Back to top ↑
         </a>
       </div>
     </footer>

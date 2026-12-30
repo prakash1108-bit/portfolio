@@ -76,7 +76,7 @@ export default function Retrieval() {
           const st = ScrollTrigger.create({
             trigger: ref.current,
             start: 'top top',
-            end: '+=400%',
+            end: '+=320%',
             pin: '.rt-pin',
             scrub: 0.6,
             anticipatePin: 1,
@@ -138,20 +138,22 @@ export default function Retrieval() {
 
   return (
     <section
-      id="retrieval"
+      id="projects"
       ref={ref}
-      aria-labelledby="retrieval-label"
+      aria-labelledby="projects-label"
       className="register relative z-10"
     >
       <div className="rt-pin shell">
         <header className="mb-8 flex items-baseline gap-4 border-b border-rule pb-4">
           <span className="t-section-no text-heat">003</span>
-          <h2 id="retrieval-label" className="t-label text-text-2">
-            Retrieval
+          <h2 id="projects-label" className="t-label text-text-2">
+            Featured Project
           </h2>
           <span className="t-readout ml-auto text-text-3">{FEATURED.figure}</span>
         </header>
 
+        <p className="sec-intro">Proof, <em>not promises.</em></p>
+        <p className="sec-lead">Scroll — the pipeline runs as you do. Every number below is the real system: embedding model, index, and the 0.78 gate that decides what the AI is allowed to see.</p>
         <div className="grid-annot">
           {/* ── Annotation margin: figure caption, constraint, parameters ── */}
           <div className="col-span-12 mb-10 xl:col-span-3 xl:mb-0">
