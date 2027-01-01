@@ -7,6 +7,7 @@ import {
   PROFILE, PRINCIPLES, TOPOLOGY, FEATURED, BEATS, DEMO, PROJECTS,
   TRAJECTORY, METHOD, WEB3FORMS_KEY,
 } from './data/content';
+import HeroScene from './HeroScene';
 import '../styles/portfolio.css';
 
 function useReveal() {
@@ -39,71 +40,6 @@ function Counter({ to, suffix }: { to: number; suffix: string }) {
     io.observe(el); return () => io.disconnect();
   }, [to]);
   return <span ref={ref}>{v}{suffix}</span>;
-}
-
-function HeroObject() {
-  const ref = useRef<HTMLCanvasElement>(null);
-  useEffect(() => {
-    const cv = ref.current; if (!cv) return;
-    const ctx = cv.getContext('2d'); if (!ctx) return;
-    const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches;
-    const t = (1 + Math.sqrt(5)) / 2;
-    const V: number[][] = [
-      [-1, t, 0], [1, t, 0], [-1, -t, 0], [1, -t, 0],
-      [0, -1, t], [0, 1, t], [0, -1, -t], [0, 1, -t],
-      [t, 0, -1], [t, 0, 1], [-t, 0, -1], [-t, 0, 1],
-    ].map((v) => { const l = Math.hypot(...v); return v.map((x) => x / l); });
-    const E: [number, number][] = [];
-    for (let i = 0; i < 12; i++) for (let j = i + 1; j < 12; j++) {
-      const d = Math.hypot(V[i][0] - V[j][0], V[i][1] - V[j][1], V[i][2] - V[j][2]);
-      if (d < 1.2) E.push([i, j]);
-    }
-    const cols = ['#f5efe6', '#f5efe6', '#f5efe6', '#ff6b2c']; // 60-30-10: paper structure, sparse accent
-    let mx = 0, my = 0, tx = 0, ty = 0, raf = 0, ang = 0;
-    const onMove = (e: PointerEvent) => {
-      tx = (e.clientX / innerWidth - 0.5) * 1.4;
-      ty = (e.clientY / innerHeight - 0.5) * 1.4;
-    };
-    addEventListener('pointermove', onMove);
-    const draw = () => {
-      const s = cv.width, c = s / 2, R = s * 0.34;
-      ctx.clearRect(0, 0, s, s);
-      mx += (tx - mx) * 0.05; my += (ty - my) * 0.05;
-      if (!reduced) ang += 0.004;
-      const ay = ang + mx, ax = ang * 0.6 + my;
-      const P = V.map(([x, y, z]) => {
-        const x1 = x * Math.cos(ay) + z * Math.sin(ay);
-        const z1 = -x * Math.sin(ay) + z * Math.cos(ay);
-        const y1 = y * Math.cos(ax) - z1 * Math.sin(ax);
-        const z2 = y * Math.sin(ax) + z1 * Math.cos(ax);
-        const sc = 1.6 / (1.6 - z2 * 0.55);
-        return [c + x1 * R * sc, c + y1 * R * sc, z2] as const;
-      });
-      const g = ctx.createRadialGradient(c, c, 0, c, c, R * 0.75);
-      g.addColorStop(0, 'rgba(255,107,44,.22)');
-      g.addColorStop(0.55, 'rgba(255,107,44,.07)');
-      g.addColorStop(1, 'rgba(255,107,44,0)');
-      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(c, c, R * 0.75, 0, 7); ctx.fill();
-      E.forEach(([i, j], k) => {
-        ctx.strokeStyle = cols[k % cols.length];
-        ctx.globalAlpha = 0.35 + (P[i][2] + 1) * 0.3;
-        ctx.lineWidth = 1.4;
-        ctx.beginPath(); ctx.moveTo(P[i][0], P[i][1]); ctx.lineTo(P[j][0], P[j][1]); ctx.stroke();
-      });
-      ctx.globalAlpha = 1;
-      P.forEach(([x, y, z], k) => {
-        ctx.fillStyle = cols[k % cols.length];
-        ctx.beginPath(); ctx.arc(x, y, 3 + (z + 1) * 1.6, 0, 7); ctx.fill();
-      });
-      ctx.strokeStyle = 'rgba(255,255,255,.22)'; ctx.lineWidth = 1;
-      ctx.beginPath(); ctx.ellipse(c, c, R * 1.28, R * 0.42, -0.5 + mx * 0.2, 0, 7); ctx.stroke();
-      raf = requestAnimationFrame(draw);
-    };
-    const size = () => { const r = cv.getBoundingClientRect(); cv.width = cv.height = Math.min(720, Math.max(280, r.width * devicePixelRatio)); };
-    size(); addEventListener('resize', size); draw();
-    return () => { cancelAnimationFrame(raf); removeEventListener('pointermove', onMove); removeEventListener('resize', size); };
-  }, []);
-  return <canvas ref={ref} className="hero-obj" aria-hidden="true" />;
 }
 
 function Cursor() {
@@ -254,12 +190,7 @@ export default function App() {
             </div>
           </div>
           <div className="hero-visual">
-            <HeroObject />
-            <span className="chip c1">Laravel</span>
-            <span className="chip c2">React</span>
-            <span className="chip c3">Node.js</span>
-            <span className="chip c4">pgvector · RAG</span>
-            <span className="chip c5">TypeScript</span>
+            <HeroScene />
           </div>
         </div>
         <div className="hero-stats">

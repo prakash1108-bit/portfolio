@@ -151,14 +151,6 @@ html.has-cursor,html.has-cursor *{cursor:none!important}
 .hero-socials a:hover{color:var(--color-on-accent);background:var(--color-accent);transform:translateY(-4px) rotate(-6deg);border-color:var(--color-accent)}
 .hero-visual{position:relative;aspect-ratio:1;max-width:560px;width:100%;justify-self:center}
 .hero-obj{width:100%;height:100%;display:block}
-.chip{position:absolute;padding:var(--space-1) var(--space-2);border-radius:var(--radius-pill);font-family:var(--mono);font-size:var(--text-label);font-weight:var(--weight-medium);line-height:var(--leading-label);
-  background:rgba(23,20,16,.88);backdrop-filter:blur(8px);animation:float 5s ease-in-out infinite}
-.chip.c1{top:6%;left:2%;color:var(--color-text-2);border:1px solid var(--color-line-strong)}
-.chip.c2{top:14%;right:0;color:var(--color-text-2);border:1px solid var(--color-line-strong);animation-delay:.8s}
-.chip.c3{bottom:16%;left:-2%;color:var(--color-text-2);border:1px solid var(--color-line-strong);animation-delay:1.6s}
-.chip.c4{bottom:5%;right:6%;color:var(--color-text-2);border:1px solid var(--color-line-strong);animation-delay:2.2s}
-.chip.c5{top:48%;right:-4%;color:var(--color-text-2);border:1px solid var(--color-line-strong);animation-delay:1.2s}
-@keyframes float{0%,100%{transform:translateY(0) rotate(-2deg)}50%{transform:translateY(-16px) rotate(2deg)}}
 .hero-stats{position:relative;max-width:var(--container);margin:var(--space-7) auto 0;width:100%;display:grid;grid-template-columns:repeat(4,1fr);
   border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .hero-stats>div{padding:var(--space-3) var(--space-2);display:flex;flex-direction:column;gap:var(--space-half)}
@@ -339,7 +331,6 @@ html.has-cursor,html.has-cursor *{cursor:none!important}
   .tl-item{width:calc(100% - 40px);margin-left:var(--space-5)!important}
   .tl-item .tl-dot{left:-40px!important;right:auto!important}
   .featured-copy,.demo{padding:var(--space-4) var(--space-3)}
-  .chip.c5{right:0}
   .scroll-cue{display:none}
 }
 @media(prefers-reduced-motion:reduce){
