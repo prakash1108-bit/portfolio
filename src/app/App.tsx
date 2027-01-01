@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import {
-  ArrowDown, ArrowUpRight, Braces, Check, Code2, Database, Github, Linkedin,
+  ArrowDown, ArrowUp, ArrowUpRight, Braces, Check, Code2, Copy, Database, Github, Linkedin,
   Mail, Menu, Send, Sparkles, X,
 } from 'lucide-react';
 import {
@@ -198,14 +198,18 @@ function Cursor() {
       const hot = (e.target as HTMLElement).closest('a,button,[data-hot]');
       ring.current?.classList.toggle('hot', !!hot);
     };
+    const down = () => ring.current?.classList.add('press');
+    const up = () => ring.current?.classList.remove('press');
     const loop = () => {
       rx += (x - rx) * 0.16; ry += (y - ry) * 0.16;
       if (dot.current) dot.current.style.transform = `translate(${x}px,${y}px)`;
       if (ring.current) ring.current.style.transform = `translate(${rx}px,${ry}px)`;
       raf = requestAnimationFrame(loop);
     };
-    addEventListener('pointermove', move); addEventListener('pointerover', over); loop();
-    return () => { cancelAnimationFrame(raf); removeEventListener('pointermove', move); removeEventListener('pointerover', over); document.documentElement.classList.remove('has-cursor'); };
+    addEventListener('pointermove', move); addEventListener('pointerover', over);
+    addEventListener('pointerdown', down); addEventListener('pointerup', up); loop();
+    return () => { cancelAnimationFrame(raf); removeEventListener('pointermove', move); removeEventListener('pointerover', over);
+      removeEventListener('pointerdown', down); removeEventListener('pointerup', up); document.documentElement.classList.remove('has-cursor'); };
   }, []);
   return (<><div ref={dot} className="cur-dot" aria-hidden="true" /><div ref={ring} className="cur-ring" aria-hidden="true" /></>);
 }
@@ -225,6 +229,38 @@ function Magnetic({ children }: { children: React.ReactNode }) {
   );
 }
 
+/** Point 7: ripple originating at the press point. */
+function ripple(e: React.PointerEvent<HTMLElement>) {
+  const el = e.currentTarget, r = el.getBoundingClientRect();
+  const d = Math.max(r.width, r.height) * 2;
+  const span = document.createElement('span');
+  span.className = 'ripple';
+  span.style.width = span.style.height = `${d}px`;
+  span.style.left = `${e.clientX - r.left - d / 2}px`;
+  span.style.top = `${e.clientY - r.top - d / 2}px`;
+  el.appendChild(span);
+  setTimeout(() => span.remove(), 650);
+}
+
+function BackToTop() {
+  const [show, setShow] = useState(false);
+  useEffect(() => {
+    let ticking = false;
+    const onScroll = () => {
+      if (ticking) return; ticking = true;
+      requestAnimationFrame(() => { setShow(scrollY > 640); ticking = false; });
+    };
+    addEventListener('scroll', onScroll, { passive: true }); onScroll();
+    return () => removeEventListener('scroll', onScroll);
+  }, []);
+  return (
+    <a href="#top" aria-label="Back to top"
+      className={show ? 'back-top show' : 'back-top'} onPointerDown={ripple}>
+      <ArrowUp size={20} />
+    </a>
+  );
+}
+
 const ROLES = ['Laravel APIs', 'React interfaces', 'Node services', 'AI / RAG systems'];
 const NAV = [['About', '#about'], ['Skills', '#skills'], ['Projects', '#projects'], ['Experience', '#experience'], ['Contact', '#contact']] as const;
 const TIER_W: Record<string, number> = { core: 95, working: 85, supporting: 70 };
@@ -238,6 +274,9 @@ export default function App() {
   const [layer, setLayer] = useState(0);
   const [demo, setDemo] = useState<'idle' | 'good' | 'bad'>('idle');
   const [sent, setSent] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
+  const [copied, setCopied] = useState(false);
+  const [scanning, setScanning] = useState<null | 'good' | 'bad'>(null);
+  const [activeNav, setActiveNav] = useState('');
 
   useEffect(() => {
     const t0 = performance.now();
@@ -249,6 +288,29 @@ export default function App() {
     return () => clearInterval(id);
   }, []);
   useEffect(() => { const id = setInterval(() => setRole((r) => (r + 1) % ROLES.length), 2400); return () => clearInterval(id); }, []);
+
+  /* Point 7: nav reflects the section currently in view. */
+  useEffect(() => {
+    const io = new IntersectionObserver(
+      (es) => es.forEach((e) => { if (e.isIntersecting) setActiveNav(`#${e.target.id}`); }),
+      { rootMargin: '-40% 0px -55% 0px' },
+    );
+    NAV.forEach(([, href]) => { const el = document.querySelector(href); if (el) io.observe(el); });
+    return () => io.disconnect();
+  }, []);
+
+  const copyEmail = async () => {
+    try { await navigator.clipboard.writeText(PROFILE.email); }
+    catch { /* clipboard unavailable: still show feedback */ }
+    setCopied(true); setTimeout(() => setCopied(false), 2000);
+  };
+
+  /* Demo: brief gate-scan so the answer feels computed, not pasted. */
+  const runDemo = (kind: 'good' | 'bad') => {
+    if (scanning) return;
+    setDemo('idle'); setScanning(kind);
+    setTimeout(() => { setScanning(null); setDemo(kind); }, 650);
+  };
 
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault(); setSent('sending');
@@ -288,11 +350,13 @@ export default function App() {
         <a href="#top" className="logo">PM<span>.</span></a>
         <nav className={menu ? 'links open' : 'links'}>
           {NAV.map(([label, href]) => (
-            <a key={href} href={href} onClick={() => setMenu(false)}>{label}</a>
+            <a key={href} href={href} onClick={() => setMenu(false)}
+              className={activeNav === href ? 'active' : undefined}
+              aria-current={activeNav === href ? 'true' : undefined}>{label}</a>
           ))}
           <a href="#contact" className="nav-cta" onClick={() => setMenu(false)}>Hire Me</a>
         </nav>
-        <button className="burger" aria-label="Toggle menu" onClick={() => setMenu(!menu)}>
+        <button className={menu ? 'burger open' : 'burger'} aria-label="Toggle menu" aria-expanded={menu} onClick={() => setMenu(!menu)}>
           {menu ? <X size={22} /> : <Menu size={22} />}
         </button>
       </header>
@@ -316,8 +380,8 @@ export default function App() {
               from your data.
             </p>
             <div className="hero-ctas">
-              <Magnetic><a href="#contact" className="btn primary">Hire Me <ArrowUpRight size={18} /></a></Magnetic>
-              <Magnetic><a href="#projects" className="btn ghost">View My Work</a></Magnetic>
+              <Magnetic><a href="#contact" className="btn primary" onPointerDown={ripple}>Hire Me <ArrowUpRight size={18} /></a></Magnetic>
+              <Magnetic><a href="#projects" className="btn ghost" onPointerDown={ripple}>View My Work</a></Magnetic>
             </div>
             <div className="hero-socials">
               <a href={PROFILE.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={20} /></a>
@@ -424,10 +488,16 @@ export default function App() {
           <div className="demo" data-hot>
             <p className="demo-title">Try the gate — live behaviour</p>
             <div className="demo-btns">
-              <button className={demo === 'good' ? 'on' : ''} onClick={() => setDemo('good')}>“{DEMO.query}”</button>
-              <button className={demo === 'bad' ? 'on' : ''} onClick={() => setDemo('bad')}>“{DEMO.rejectQuery}”</button>
+              <button className={demo === 'good' || scanning === 'good' ? 'on' : ''} onClick={() => runDemo('good')}>“{DEMO.query}”</button>
+              <button className={demo === 'bad' || scanning === 'bad' ? 'on' : ''} onClick={() => runDemo('bad')}>“{DEMO.rejectQuery}”</button>
             </div>
-            {demo === 'idle' && <p className="demo-out muted">Pick a question. The system only answers when sources clear the 0.78 gate.</p>}
+            {scanning && (
+              <div className="demo-out scanning" aria-live="polite">
+                <p><span className="spinner" aria-hidden="true" /> Embedding query · scanning {DEMO.scanned.toLocaleString()} chunks · gate 0.78…</p>
+                <div className="scan-bar"><i /></div>
+              </div>
+            )}
+            {!scanning && demo === 'idle' && <p className="demo-out muted">Pick a question. The system only answers when sources clear the 0.78 gate.</p>}
             {demo === 'good' && (
               <div className="demo-out good">
                 <p><Check size={16} /> {DEMO.passed} of {DEMO.scanned.toLocaleString()} chunks cleared the gate</p>
@@ -500,7 +570,12 @@ export default function App() {
           <div className="rv">
             <p className="lead">Have a project, a product idea, or a system that needs to stop hallucinating?</p>
             <p>I take on part-time freelance and project-based work alongside my full-time role — clear scope, honest timelines, production-quality code.</p>
-            <a className="contact-mail" href={`mailto:${PROFILE.email}`}>{PROFILE.email} <ArrowUpRight size={18} /></a>
+            <div className="mail-row">
+              <a className="contact-mail" href={`mailto:${PROFILE.email}`}>{PROFILE.email} <ArrowUpRight size={18} /></a>
+              <button type="button" className={copied ? 'copy-btn copied' : 'copy-btn'} onClick={copyEmail} aria-live="polite">
+                {copied ? <><Check size={15} /> Copied</> : <><Copy size={15} /> Copy</>}
+              </button>
+            </div>
             <div className="hero-socials">
               <a href={PROFILE.github} target="_blank" rel="noreferrer" aria-label="GitHub"><Github size={20} /></a>
               <a href={PROFILE.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn"><Linkedin size={20} /></a>
@@ -512,10 +587,18 @@ export default function App() {
             <label>Your name<input name="name" required placeholder="Jane Smith" autoComplete="name" /></label>
             <label>Email<input name="email" type="email" required placeholder="jane@company.com" autoComplete="email" /></label>
             <label>Message<textarea name="message" required rows={5} placeholder="What are you building, and where does it hurt?" /></label>
-            <button className="btn primary" type="submit" disabled={sent === 'sending'}>
-              {sent === 'sending' ? 'Sending…' : sent === 'done' ? 'Message sent ✓' : <>Send Message <Send size={17} /></>}
+            <button className={`btn primary${sent === 'done' ? ' sent' : ''}`} type="submit"
+              disabled={sent === 'sending'} onPointerDown={ripple}>
+              {sent === 'sending'
+                ? <><span className="spinner light" aria-hidden="true" /> Sending…</>
+                : sent === 'done'
+                  ? <><Check size={18} className="sent-check" /> Message sent</>
+                  : <>Send Message <Send size={17} /></>}
             </button>
-            {sent === 'error' && <p className="form-error">Something failed — email me directly at {PROFILE.email}</p>}
+            <p className="form-status" aria-live="polite">
+              {sent === 'done' && 'Thanks — I usually reply within a day.'}
+            </p>
+            {sent === 'error' && <p className="form-error" role="alert">Something failed — email me directly at {PROFILE.email}</p>}
           </form>
         </div>
       </section>
@@ -525,6 +608,7 @@ export default function App() {
         <span>Built with React, TypeScript &amp; too much coffee</span>
         <a href="#top">Back to top ↑</a>
       </footer>
+      <BackToTop />
     </div>
   );
 }

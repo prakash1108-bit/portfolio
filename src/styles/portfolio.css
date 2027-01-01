@@ -348,3 +348,132 @@ html.has-cursor,html.has-cursor *{cursor:none!important}
   html{scroll-behavior:auto}
   .rv{opacity:1;transform:none}
 }
+
+/* ============================================================
+   POINT 7 — MICRO-INTERACTIONS
+   Every click/hover answers. Press = scale, hover = lift/colour,
+   focus = visible ring, state change = animated. All inside the
+   locked system: orange is the only accent, motion uses tokens.
+   ============================================================ */
+*{-webkit-tap-highlight-color:rgba(255,107,44,.18)}
+:focus-visible{outline:2px solid var(--color-accent);outline-offset:3px;border-radius:var(--space-half)}
+::placeholder{color:var(--color-muted);opacity:.75;transition:opacity .25s}
+input:focus::placeholder,textarea:focus::placeholder{opacity:.35}
+
+/* cursor press */
+.cur-ring.press{width:32px;height:32px;margin:calc(-1*var(--space-2));border-color:var(--color-accent);background:rgba(255,107,44,.28)}
+
+/* buttons: lift, icon nudge, press, ripple */
+.btn{position:relative;overflow:hidden;transition:transform .25s var(--ease-out),box-shadow .3s,filter .3s,background .3s,border-color .3s,color .3s}
+.btn svg{transition:transform .25s var(--ease-out)}
+.btn:hover{transform:translateY(-2px)}
+.btn:hover svg{transform:translate(2px,-2px)}
+.btn:active{transform:translateY(0) scale(.97)}
+.btn.primary:active{box-shadow:0 6px 20px rgba(255,107,44,.25)}
+.btn.sent{background:var(--color-support);box-shadow:0 12px 34px rgba(53,196,181,.25)}
+.sent-check{animation:checkPop .45s var(--ease-out) both}
+@keyframes checkPop{0%{transform:scale(0) rotate(-30deg)}60%{transform:scale(1.35)}100%{transform:scale(1)}}
+.ripple{position:absolute;border-radius:50%;background:rgba(245,239,230,.35);transform:scale(0);pointer-events:none;animation:ripple .65s var(--ease-out) forwards}
+@keyframes ripple{to{transform:scale(1);opacity:0}}
+.spinner{width:16px;height:16px;flex:none;border-radius:50%;border:2px solid var(--color-line-strong);border-top-color:var(--color-accent);animation:spin .7s linear infinite}
+.spinner.light{border-color:rgba(26,14,6,.3);border-top-color:var(--color-on-accent)}
+
+/* nav: underline sweep + active section + logo/burger feedback */
+.logo{display:inline-block;transition:transform .3s var(--ease-out)}
+.logo:hover{transform:rotate(-4deg) scale(1.06)}
+.logo:active{transform:scale(.94)}
+.links a{position:relative}
+.links a:not(.nav-cta)::after{content:'';position:absolute;left:var(--space-2);right:var(--space-2);bottom:var(--space-half);height:2px;border-radius:var(--radius-pill);background:var(--color-accent);transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease-out)}
+.links a:not(.nav-cta):hover::after,.links a.active::after{transform:scaleX(1)}
+.links a.active{color:var(--color-text)}
+.links a:active{transform:scale(.96)}
+.nav-cta{position:relative;overflow:hidden;transition:filter .25s,transform .25s var(--ease-out),box-shadow .3s}
+.nav-cta:hover{box-shadow:0 10px 28px rgba(255,107,44,.3);transform:translateY(-1px)}
+.nav-cta:active{transform:scale(.96)}
+.burger{border-radius:50%;transition:transform .35s var(--ease-out),background .25s}
+.burger:hover{background:rgba(245,239,230,.08)}
+.burger.open{transform:rotate(90deg)}
+.burger:active{transform:scale(.9)}
+
+/* socials / scroll cue / footer */
+.hero-socials a:active{transform:translateY(0) scale(.92)}
+.scroll-cue{transition:color .25s,border-color .25s,background .25s}
+.scroll-cue:hover{color:var(--color-accent);border-color:var(--color-accent);background:var(--color-accent-soft)}
+.scroll-cue:active{transform:translateX(-50%) scale(.92)}
+.footer a{transition:color .25s}
+.footer a:active{color:var(--color-accent)}
+
+/* floating back-to-top */
+.back-top{position:fixed;right:var(--space-3);bottom:var(--space-3);z-index:900;width:48px;height:48px;display:grid;place-items:center;
+  border-radius:50%;border:1px solid var(--color-line-strong);background:rgba(18,16,13,.85);backdrop-filter:blur(12px);color:var(--color-text);
+  opacity:0;pointer-events:none;transform:translateY(16px) scale(.9);overflow:hidden;
+  transition:opacity .35s,transform .35s var(--ease-out),background .25s,color .25s,border-color .25s}
+.back-top.show{opacity:1;pointer-events:auto;transform:none}
+.back-top:hover{background:var(--color-accent);color:var(--color-on-accent);border-color:var(--color-accent);transform:translateY(-4px)}
+.back-top:active{transform:scale(.92)}
+
+/* cards & rows: lift + glow + press */
+.skill-card{transition:transform .35s var(--ease-out),border-color .35s,box-shadow .35s}
+.skill-card:hover{box-shadow:var(--shadow-card)}
+.skill-card:active{transform:translateY(-2px) scale(.99)}
+.skill-card .bar i{transition:width 1.1s var(--ease-out)}
+.featured{transition:border-color .35s,box-shadow .45s}
+.featured:hover{border-color:rgba(255,107,44,.45);box-shadow:0 24px 64px rgba(0,0,0,.45)}
+.params div{transition:border-color .3s,transform .3s var(--ease-out)}
+.params div:hover{border-color:var(--color-line-strong);transform:translateY(-4px)}
+.principle:hover>span{color:var(--color-accent)}
+.principle>span{transition:color .3s}
+.about-tags span:active{transform:translateY(0) scale(.96)}
+.tags span:active{transform:scale(.94)}
+.project:active{border-color:var(--color-accent)}
+.tl-item{transition:border-color .35s,transform .35s var(--ease-out),box-shadow .35s}
+.tl-item:hover{box-shadow:var(--shadow-card)}
+.method-grid article{transition:background .35s,transform .35s var(--ease-out),border-color .35s}
+.method-grid article:hover{border-top-color:var(--color-accent)}
+.method-grid article:hover span{color:var(--color-accent)}
+.method-grid span{transition:color .3s}
+
+/* tabs: pop on select, press feedback; panel cards already stagger,
+   bars re-fill on every tab switch via remount */
+.tab{transition:color .25s,border-color .25s,background .25s,transform .2s var(--ease-out),box-shadow .3s}
+.tab:hover{transform:translateY(-2px)}
+.tab:active{transform:scale(.96)}
+.tab.active{animation:tabPop .35s var(--ease-out)}
+@keyframes tabPop{0%{transform:scale(.92)}55%{transform:scale(1.05)}100%{transform:scale(1)}}
+
+/* demo: press + scanning state */
+.demo-btns button:active{transform:translateX(8px) scale(.99)}
+.demo-out.scanning{border-style:solid;border-color:rgba(255,107,44,.5)}
+.scan-bar{height:4px;border-radius:var(--radius-pill);background:rgba(245,239,230,.1);overflow:hidden;margin-top:var(--space-2)}
+.scan-bar i{display:block;height:100%;width:40%;border-radius:var(--radius-pill);background:var(--color-accent);animation:scan .65s var(--ease-out) infinite alternate}
+@keyframes scan{from{transform:translateX(-60%)}to{transform:translateX(210%)}}
+.beats li{transition:background .3s,color .3s,transform .3s var(--ease-out)}
+.beats li:hover{transform:translateY(-2px)}
+
+/* contact: copy feedback, mail arrow, form states */
+.mail-row{display:flex;align-items:center;flex-wrap:wrap;gap:var(--space-2);margin-top:var(--space-4)}
+.mail-row .contact-mail{margin-top:0}
+.contact-mail svg{transition:transform .25s var(--ease-out)}
+.contact-mail:hover svg{transform:translate(3px,-3px)}
+.contact-mail:active{opacity:.75}
+.copy-btn{display:inline-flex;align-items:center;gap:var(--space-1);padding:var(--space-1) var(--space-2);border-radius:var(--radius-pill);
+  border:1px solid var(--color-line-strong);background:transparent;color:var(--color-text-2);
+  font-family:var(--font-body);font-size:var(--text-sm);font-weight:var(--weight-semibold);line-height:var(--leading-label);
+  transition:color .25s,border-color .25s,background .25s,transform .2s var(--ease-out)}
+.copy-btn:hover{color:var(--color-accent);border-color:var(--color-accent)}
+.copy-btn:active{transform:scale(.94)}
+.copy-btn.copied{color:var(--color-support);border-color:var(--color-support);background:var(--color-support-soft);animation:tabPop .35s var(--ease-out)}
+.contact-form label{transition:color .25s}
+.contact-form label:focus-within{color:var(--color-accent)}
+.contact-form input,.contact-form textarea{transition:border-color .3s,box-shadow .3s,background .3s}
+.contact-form input:hover,.contact-form textarea:hover{border-color:var(--color-line-strong)}
+.contact-form input:focus,.contact-form textarea:focus{background:rgba(23,20,16,.9)}
+.form-status{color:var(--color-support);font-size:var(--text-sm);line-height:var(--leading-small);min-height:0}
+.form-status:empty{display:none}
+.form-error{animation:shake .45s var(--ease-out)}
+@keyframes shake{0%,100%{transform:none}20%{transform:translateX(-6px)}45%{transform:translateX(6px)}70%{transform:translateX(-4px)}90%{transform:translateX(2px)}}
+
+@media(prefers-reduced-motion:reduce){
+  .ripple,.scan-bar i,.sent-check,.tab.active,.copy-btn.copied,.form-error{animation:none!important}
+  .btn:hover,.tab:hover,.back-top:hover{transform:none}
+}
