@@ -58,7 +58,7 @@ function HeroObject() {
       const d = Math.hypot(V[i][0] - V[j][0], V[i][1] - V[j][1], V[i][2] - V[j][2]);
       if (d < 1.2) E.push([i, j]);
     }
-    const cols = ['#a78bfa', '#22d3ee', '#a3e635', '#fbbf24', '#f472b6', '#fb923c'];
+    const cols = ['#ff6b2c', '#e3b341', '#35c4b5', '#f5efe6']; // design tokens: accent/gold/support/paper
     let mx = 0, my = 0, tx = 0, ty = 0, raf = 0, ang = 0;
     const onMove = (e: PointerEvent) => {
       tx = (e.clientX / innerWidth - 0.5) * 1.4;
@@ -80,9 +80,9 @@ function HeroObject() {
         return [c + x1 * R * sc, c + y1 * R * sc, z2] as const;
       });
       const g = ctx.createRadialGradient(c, c, 0, c, c, R * 0.75);
-      g.addColorStop(0, 'rgba(167,139,250,.55)');
-      g.addColorStop(0.55, 'rgba(34,211,238,.18)');
-      g.addColorStop(1, 'rgba(34,211,238,0)');
+      g.addColorStop(0, 'rgba(255,107,44,.50)');
+      g.addColorStop(0.55, 'rgba(227,179,65,.16)');
+      g.addColorStop(1, 'rgba(53,196,181,0)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(c, c, R * 0.75, 0, 7); ctx.fill();
       E.forEach(([i, j], k) => {
         ctx.strokeStyle = cols[k % cols.length];
@@ -147,8 +147,8 @@ function Magnetic({ children }: { children: React.ReactNode }) {
 
 const ROLES = ['Laravel APIs', 'React interfaces', 'Node services', 'AI / RAG systems'];
 const NAV = [['About', '#about'], ['Skills', '#skills'], ['Projects', '#projects'], ['Experience', '#experience'], ['Contact', '#contact']] as const;
-const SKILL_COLORS = ['#a78bfa', '#22d3ee', '#a3e635', '#fbbf24', '#f472b6'];
-const PROJECT_COLORS = ['#f472b6', '#22d3ee', '#a3e635'];
+const SKILL_COLORS = ['var(--color-accent)', 'var(--color-support)', 'var(--color-gold)', 'var(--color-accent-hover)', 'var(--color-support)'];
+const PROJECT_COLORS = ['var(--color-accent)', 'var(--color-support)', 'var(--color-gold)'];
 const TIER_W: Record<string, number> = { core: 95, working: 85, supporting: 70 };
 
 export default function App() {
