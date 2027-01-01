@@ -58,7 +58,7 @@ function HeroObject() {
       const d = Math.hypot(V[i][0] - V[j][0], V[i][1] - V[j][1], V[i][2] - V[j][2]);
       if (d < 1.2) E.push([i, j]);
     }
-    const cols = ['#ff6b2c', '#e3b341', '#35c4b5', '#f5efe6']; // design tokens: accent/gold/support/paper
+    const cols = ['#f5efe6', '#f5efe6', '#f5efe6', '#ff6b2c']; // 60-30-10: paper structure, sparse accent
     let mx = 0, my = 0, tx = 0, ty = 0, raf = 0, ang = 0;
     const onMove = (e: PointerEvent) => {
       tx = (e.clientX / innerWidth - 0.5) * 1.4;
@@ -80,9 +80,9 @@ function HeroObject() {
         return [c + x1 * R * sc, c + y1 * R * sc, z2] as const;
       });
       const g = ctx.createRadialGradient(c, c, 0, c, c, R * 0.75);
-      g.addColorStop(0, 'rgba(255,107,44,.50)');
-      g.addColorStop(0.55, 'rgba(227,179,65,.16)');
-      g.addColorStop(1, 'rgba(53,196,181,0)');
+      g.addColorStop(0, 'rgba(255,107,44,.22)');
+      g.addColorStop(0.55, 'rgba(255,107,44,.07)');
+      g.addColorStop(1, 'rgba(255,107,44,0)');
       ctx.fillStyle = g; ctx.beginPath(); ctx.arc(c, c, R * 0.75, 0, 7); ctx.fill();
       E.forEach(([i, j], k) => {
         ctx.strokeStyle = cols[k % cols.length];
@@ -147,8 +147,6 @@ function Magnetic({ children }: { children: React.ReactNode }) {
 
 const ROLES = ['Laravel APIs', 'React interfaces', 'Node services', 'AI / RAG systems'];
 const NAV = [['About', '#about'], ['Skills', '#skills'], ['Projects', '#projects'], ['Experience', '#experience'], ['Contact', '#contact']] as const;
-const SKILL_COLORS = ['var(--color-accent)', 'var(--color-support)', 'var(--color-gold)', 'var(--color-accent-hover)', 'var(--color-support)'];
-const PROJECT_COLORS = ['var(--color-accent)', 'var(--color-support)', 'var(--color-gold)'];
 const TIER_W: Record<string, number> = { core: 95, working: 85, supporting: 70 };
 
 export default function App() {
@@ -304,8 +302,8 @@ export default function App() {
             </div>
           </div>
           <div className="principles">
-            {PRINCIPLES.map((p, i) => (
-              <article key={p.id} className="principle rv" style={{ '--pc': SKILL_COLORS[i] } as React.CSSProperties} data-hot>
+            {PRINCIPLES.map((p) => (
+              <article key={p.id} className="principle rv" data-hot>
                 <span>{p.id}</span>
                 <div><h3>{p.title}</h3><p>{p.description}</p></div>
               </article>
@@ -322,13 +320,12 @@ export default function App() {
           {TOPOLOGY.map((l, i) => (
             <button key={l.id} role="tab" aria-selected={layer === i}
               className={layer === i ? 'tab active' : 'tab'}
-              style={{ '--pc': SKILL_COLORS[i] } as React.CSSProperties}
               onClick={() => setLayer(i)}>
               {l.title}
             </button>
           ))}
         </div>
-        <div className="skill-panel" key={layer} style={{ '--pc': SKILL_COLORS[layer] } as React.CSSProperties}>
+        <div className="skill-panel" key={layer}>
           {TOPOLOGY[layer].nodes.map((n, i) => (
             <article key={n.id} className="skill-card" style={{ animationDelay: `${i * 90}ms` }} data-hot>
               <div className="skill-head"><h3>{n.name}</h3><span>{TIER_W[n.tier]}%</span></div>
@@ -384,9 +381,8 @@ export default function App() {
         </article>
 
         <div className="project-grid">
-          {PROJECTS.map((p, i) => (
+          {PROJECTS.map((p) => (
             <article key={p.id} className="project rv"
-              style={{ '--pc': PROJECT_COLORS[i] } as React.CSSProperties}
               onPointerMove={tilt} onPointerLeave={untilt} data-hot>
               <div className="project-visual" aria-hidden="true">
                 <span className="glyph">{p.title.split(' ').map((w) => w[0]).join('')}</span>
@@ -406,8 +402,7 @@ export default function App() {
         <h2 className="rv">The journey <em>so far.</em></h2>
         <div className="timeline">
           {[...TRAJECTORY].reverse().map((r, i) => (
-            <article key={r.id} className={`tl-item rv ${i % 2 ? 'right' : 'left'}`}
-              style={{ '--pc': SKILL_COLORS[i % SKILL_COLORS.length] } as React.CSSProperties}>
+            <article key={r.id} className={`tl-item rv ${i % 2 ? 'right' : 'left'}`}>
               <span className="tl-dot" />
               <p className="tl-period">{r.period}{r.current ? ' · Current' : ''}</p>
               <h3>{r.role}</h3>
@@ -421,8 +416,8 @@ export default function App() {
         <div className="method rv">
           <h3>How I work</h3>
           <div className="method-grid">
-            {METHOD.map((m, i) => (
-              <article key={m.id} style={{ '--pc': SKILL_COLORS[i] } as React.CSSProperties} data-hot>
+            {METHOD.map((m) => (
+              <article key={m.id} data-hot>
                 <span>{m.id}</span><h4>{m.title}</h4><p>{m.description}</p>
               </article>
             ))}
