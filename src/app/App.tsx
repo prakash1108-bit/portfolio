@@ -7,18 +7,162 @@ import {
   PROFILE, PRINCIPLES, TOPOLOGY, FEATURED, BEATS, DEMO, PROJECTS,
   TRAJECTORY, METHOD, WEB3FORMS_KEY,
 } from './data/content';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import HeroScene from './HeroScene';
 import '../styles/portfolio.css';
 
-function useReveal() {
+gsap.registerPlugin(ScrollTrigger);
+
+/**
+ * Point 6 — GSAP ScrollTrigger scene direction.
+ * Scroll = scene change (night -> dawn -> night), scrubbed, never
+ * scroll-jacking: no pins, native scroll speed untouched.
+ * Background warms subtly through mid sections and cools back at
+ * contact, staying inside 60-30-10 (ink dominant, orange sparse).
+ */
+function useScrollScenes() {
   useEffect(() => {
-    const els = document.querySelectorAll('.rv');
-    const io = new IntersectionObserver(
-      (es) => es.forEach((e) => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }),
-      { threshold: 0.12 },
+    const mm = gsap.matchMedia();
+    mm.add(
+      {
+        motion: '(prefers-reduced-motion: no-preference)',
+        reduced: '(prefers-reduced-motion: reduce)',
+        desktop: '(min-width: 721px)',
+      },
+      (ctx) => {
+        const { reduced, desktop } = ctx.conditions as {
+          motion: boolean; reduced: boolean; desktop: boolean;
+        };
+        if (reduced) {
+          gsap.set('.rv, .section h2, .kicker', { clearProps: 'all', opacity: 1 });
+          gsap.set('.timeline-progress', { scaleY: 1 });
+          return;
+        }
+
+        /* Scene light: one scrubbed timeline across the whole page.
+           Ink #0c0b09 (hero/night) warms to a dawn-tinted #1a130c
+           around Projects, then settles back to ink at Contact. */
+        const scene = gsap.timeline({
+          defaults: { ease: 'none' },
+          scrollTrigger: {
+            trigger: '.site', start: 'top top', end: 'bottom bottom', scrub: 0.6,
+          },
+        });
+        scene
+          .to('.site', { '--scene-bg': '#100d0a', '--scene-glow': 0.5, duration: 1 })
+          .to('.site', { '--scene-bg': '#161009', '--scene-glow': 0.85, duration: 1 })
+          .to('.site', { '--scene-bg': '#1a130c', '--scene-glow': 1, duration: 1 })
+          .to('.site', { '--scene-bg': '#120e0a', '--scene-glow': 0.6, duration: 1 })
+          .to('.site', { '--scene-bg': '#0c0b09', '--scene-glow': 0.35, duration: 1 });
+
+        /* Scroll progress bar, scrubbed (replaces scroll listener). */
+        gsap.fromTo('.scroll-progress', { scaleX: 0 }, {
+          scaleX: 1, ease: 'none',
+          scrollTrigger: { trigger: '.site', start: 'top top', end: 'bottom bottom', scrub: 0.3 },
+        });
+
+        /* Hero parallax layers drift apart as you leave. */
+        gsap.to('.hero-bg', {
+          yPercent: desktop ? 18 : 8, ease: 'none',
+          scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
+        });
+        gsap.to('.hero-visual', {
+          y: desktop ? -64 : -24, ease: 'none',
+          scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
+        });
+        gsap.to('.hero-copy', {
+          y: desktop ? 40 : 16, opacity: 0.25, ease: 'none',
+          scrollTrigger: { trigger: '.hero', start: 'top top', end: 'bottom top', scrub: true },
+        });
+
+        /* Heading mask reveals + kicker slide, per section. */
+        gsap.utils.toArray<HTMLElement>('.section').forEach((sec) => {
+          const head = sec.querySelector('h2');
+          const kicker = sec.querySelector('.kicker');
+          if (kicker) {
+            gsap.from(kicker, {
+              x: -32, opacity: 0, duration: 0.7, ease: 'power3.out',
+              scrollTrigger: { trigger: sec, start: 'top 78%' },
+            });
+          }
+          if (head) {
+            gsap.from(head, {
+              y: 72, opacity: 0, clipPath: 'inset(0 0 100% 0)',
+              duration: 1, ease: 'power4.out',
+              scrollTrigger: { trigger: sec, start: 'top 78%' },
+            });
+            /* Headings drift slower than body = depth. */
+            gsap.to(head, {
+              yPercent: desktop ? -18 : -6, ease: 'none',
+              scrollTrigger: { trigger: sec, start: 'top bottom', end: 'bottom top', scrub: true },
+            });
+          }
+        });
+
+        /* Generic reveals (was IntersectionObserver one-shot). */
+        gsap.utils.toArray<HTMLElement>('.rv').forEach((el) => {
+          if (el.matches('h2, .kicker, .project, .featured, .tl-item')) return;
+          gsap.from(el, {
+            y: 40, opacity: 0, duration: 0.9, ease: 'power3.out',
+            scrollTrigger: { trigger: el, start: 'top 88%' },
+          });
+        });
+
+        /* Featured RAG: card rises scrubbed, beats light up in
+           sequence as the pipeline progresses, params stagger in. */
+        gsap.from('.featured', {
+          y: 80, opacity: 0, ease: 'none',
+          scrollTrigger: { trigger: '.featured', start: 'top 92%', end: 'top 55%', scrub: true },
+        });
+        gsap.from('.params > div', {
+          y: 24, opacity: 0, stagger: 0.12, duration: 0.6, ease: 'power3.out',
+          scrollTrigger: { trigger: '.params', start: 'top 88%' },
+        });
+        gsap.to('.beats li', {
+          backgroundColor: 'rgba(255,107,44,.16)', color: '#f5efe6',
+          stagger: 0.5, ease: 'none',
+          scrollTrigger: { trigger: '.featured', start: 'top 70%', end: 'bottom 45%', scrub: true },
+        });
+
+        /* Project cards: stagger scrub into place, then clear
+           transforms so pointer tilt owns them afterwards. */
+        gsap.from('.project', {
+          y: 96, opacity: 0, rotate: desktop ? 1.5 : 0, stagger: 0.18, ease: 'none',
+          clearProps: 'transform,opacity',
+          scrollTrigger: { trigger: '.project-grid', start: 'top 95%', end: 'top 45%', scrub: true },
+        });
+
+        /* Timeline spine draws itself; items slide from their side. */
+        gsap.fromTo('.timeline-progress', { scaleY: 0 }, {
+          scaleY: 1, ease: 'none',
+          scrollTrigger: { trigger: '.timeline', start: 'top 75%', end: 'bottom 55%', scrub: true },
+        });
+        gsap.utils.toArray<HTMLElement>('.tl-item').forEach((el) => {
+          gsap.from(el, {
+            x: desktop ? (el.classList.contains('right') ? 64 : -64) : 0,
+            y: desktop ? 0 : 40, opacity: 0, duration: 0.9, ease: 'power3.out',
+            clearProps: 'transform',
+            scrollTrigger: { trigger: el, start: 'top 86%' },
+          });
+          const dot = el.querySelector('.tl-dot');
+          if (dot) {
+            gsap.from(dot, {
+              scale: 0, backgroundColor: '#ff6b2c', duration: 0.5, ease: 'back.out(2.5)',
+              scrollTrigger: { trigger: el, start: 'top 70%' },
+            });
+          }
+        });
+
+        /* Method steps cascade; contact heading scales in. */
+        gsap.from('.method-grid article', {
+          y: 48, opacity: 0, stagger: 0.1, duration: 0.7, ease: 'power3.out',
+          clearProps: 'transform',
+          scrollTrigger: { trigger: '.method-grid', start: 'top 88%' },
+        });
+      },
     );
-    els.forEach((el) => io.observe(el));
-    return () => io.disconnect();
+    return () => mm.revert();
   }, []);
 }
 
@@ -86,7 +230,7 @@ const NAV = [['About', '#about'], ['Skills', '#skills'], ['Projects', '#projects
 const TIER_W: Record<string, number> = { core: 95, working: 85, supporting: 70 };
 
 export default function App() {
-  useReveal();
+  useScrollScenes();
   const [loaded, setLoaded] = useState(false);
   const [count, setCount] = useState(0);
   const [role, setRole] = useState(0);
@@ -94,7 +238,6 @@ export default function App() {
   const [layer, setLayer] = useState(0);
   const [demo, setDemo] = useState<'idle' | 'good' | 'bad'>('idle');
   const [sent, setSent] = useState<'idle' | 'sending' | 'done' | 'error'>('idle');
-  const [progress, setProgress] = useState(0);
 
   useEffect(() => {
     const t0 = performance.now();
@@ -106,14 +249,6 @@ export default function App() {
     return () => clearInterval(id);
   }, []);
   useEffect(() => { const id = setInterval(() => setRole((r) => (r + 1) % ROLES.length), 2400); return () => clearInterval(id); }, []);
-  useEffect(() => {
-    const on = () => {
-      const h = document.documentElement;
-      setProgress(h.scrollTop / Math.max(1, h.scrollHeight - h.clientHeight));
-    };
-    addEventListener('scroll', on, { passive: true }); on();
-    return () => removeEventListener('scroll', on);
-  }, []);
 
   const submit = async (e: React.FormEvent<HTMLFormElement>) => {
     e.preventDefault(); setSent('sending');
@@ -139,7 +274,8 @@ export default function App() {
   return (
     <div className="site">
       <Cursor />
-      <div className="scroll-progress" style={{ transform: `scaleX(${progress})` }} />
+      <div className="scene-glow" aria-hidden="true" />
+      <div className="scroll-progress" />
       {!loaded && (
         <div className="preloader" aria-hidden="true">
           <div className="pre-name">PRAKASH<span>.</span></div>
@@ -332,6 +468,7 @@ export default function App() {
         <p className="kicker rv">04 — Experience</p>
         <h2 className="rv">The journey <em>so far.</em></h2>
         <div className="timeline">
+          <span className="timeline-progress" aria-hidden="true" />
           {[...TRAJECTORY].reverse().map((r, i) => (
             <article key={r.id} className={`tl-item rv ${i % 2 ? 'right' : 'left'}`}>
               <span className="tl-dot" />
