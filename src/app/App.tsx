@@ -197,7 +197,7 @@ export default function App() {
   const tilt = (e: React.PointerEvent<HTMLDivElement>) => {
     const el = e.currentTarget, r = el.getBoundingClientRect();
     const px = (e.clientX - r.left) / r.width, py = (e.clientY - r.top) / r.height;
-    el.style.transform = `perspective(900px) rotateY(${(px - 0.5) * 14}deg) rotateX(${(0.5 - py) * 14}deg) translateY(-6px)`;
+    el.style.transform = `perspective(900px) rotateY(${(px - 0.5) * 14}deg) rotateX(${(0.5 - py) * 14}deg) translateY(-8px)`;
     el.style.setProperty('--gx', `${px * 100}%`); el.style.setProperty('--gy', `${py * 100}%`);
   };
   const untilt = (e: React.PointerEvent<HTMLDivElement>) => { e.currentTarget.style.transform = ''; };
